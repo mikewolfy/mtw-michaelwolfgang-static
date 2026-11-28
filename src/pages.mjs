@@ -68,20 +68,22 @@ export function buildPages() {
         <div><strong>Black belt</strong><span>Tae Kwon Do, as a family</span></div>
       </div>
     </div>
-    <div class="hero-art"><img src="images/runner-icon.svg" alt="Runner illustration" width="400" height="400"></div>
+    <div class="hero-art"><img src="images/hero-runner.jpg" alt="A runner on a mountain trail" width="400" height="400"></div>
   </div>
 </section>
 
 <div class="wrap section stack">
   ${feature({
-    img: 'family-heart.svg',
-    alt: 'Heart illustration',
+    img: 'family-beach.jpg',
+    photo: true,
+    alt: 'Two people walking on a beach at sunset',
     title: 'Family first',
     body: `<p>My best days are spent with my beautiful wife and wonderful kids — running outdoors, training together, and enjoying a good movie or book.</p>`,
   })}
   ${feature({
-    img: 'runner-icon.svg',
-    alt: 'Runner illustration',
+    img: 'runner-trail.jpg',
+    photo: true,
+    alt: 'A runner climbing a desert trail',
     title: 'Runner',
     body: `<p>I’m an avid runner, and running has given me some of my favorite memories — including meeting my wife. I have:</p>
       <ul class="checklist">
@@ -100,8 +102,9 @@ export function buildPages() {
       </ul>`,
   })}
   ${feature({
-    img: 'tae-kwon-do-belt.svg',
-    alt: 'Tae Kwon Do belt illustration',
+    img: 'taekwondo.jpg',
+    photo: true,
+    alt: 'Two black belts sparring in a Tae Kwon Do match',
     title: 'Tae Kwon Do, as a family',
     body: `<p>Tae Kwon Do has been one of our family’s longest-running commitments. My kids and I have trained together for years, and every one of us has earned a black belt along the way.</p>
       <p>Getting there wasn’t quick or easy — it took years of consistent practice, showing up on the hard days, and pushing through plateaus together. That shared effort is what made it worthwhile: we didn’t just get a belt, we built a habit of discipline and perseverance as a family, and we keep training together to this day.</p>`,

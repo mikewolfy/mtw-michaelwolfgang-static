@@ -98,6 +98,7 @@ export function buildPages() {
       </ul>
       <ul class="links">
         <li>${ext(ATHLINKS, 'All my races on Athlinks ↗')}</li>
+        <li><a href="${u('running-results')}">My race results &amp; PRs →</a></li>
         <li><a href="${u('pace-calculator')}">Pace calculator →</a></li>
       </ul>`,
   })}
@@ -662,6 +663,62 @@ mwIDAQAB
       <div class="center" style="margin-top:1.5rem"><button id="pace-clear" class="btn btn-ghost" type="button" hidden>Clear all</button></div>
       <noscript><div class="notice error">This calculator needs JavaScript enabled.</div></noscript>`),
   });
+
+
+  // ==========================================================================
+  // Running results (from Athlinks)
+  // ==========================================================================
+  {
+    const results = readJson('running-results.json');
+    const order = [
+      ['10K', '10K'], ['15K', '15K'], ['16K', '16K'], ['10 Miles', '10 miles'], ['Half Marathon', 'Half marathon'],
+      ['35K', '35K'], ['Marathon', 'Marathon'], ['50K', '50K'], ['50 Miles', '50 miles'],
+    ];
+    const secs = (t) => t.split(':').reduce((a, x) => a * 60 + Number(x), 0);
+    const fmtDate = (iso) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+    const groups = order
+      .map(([key, label]) => {
+        const rows = results.filter((r) => r.distance === key);
+        const pr = rows.reduce((b, r) => (!b || secs(r.time) < secs(b.time) ? r : b), null);
+        return { key, label, rows, pr };
+      })
+      .filter((g) => g.rows.length);
+    const slug = (k) => 'd-' + k.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    const table = (g) => `<div class="table-wrap"><table class="results">
+      <thead><tr><th>Date</th><th>Event</th><th>Location</th><th class="num">Time</th><th class="num">Pace</th><th class="num">Place</th></tr></thead>
+      <tbody>${g.rows
+        .map(
+          (r) => `<tr${r === g.pr ? ' class="pr"' : ''}><td class="nowrap">${fmtDate(r.date)}</td><td>${esc(r.event)}${r === g.pr ? ' <span class="badge badge-indigo">PR</span>' : ''}</td><td>${esc(r.location.replace(/, USA$/, ''))}</td><td class="num">${r.time}</td><td class="num">${r.pace}/mi</td><td class="num">${r.place} of ${r.of.toLocaleString('en-US')}</td></tr>`
+        )
+        .join('')}</tbody></table></div>`;
+    const ultra = new Set(['50K', '50 Miles']);
+    const detail = groups
+      .map((g, i) => {
+        const prev = groups[i - 1];
+        const head = ultra.has(g.key) && !(prev && ultra.has(prev.key)) ? `<h2 class="ultra-head">Ultramarathons</h2>` : '';
+        return `${head}<section id="${slug(g.key)}" class="dist-block"><h3>${g.label} <span class="muted small">(${g.rows.length} ${g.rows.length === 1 ? 'result' : 'results'})</span></h3>${table(g)}</section>`;
+      })
+      .join('\n');
+    const prCards = groups
+      .map(
+        (g) => `<a class="card pr-card" href="#${slug(g.key)}"><div class="k">${g.label}</div><div class="v">${g.pr.time}</div><div class="m">${esc(g.pr.event)}<br>${fmtDate(g.pr.date)}</div></a>`
+      )
+      .join('');
+    add({
+      path: 'running-results',
+      title: 'Running Results',
+      description: 'Michael Wolfgang’s race results of 10K and longer, with personal records for every distance from the 10K to the 50-mile ultra.',
+      body:
+        pageHead({
+          eyebrow: 'Running',
+          title: 'Running results',
+          lede: `Every race of 10K or longer on my Athlinks profile, with my personal record at each distance. ${results.length} results from ${new Date(results[results.length - 1].date).getUTCFullYear()} to ${new Date(results[0].date).getUTCFullYear()}.`,
+        }) +
+        section(`<h2>Personal records</h2><div class="pr-grid">${prCards}</div>
+        <p class="muted small">Source: ${ext(ATHLINKS, 'my Athlinks profile ↗')}. Distances were worked out from each finish time and pace, so a race may differ slightly from its official length.</p>
+        ${detail}`),
+    });
+  }
 
   // ==========================================================================
   // Spell Press (game embed)

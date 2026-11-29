@@ -25,6 +25,7 @@ export const NAV = [
   {
     group: 'Fun & Tools',
     items: [
+      { label: 'Running Results', path: 'running-results', desc: 'Race results & PRs' },
       { label: 'Pace Calculator', path: 'pace-calculator', desc: 'Target race paces' },
       { label: 'Life Timers', path: 'life-timers', desc: 'Time until year-end, retirement…' },
       { label: 'Myers-Briggs Test', path: 'myers-briggs', desc: '32-question personality test' },
@@ -99,7 +100,7 @@ function footer(root) {
       </div>
       <div>
         <h4>Reading &amp; fun</h4>
-        <ul>${a('booklist', 'Book List')}${a('quotes', 'Quotes')}${a('pace-calculator', 'Pace Calculator')}${a('games/spellpress', 'Spell Press')}</ul>
+        <ul>${a('booklist', 'Book List')}${a('quotes', 'Quotes')}${a('running-results', 'Running Results')}${a('pace-calculator', 'Pace Calculator')}${a('games/spellpress', 'Spell Press')}</ul>
       </div>
       <div>
         <h4>Work &amp; tech</h4>

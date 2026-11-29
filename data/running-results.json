@@ -1,0 +1,622 @@
+[
+ {
+  "date": "2021-11-13",
+  "event": "Richmond Marathon, Half Marathon, and 8K",
+  "location": "Richmond, VA, USA",
+  "distance": "Half Marathon",
+  "time": "1:59:16",
+  "pace": "9:05",
+  "place": 1930,
+  "of": 5758
+ },
+ {
+  "date": "2019-11-16",
+  "event": "Richmond Marathon, Half Marathon, and 8K",
+  "location": "Richmond, VA, USA",
+  "distance": "Half Marathon",
+  "time": "1:49:25",
+  "pace": "8:21",
+  "place": 1462,
+  "of": 8107
+ },
+ {
+  "date": "2019-04-05",
+  "event": "Charlottesville Marathon",
+  "location": "Charlottesville, VA, USA",
+  "distance": "Marathon",
+  "time": "3:40:35",
+  "pace": "8:25",
+  "place": 32,
+  "of": 192
+ },
+ {
+  "date": "2019-03-16",
+  "event": "Pocahontas Trail Festival",
+  "location": "Chesterfield, VA, USA",
+  "distance": "Marathon",
+  "time": "3:52:29",
+  "pace": "8:52",
+  "place": 6,
+  "of": 35
+ },
+ {
+  "date": "2018-11-10",
+  "event": "Richmond Marathon, Half Marathon, and 8K",
+  "location": "Richmond, VA, USA",
+  "distance": "Half Marathon",
+  "time": "1:49:24",
+  "pace": "8:21",
+  "place": 1327,
+  "of": 7605
+ },
+ {
+  "date": "2016-11-12",
+  "event": "Richmond Marathon, Half Marathon, and 8K",
+  "location": "Richmond, VA, USA",
+  "distance": "Half Marathon",
+  "time": "1:44:41",
+  "pace": "7:59",
+  "place": 816,
+  "of": 7348
+ },
+ {
+  "date": "2015-11-14",
+  "event": "Richmond Marathon, Half Marathon, and 8K",
+  "location": "Richmond, VA, USA",
+  "distance": "Half Marathon",
+  "time": "1:50:01",
+  "pace": "8:23",
+  "place": 1392,
+  "of": 8389
+ },
+ {
+  "date": "2015-01-10",
+  "event": "Willis River 35K/50K Trail Run",
+  "location": "Cumberland, VA, USA",
+  "distance": "35K",
+  "time": "3:16:25",
+  "pace": "9:01",
+  "place": 3,
+  "of": 49
+ },
+ {
+  "date": "2014-11-15",
+  "event": "Anthem Richmond Marathon",
+  "location": "Richmond, VA, USA",
+  "distance": "Marathon",
+  "time": "3:59:27",
+  "pace": "9:08",
+  "place": 1617,
+  "of": 5112
+ },
+ {
+  "date": "2014-06-01",
+  "event": "Stratford Hills 10K",
+  "location": "Richmond, VA, USA",
+  "distance": "10K",
+  "time": "39:42",
+  "pace": "6:23",
+  "place": 6,
+  "of": 194
+ },
+ {
+  "date": "2013-11-16",
+  "event": "Anthem Richmond Marathon",
+  "location": "Richmond, VA, USA",
+  "distance": "Marathon",
+  "time": "3:45:01",
+  "pace": "8:35",
+  "place": 954,
+  "of": 4813
+ },
+ {
+  "date": "2013-08-24",
+  "event": "Patrick Henry Half Marathon",
+  "location": "Richmond, VA, USA",
+  "distance": "Half Marathon",
+  "time": "1:29:55",
+  "pace": "6:51",
+  "place": 52,
+  "of": 1240
+ },
+ {
+  "date": "2013-05-05",
+  "event": "Carytown 10K",
+  "location": "Richmond, VA, USA",
+  "distance": "10K",
+  "time": "37:31",
+  "pace": "6:02",
+  "place": 11,
+  "of": 902
+ },
+ {
+  "date": "2013-04-13",
+  "event": "Ukrops 10K",
+  "location": "Richmond, VA, USA",
+  "distance": "10K",
+  "time": "37:16",
+  "pace": "5:59",
+  "place": 98,
+  "of": 32233
+ },
+ {
+  "date": "2012-12-02",
+  "event": "Bear Creek 10 Mile Trail Run",
+  "location": "Cumberland, VA, USA",
+  "distance": "10 Miles",
+  "time": "1:24:14",
+  "pace": "8:25",
+  "place": 7,
+  "of": 133
+ },
+ {
+  "date": "2012-11-22",
+  "event": "RRRC Turkey Trot 10K",
+  "location": "Richmond, VA, USA",
+  "distance": "10K",
+  "time": "40:22",
+  "pace": "6:29",
+  "place": 19,
+  "of": 1317
+ },
+ {
+  "date": "2012-08-25",
+  "event": "Patrick Henry Half Marathon",
+  "location": "Richmond, VA, USA",
+  "distance": "Half Marathon",
+  "time": "1:30:23",
+  "pace": "6:53",
+  "place": 39,
+  "of": 1196
+ },
+ {
+  "date": "2012-06-03",
+  "event": "Stratford Hills 10K 2012",
+  "location": "Richmond, VA, USA",
+  "distance": "10K",
+  "time": "39:41",
+  "pace": "6:23",
+  "place": 15,
+  "of": 251
+ },
+ {
+  "date": "2012-04-16",
+  "event": "Boston Marathon 2012",
+  "location": "Boston, MA, USA",
+  "distance": "Marathon",
+  "time": "3:57:19",
+  "pace": "9:03",
+  "place": 8033,
+  "of": 21568
+ },
+ {
+  "date": "2012-03-31",
+  "event": "Ukrop's Monument Avenue 10K 2012",
+  "location": "Richmond, VA, USA",
+  "distance": "10K",
+  "time": "38:34",
+  "pace": "6:12",
+  "place": 183,
+  "of": 33157
+ },
+ {
+  "date": "2012-03-18",
+  "event": "40th Annual Yuengling Shamrock Marathon 2012",
+  "location": "Virginia Beach, VA, USA",
+  "distance": "Marathon",
+  "time": "4:01:37",
+  "pace": "9:13",
+  "place": 993,
+  "of": 3312
+ },
+ {
+  "date": "2012-01-22",
+  "event": "Frostbite 15K",
+  "location": "Richmond, VA, USA",
+  "distance": "15K",
+  "time": "1:00:13",
+  "pace": "6:27",
+  "place": 33,
+  "of": 603
+ },
+ {
+  "date": "2012-01-14",
+  "event": "Willis River 35K/50K Trail Run 2012",
+  "location": "Cumberland, VA, USA",
+  "distance": "35K",
+  "time": "2:59:00",
+  "pace": "8:13",
+  "place": 8,
+  "of": 90
+ },
+ {
+  "date": "2011-12-04",
+  "event": "Bear Creek 10 Mile Trail Run 2011",
+  "location": "Cumberland, VA, USA",
+  "distance": "10 Miles",
+  "time": "1:22:37",
+  "pace": "8:15",
+  "place": 8,
+  "of": 157
+ },
+ {
+  "date": "2011-11-12",
+  "event": "SunTrust Richmond Marathon 2011",
+  "location": "Richmond, VA, USA",
+  "distance": "Marathon",
+  "time": "3:33:54",
+  "pace": "8:09",
+  "place": 526,
+  "of": 3800
+ },
+ {
+  "date": "2011-10-15",
+  "event": "Baltimore Running Festival",
+  "location": "Baltimore, MD, USA",
+  "distance": "Marathon",
+  "time": "3:32:15",
+  "pace": "8:06",
+  "place": 283,
+  "of": 3206
+ },
+ {
+  "date": "2011-08-27",
+  "event": "Patrick Henry Half Marathon",
+  "location": "Ashland, VA, USA",
+  "distance": "Half Marathon",
+  "time": "1:39:21",
+  "pace": "7:35",
+  "place": 93,
+  "of": 1069
+ },
+ {
+  "date": "2011-08-21",
+  "event": "Pikes Peak Marathon 2011",
+  "location": "Manitou Springs, CO, USA",
+  "distance": "Marathon",
+  "time": "7:02:38",
+  "pace": "16:07",
+  "place": 351,
+  "of": 730
+ },
+ {
+  "date": "2011-06-05",
+  "event": "The North Face Endurance Challenge – Mid-Atlantic",
+  "location": "Washington, DC, USA",
+  "distance": "50 Miles",
+  "time": "10:20:32",
+  "pace": "12:24",
+  "place": 114,
+  "of": 211
+ },
+ {
+  "date": "2011-05-01",
+  "event": "Big Sur International Marathon",
+  "location": "Carmel, CA, USA",
+  "distance": "Marathon",
+  "time": "3:58:06",
+  "pace": "9:05",
+  "place": 878,
+  "of": 3240
+ },
+ {
+  "date": "2011-04-09",
+  "event": "Miller Lite Charlottesville Marathon 2011",
+  "location": "Charlottesville, VA, USA",
+  "distance": "Marathon",
+  "time": "3:28:01",
+  "pace": "7:56",
+  "place": 57,
+  "of": 411
+ },
+ {
+  "date": "2011-04-02",
+  "event": "Ukrop's Monument Avenue 10K 2011",
+  "location": "Richmond, VA, USA",
+  "distance": "10K",
+  "time": "38:25",
+  "pace": "6:10",
+  "place": 142,
+  "of": 33201
+ },
+ {
+  "date": "2011-03-19",
+  "event": "Yuengling Shamrock Marathon, Half Marathon, and 8K",
+  "location": "Virginia Beach, VA, USA",
+  "distance": "Half Marathon",
+  "time": "1:24:32",
+  "pace": "6:27",
+  "place": 73,
+  "of": 6878
+ },
+ {
+  "date": "2011-01-23",
+  "event": "Frostbite 15K",
+  "location": "Richmond, VA, USA",
+  "distance": "15K",
+  "time": "59:11",
+  "pace": "6:20",
+  "place": 11,
+  "of": 636
+ },
+ {
+  "date": "2011-01-15",
+  "event": "Swinging Bridge Trail Runs 2011",
+  "location": "Cumberland, VA, USA",
+  "distance": "35K",
+  "time": "3:08:32",
+  "pace": "8:40",
+  "place": 6,
+  "of": 67
+ },
+ {
+  "date": "2011-01-08",
+  "event": "Walt Disney World Marathon 2011",
+  "location": "Orlando, FL, USA",
+  "distance": "Marathon",
+  "time": "4:03:41",
+  "pace": "9:18",
+  "place": 2372,
+  "of": 13536
+ },
+ {
+  "date": "2010-12-11",
+  "event": "Christmas Tree 10K Run",
+  "location": "Powhatan, VA, USA",
+  "distance": "10K",
+  "time": "40:14",
+  "pace": "6:28",
+  "place": 3,
+  "of": 264
+ },
+ {
+  "date": "2010-12-05",
+  "event": "Bear Creek 10 Mile Trail Run 2010",
+  "location": "Cumberland, VA, USA",
+  "distance": "10 Miles",
+  "time": "1:44:30",
+  "pace": "10:27",
+  "place": 63,
+  "of": 143
+ },
+ {
+  "date": "2010-11-25",
+  "event": "RRRC Turkey Trot 10K",
+  "location": "Richmond, VA, USA",
+  "distance": "10K",
+  "time": "39:13",
+  "pace": "6:18",
+  "place": 13,
+  "of": 1316
+ },
+ {
+  "date": "2010-11-13",
+  "event": "SunTrust Richmond Marathon 2010",
+  "location": "Richmond, VA, USA",
+  "distance": "Marathon",
+  "time": "3:34:45",
+  "pace": "8:11",
+  "place": 537,
+  "of": 3779
+ },
+ {
+  "date": "2010-11-07",
+  "event": "Marshall University Marathon and Herald Dispatch Half-Marathon 2010",
+  "location": "Huntington, WV, USA",
+  "distance": "Marathon",
+  "time": "3:23:00",
+  "pace": "7:44",
+  "place": 65,
+  "of": 515
+ },
+ {
+  "date": "2010-10-10",
+  "event": "The 15th Annual Steamtown Marathon 2010",
+  "location": "Forest City, PA, USA",
+  "distance": "Marathon",
+  "time": "3:12:55",
+  "pace": "7:21",
+  "place": 173,
+  "of": 1955
+ },
+ {
+  "date": "2010-10-02",
+  "event": "Capitol 10 Miler",
+  "location": "Richmond, VA, USA",
+  "distance": "10 Miles",
+  "time": "1:04:25",
+  "pace": "6:26",
+  "place": 26,
+  "of": 709
+ },
+ {
+  "date": "2010-08-28",
+  "event": "Patrick Henry Half Marathon",
+  "location": "Ashland, VA, USA",
+  "distance": "Half Marathon",
+  "time": "1:26:08",
+  "pace": "6:34",
+  "place": 22,
+  "of": 1308
+ },
+ {
+  "date": "2010-08-07",
+  "event": "Dahlgren Heritage Rail Trail 50K 2010",
+  "location": "Dahlgren, VA, USA",
+  "distance": "50K",
+  "time": "4:52:41",
+  "pace": "9:25",
+  "place": 11,
+  "of": 69
+ },
+ {
+  "date": "2010-06-19",
+  "event": "Xterra Richmond Trail Runs – 16K",
+  "location": "Brown's Island, Richmond, VA, USA",
+  "distance": "16K",
+  "time": "1:06:12",
+  "pace": "6:39",
+  "place": 15,
+  "of": 266
+ },
+ {
+  "date": "2010-05-16",
+  "event": "Carytown 10k 2010",
+  "location": "Richmond, VA, USA",
+  "distance": "10K",
+  "time": "42:07",
+  "pace": "6:46",
+  "place": 63,
+  "of": 1657
+ },
+ {
+  "date": "2010-05-15",
+  "event": "James River Scramble 10k",
+  "location": "Richmond, VA, USA",
+  "distance": "10K",
+  "time": "47:53",
+  "pace": "7:42",
+  "place": 30,
+  "of": 1073
+ },
+ {
+  "date": "2010-03-27",
+  "event": "Ukrops Monument Avenue 10K 2010",
+  "location": "Richmond, VA, USA",
+  "distance": "10K",
+  "time": "39:31",
+  "pace": "6:21",
+  "place": 230,
+  "of": 30714
+ },
+ {
+  "date": "2010-01-24",
+  "event": "Frostbite 15K",
+  "location": "Richmond, VA, USA",
+  "distance": "15K",
+  "time": "1:05:18",
+  "pace": "7:00",
+  "place": 52,
+  "of": 675
+ },
+ {
+  "date": "2010-01-01",
+  "event": "New Year's Day 10k",
+  "location": "Richmond, VA, USA",
+  "distance": "10K",
+  "time": "45:22",
+  "pace": "7:18",
+  "place": 53,
+  "of": 412
+ },
+ {
+  "date": "2009-12-05",
+  "event": "Bear Creek 10 Miler 2009",
+  "location": "Cumberland, VA, USA",
+  "distance": "10 Miles",
+  "time": "1:31:41",
+  "pace": "9:10",
+  "place": 21,
+  "of": 138
+ },
+ {
+  "date": "2009-11-14",
+  "event": "Richmond Marathon, Half Marathon, and 8K",
+  "location": "Richmond, VA, USA",
+  "distance": "Marathon",
+  "time": "3:50:35",
+  "pace": "8:48",
+  "place": 1058,
+  "of": 3821
+ },
+ {
+  "date": "2009-10-25",
+  "event": "Marine Corps Marathon",
+  "location": "Washington, DC, USA",
+  "distance": "Marathon",
+  "time": "3:52:50",
+  "pace": "8:53",
+  "place": 3639,
+  "of": 21404
+ },
+ {
+  "date": "2009-10-03",
+  "event": "Capitol 10 Miler",
+  "location": "Richmond, VA, USA",
+  "distance": "10 Miles",
+  "time": "1:12:34",
+  "pace": "7:15",
+  "place": 73,
+  "of": 645
+ },
+ {
+  "date": "2009-09-26",
+  "event": "U.S. Army X-Country Festival at Maymont",
+  "location": "Richmond, VA, USA",
+  "distance": "Half Marathon",
+  "time": "1:45:46",
+  "pace": "8:04",
+  "place": 87,
+  "of": 369
+ },
+ {
+  "date": "2009-08-29",
+  "event": "Patrick Henry Half Marathon",
+  "location": "Ashland, VA, USA",
+  "distance": "Half Marathon",
+  "time": "1:40:51",
+  "pace": "7:41",
+  "place": 114,
+  "of": 1271
+ },
+ {
+  "date": "2009-03-28",
+  "event": "Ukrop's Monument Avenue 10K",
+  "location": "Richmond, VA, USA",
+  "distance": "10K",
+  "time": "42:20",
+  "pace": "6:48",
+  "place": 485,
+  "of": 26225
+ },
+ {
+  "date": "2008-11-15",
+  "event": "SunTrust Richmond Marathon & Half Marathon",
+  "location": "Richmond, VA, USA",
+  "distance": "Half Marathon",
+  "time": "1:49:24",
+  "pace": "8:21",
+  "place": 439,
+  "of": 3626
+ },
+ {
+  "date": "2008-04-05",
+  "event": "Ukrop's Monument Avenue 10k 2008",
+  "location": "Richmond, VA, USA",
+  "distance": "10K",
+  "time": "43:32",
+  "pace": "7:00",
+  "place": 568,
+  "of": 23970
+ },
+ {
+  "date": "2007-11-10",
+  "event": "Suntrust Richmond Marathon 2007",
+  "location": "Richmond, VA, USA",
+  "distance": "Marathon",
+  "time": "4:41:55",
+  "pace": "10:45",
+  "place": 1688,
+  "of": 2212
+ },
+ {
+  "date": "2007-03-31",
+  "event": "Ukrop's Monument Avenue 10K 2007",
+  "location": "Richmond, VA, USA",
+  "distance": "10K",
+  "time": "46:37",
+  "pace": "7:30",
+  "place": 1176,
+  "of": 20427
+ }
+]

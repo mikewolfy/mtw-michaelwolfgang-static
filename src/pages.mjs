@@ -42,6 +42,7 @@ export function buildPages() {
       ['⏳', 'Life timers', 'A little perspective: countdowns to year-end, retirement and beyond.', 'life-timers'],
       ['🧠', 'Personality tests', 'Myers-Briggs and the 5 Love Languages — free and private.', 'myers-briggs'],
       ['🔤', 'Spell Press', 'Six letters, four words, beat the clock. A quick game I built.', 'games/spellpress'],
+      ['🦉', 'Teach365', 'My learning site: Little Learner study guides and quizzes for Virginia SOL grades 3, 5 and 7, plus a free arcade of learning games.', 'https://teach365.org'],
     ];
 
     add({
@@ -68,7 +69,7 @@ export function buildPages() {
         <div><strong>Black belt</strong><span>Tae Kwon Do, as a family</span></div>
       </div>
     </div>
-    <div class="hero-art"><img src="images/hero-runner.jpg" alt="A runner on a mountain trail" width="400" height="400"></div>
+    <div class="hero-art"><img src="images/hero-sunset.jpg" alt="Sunset over the ocean from a quiet beach" width="400" height="400"></div>
   </div>
 </section>
 
@@ -103,9 +104,9 @@ export function buildPages() {
       </ul>`,
   })}
   ${feature({
-    img: 'taekwondo.jpg',
+    img: 'taekwondo-belt.jpg',
     photo: true,
-    alt: 'Two black belts sparring in a Tae Kwon Do match',
+    alt: 'A black belt tied over a white uniform at a Tae Kwon Do board-breaking demonstration',
     title: 'Tae Kwon Do, as a family',
     body: `<p>Tae Kwon Do has been one of our family’s longest-running commitments. My kids and I have trained together for years, and every one of us has earned a black belt along the way.</p>
       <p>Getting there wasn’t quick or easy — it took years of consistent practice, showing up on the hard days, and pushing through plateaus together. That shared effort is what made it worthwhile: we didn’t just get a belt, we built a habit of discipline and perseverance as a family, and we keep training together to this day.</p>`,
@@ -120,6 +121,7 @@ export function buildPages() {
         <li><a href="${u('booklist')}">My book list →</a></li>
         <li><a href="${u('quotes')}">Favorite quotes →</a></li>
         <li><a href="${u('developer/podcasts')}">Podcasts I listen to →</a></li>
+        <li>${ext('https://teach365.org', 'Teach365, my learning site ↗')}</li>
       </ul>`,
   })}
   ${feature({
@@ -150,7 +152,10 @@ export function buildPages() {
   <div class="grid cols-3" style="margin-top:1.25rem">
     ${explore
       .map(
-        ([icon, t, d, p]) => `<a class="card card-link" href="${u(p)}"><div class="card-icon" aria-hidden="true">${icon}</div><h3>${t}</h3><p>${d}</p><span class="more">Open →</span></a>`
+        ([icon, t, d, p]) => {
+          const isExt = /^https?:/.test(p);
+          return `<a class="card card-link" href="${isExt ? p : u(p)}"${isExt ? ' target="_blank" rel="noopener noreferrer"' : ''}><div class="card-icon" aria-hidden="true">${icon}</div><h3>${t}</h3><p>${d}</p><span class="more">${isExt ? 'Visit ↗' : 'Open →'}</span></a>`;
+        }
       )
       .join('\n    ')}
   </div>

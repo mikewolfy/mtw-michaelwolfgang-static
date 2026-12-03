@@ -42,6 +42,7 @@ export function buildPages() {
       ['⏳', 'Life timers', 'A little perspective: countdowns to year-end, retirement and beyond.', 'life-timers'],
       ['🧠', 'Personality tests', 'Myers-Briggs and the 5 Love Languages — free and private.', 'myers-briggs'],
       ['🔤', 'Spell Press', 'Six letters, four words, beat the clock. A quick game I built.', 'games/spellpress'],
+      ['🧩', 'Riddles & puzzles', 'The four-people bridge puzzle and other favorite logic puzzles, with hints and answers.', 'riddles'],
       ['🦉', 'Teach365', 'My learning site: Little Learner study guides and quizzes for Virginia SOL grades 3, 5 and 7, plus a free arcade of learning games.', 'https://teach365.org'],
     ];
 
@@ -673,6 +674,115 @@ mwIDAQAB
   });
 
 
+
+
+  // ==========================================================================
+  // Riddles & puzzles
+  // ==========================================================================
+  {
+    const logic = [
+      {
+        id: 'bridge', level: 'Classic', title: 'Four people on a bridge',
+        prompt: 'Four people need to cross a rickety bridge at night with one flashlight. The bridge holds only two people at a time, and anyone crossing must carry the flashlight. They walk at different speeds: <strong>1, 2, 5 and 10 minutes</strong> to cross. A pair moves at the slower person’s pace. The bridge collapses in <strong>17 minutes</strong>. Can they all get across?',
+        hint: 'The fastest walker will have to make several trips back with the flashlight. Think about who should cross together so the two slowest people only cross once.',
+        answer: '<strong>Yes, in exactly 17 minutes.</strong><br>1. The 1 and 2 minute walkers cross (2 min).<br>2. The 1 minute walker returns with the flashlight (1 min).<br>3. The 5 and 10 minute walkers cross together (10 min).<br>4. The 2 minute walker returns with the flashlight (2 min).<br>5. The 1 and 2 minute walkers cross again (2 min).<br>Total: 2 + 1 + 10 + 2 + 2 = <strong>17</strong>.<br>The tempting plan, where the fastest walker escorts everyone across, takes 19 minutes. The trick is to send the two slowest together so their times overlap.',
+      },
+      {
+        id: 'ropes', level: 'Medium', title: 'Two burning ropes',
+        prompt: 'You have two ropes and a lighter. Each rope takes exactly <strong>1 hour</strong> to burn from one end to the other, but they burn unevenly (half the rope does not necessarily take half an hour). How do you measure exactly <strong>45 minutes</strong>?',
+        hint: 'A rope lit at both ends burns in half the time, no matter how unevenly it burns.',
+        answer: 'Light rope A at <em>both</em> ends and rope B at <em>one</em> end at the same moment. Rope A burns out in 30 minutes. At that instant, light the other end of rope B. Its remaining half hour of burning now takes 15 minutes, so when B finishes, <strong>45 minutes</strong> have passed.',
+      },
+      {
+        id: 'hourglass', level: 'Medium', title: 'Two hourglasses',
+        prompt: 'You have a <strong>4-minute</strong> hourglass and a <strong>7-minute</strong> hourglass. How can you time exactly <strong>9 minutes</strong>?',
+        hint: 'Start both together and flip each one the moment it runs out. Pay attention to how much sand is left in the other one.',
+        answer: 'Start both hourglasses at 0:00.<br>At 4:00 the 4-minute glass runs out, so flip it again.<br>At 7:00 the 7-minute glass runs out, so flip it again.<br>At 8:00 the 4-minute glass runs out again. The 7-minute glass has been running for 1 minute, so flip it. The 1 minute of sand on the bottom now falls back, and it finishes at <strong>9:00</strong>.',
+      },
+      {
+        id: 'wolf', level: 'Classic', title: 'Wolf, goat and cabbage',
+        prompt: 'A farmer must take a wolf, a goat and a cabbage across a river in a boat that holds only the farmer and <strong>one</strong> item. If left alone together, the wolf will eat the goat, and the goat will eat the cabbage. How does everyone get across safely?',
+        hint: 'The goat is the problem item. It cannot be left with either of the others, so it may need to make a return trip.',
+        answer: '1. Take the <strong>goat</strong> across.<br>2. Return alone.<br>3. Take the <strong>wolf</strong> across.<br>4. Bring the <strong>goat back</strong>.<br>5. Take the <strong>cabbage</strong> across.<br>6. Return alone.<br>7. Take the <strong>goat</strong> across again.<br>That is 7 crossings, and nothing is ever left in a bad pairing.',
+      },
+      {
+        id: 'knights', level: 'Hard', title: 'Three knights and three bandits',
+        prompt: 'Three knights and three bandits must cross a river in a boat that holds <strong>two</strong>. If bandits ever outnumber the knights on a bank (with at least one knight there), the knights are robbed. At least one person must row each trip. How do they all cross?',
+        hint: 'Do not try to move the knights first. Start by moving bandits, and use trips that bring someone back so neither bank is ever lopsided.',
+        answer: 'It takes 11 crossings. L means the starting bank and R the far bank.<br>1. Two bandits cross (L: 3K, 1B).<br>2. One bandit returns (L: 3K, 2B).<br>3. Two bandits cross (L: 3K).<br>4. One bandit returns (L: 3K, 1B).<br>5. Two knights cross (L: 1K, 1B).<br>6. A knight and a bandit return (L: 2K, 2B).<br>7. Two knights cross (L: 2B).<br>8. One bandit returns (L: 3B).<br>9. Two bandits cross (L: 1B).<br>10. One bandit returns (L: 2B).<br>11. Two bandits cross. Everyone is across.',
+      },
+      {
+        id: 'jugs', level: 'Medium', title: 'Measure four gallons',
+        prompt: 'You have a <strong>3-gallon</strong> jug and a <strong>5-gallon</strong> jug, and a tap with unlimited water. How do you measure exactly <strong>4 gallons</strong>?',
+        hint: 'Pour from one jug to the other, and notice what is left behind when the small jug is full.',
+        answer: '1. Fill the 5-gallon jug.<br>2. Pour from it into the 3-gallon jug (5 now holds 2).<br>3. Empty the 3-gallon jug.<br>4. Pour the 2 gallons into the 3-gallon jug.<br>5. Fill the 5-gallon jug again.<br>6. Top off the 3-gallon jug, which takes 1 gallon. The 5-gallon jug now holds exactly <strong>4 gallons</strong>.',
+      },
+      {
+        id: 'switches', level: 'Medium', title: 'Three switches and a bulb',
+        prompt: 'Three switches outside a closed room control three bulbs inside. You may flip the switches as much as you like, but you may enter the room <strong>only once</strong>. How can you tell which switch controls which bulb?',
+        hint: 'Light bulbs give off more than light.',
+        answer: 'Turn switch 1 on and wait several minutes. Turn it off, then turn switch 2 on, and go into the room. The bulb that is <strong>lit</strong> belongs to switch 2. The bulb that is <strong>off but warm</strong> belongs to switch 1. The bulb that is <strong>off and cold</strong> belongs to switch 3.',
+      },
+      {
+        id: 'balls', level: 'Medium', title: 'The heavy ball',
+        prompt: 'Nine balls look identical, but one is slightly heavier. You have a balance scale and may use it only <strong>twice</strong>. How do you find the heavy ball?',
+        hint: 'Split the balls into groups of three, not into halves.',
+        answer: 'Weigh 3 balls against 3 balls. If they balance, the heavy ball is in the 3 you did not weigh. Otherwise it is in the heavier group. Either way you now have 3 suspects. Weigh 1 against 1. If one side is heavier, that is the ball. If they balance, the ball you left out is the heavy one.',
+      },
+      {
+        id: 'guards', level: 'Classic', title: 'Two guards, two doors',
+        prompt: 'Two doors, one to freedom and one to doom, are each guarded by a guard. One always tells the truth and the other always lies. You do not know which is which. You may ask <strong>one question</strong> to <strong>one guard</strong>. What do you ask?',
+        hint: 'Make both kinds of guard give you the same kind of wrong answer.',
+        answer: 'Ask either guard: <em>“If I asked the other guard which door leads to freedom, which door would he point to?”</em> The truth-teller honestly reports the liar’s false answer, and the liar lies about the truth-teller’s true answer. Either way, you hear the door that leads to doom, so you take the <strong>other door</strong>.',
+      },
+      {
+        id: 'monty', level: 'Mind-bender', title: 'The three doors',
+        prompt: 'You are on a game show with three doors. Behind one is a car, behind the other two are goats. You pick a door. The host, who knows where the car is, opens a different door and shows a goat. He then offers you the chance to switch to the remaining closed door. Should you switch?',
+        hint: 'Your first pick had a 1 in 3 chance of being right. Does the host opening a door change that?',
+        answer: '<strong>Yes, switch.</strong> Your first pick is right 1/3 of the time and wrong 2/3 of the time. When it is wrong, the host is forced to reveal the only other goat, so the door left is the car. Switching therefore wins whenever your first pick was wrong, which is <strong>2/3</strong> of the time.',
+      },
+    ];
+    const quick = [
+      ['You are racing and you pass the person in second place. What place are you in?', 'Second place. You took the second-place runner’s spot.'],
+      ['A farmer has 17 sheep. All but 9 run away. How many are left?', 'Nine.'],
+      ['Looking at a portrait, a man says: “Brothers and sisters I have none, but that man’s father is my father’s son.” Whose portrait is it?', 'His son’s. “My father’s son” is the speaker himself, so the man in the portrait is the speaker’s son.'],
+      ['A man lives on the 10th floor. Every day he takes the elevator down to the ground floor. Coming home, he takes it to the 7th floor and walks up the rest, unless it is raining. Why?', 'He is too short to reach the button for the 10th floor, except that he can press it with his umbrella on rainy days.'],
+      ['What has keys but cannot open locks?', 'A piano (or a keyboard).'],
+      ['The more of me you take, the more you leave behind. What am I?', 'Footsteps.'],
+      ['I speak without a mouth and hear without ears. I have no body, but I come alive with wind. What am I?', 'An echo.'],
+      ['What gets wetter the more it dries?', 'A towel.'],
+      ['How many months of the year have 28 days?', 'All twelve. Every month has at least 28 days.'],
+      ['What can travel around the world while staying in a corner?', 'A stamp.'],
+    ];
+    const chip = (l) => `<span class="chip">${l}</span>`;
+    const puzzle = (z, i) => `<article class="card puzzle" id="${z.id}">
+      <div class="puzzle-head"><h3 class="card-title">${i + 1}. ${z.title}</h3>${chip(z.level)}</div>
+      <p>${z.prompt}</p>
+      <details class="qa"><summary><span class="num" aria-hidden="true">💡</span><span>Hint</span></summary><div class="answer"><p>${z.hint}</p></div></details>
+      <details class="qa"><summary><span class="num" aria-hidden="true">✅</span><span>Answer</span></summary><div class="answer"><p>${z.answer}</p></div></details>
+    </article>`;
+    add({
+      path: 'riddles',
+      title: 'Riddles & Logic Puzzles',
+      description: 'Classic logic puzzles and riddles, including the four-people bridge crossing puzzle, with hints and answers.',
+      body:
+        pageHead({
+          eyebrow: 'Brain teasers',
+          title: 'Riddles & logic puzzles',
+          lede: 'My favorite puzzles, starting with the four people crossing a bridge before it collapses. Try each one first, then open the hint, and finally the answer.',
+        }) +
+        section(`<div class="stack">
+        <p class="muted">Jump to: ${logic.map((z) => `<a href="#${z.id}">${z.title}</a>`).join(' · ')} · <a href="#quick">Quick riddles</a></p>
+        <section><h2>Logic puzzles</h2><div class="stack">${logic.map(puzzle).join('\n')}</div></section>
+        <section id="quick"><h2>Quick riddles</h2>
+        ${quick
+          .map(
+            ([q, a], i) => `<details class="qa"><summary><span class="num">${i + 1}</span><span>${q}</span></summary><div class="answer"><p>${a}</p></div></details>`
+          )
+          .join('\n')}
+        </section></div>`),
+    });
+  }
 
   // ==========================================================================
   // Tae Kwon Do basics + kids class helper cheat sheet

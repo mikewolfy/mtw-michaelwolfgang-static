@@ -31,6 +31,7 @@ export const NAV = [
       { label: 'Myers-Briggs Test', path: 'myers-briggs', desc: '32-question personality test' },
       { label: 'Love Languages', path: 'love-languages', desc: 'How you give & receive love' },
       { label: 'Spell Press', path: 'games/spellpress', desc: 'A quick spelling game' },
+      { label: 'Riddles & Puzzles', path: 'riddles', desc: 'Logic puzzles with answers' },
     ],
   },
   {
@@ -100,7 +101,7 @@ function footer(root) {
       </div>
       <div>
         <h4>Reading &amp; fun</h4>
-        <ul>${a('booklist', 'Book List')}${a('quotes', 'Quotes')}${a('running-results', 'Running Results')}${a('pace-calculator', 'Pace Calculator')}${a('games/spellpress', 'Spell Press')}</ul>
+        <ul>${a('booklist', 'Book List')}${a('quotes', 'Quotes')}${a('running-results', 'Running Results')}${a('pace-calculator', 'Pace Calculator')}${a('games/spellpress', 'Spell Press')}${a('riddles', 'Riddles & Puzzles')}</ul>
       </div>
       <div>
         <h4>Work &amp; tech</h4>

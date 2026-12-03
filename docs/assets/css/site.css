@@ -648,3 +648,9 @@ table.ref-table td.first { font-weight: 650; white-space: nowrap; }
 .stack > section h2 { margin-top: 1.5rem; }
 .stack > section h3 { margin: 1.5rem 0 0.5rem; }
 @media print { .site-header, .site-footer, .skip-link { display: none !important; } .card, .table-wrap { break-inside: avoid; } }
+
+/* Riddles */
+.puzzle .puzzle-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.8rem; flex-wrap: wrap; }
+.puzzle .puzzle-head .card-title { margin: 0; }
+.puzzle details.qa:last-child { margin-bottom: 0; }
+.puzzle details.qa { margin-top: 0.6rem; margin-bottom: 0; }

@@ -109,7 +109,10 @@ export function buildPages() {
     alt: 'A black belt tied over a white uniform at a Tae Kwon Do board-breaking demonstration',
     title: 'Tae Kwon Do, as a family',
     body: `<p>Tae Kwon Do has been one of our family’s longest-running commitments. My kids and I have trained together for years, and every one of us has earned a black belt along the way.</p>
-      <p>Getting there wasn’t quick or easy — it took years of consistent practice, showing up on the hard days, and pushing through plateaus together. That shared effort is what made it worthwhile: we didn’t just get a belt, we built a habit of discipline and perseverance as a family, and we keep training together to this day.</p>`,
+      <p>Getting there wasn’t quick or easy — it took years of consistent practice, showing up on the hard days, and pushing through plateaus together. That shared effort is what made it worthwhile: we didn’t just get a belt, we built a habit of discipline and perseverance as a family, and we keep training together to this day.</p>
+      <ul class="links">
+        <li><a href="${u('tae-kwon-do')}">Tae Kwon Do basics &amp; kids class cheat sheet →</a></li>
+      </ul>`,
   })}
   ${feature({
     img: 'reading-library.jpg',
@@ -669,6 +672,161 @@ mwIDAQAB
       <noscript><div class="notice error">This calculator needs JavaScript enabled.</div></noscript>`),
   });
 
+
+
+  // ==========================================================================
+  // Tae Kwon Do basics + kids class helper cheat sheet
+  // ==========================================================================
+  {
+    const t = (head, rows, cls = '') =>
+      `<div class="table-wrap"><table class="ref ${cls}"><thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows
+        .map((r) => `<tr>${r.map((c, i) => (i === 0 ? `<td class="first">${c}</td>` : `<td>${c}</td>`)).join('')}</tr>`)
+        .join('')}</tbody></table></div>`;
+    const ul = (items) => `<ul class="checklist">${items.map((i) => `<li>${i}</li>`).join('')}</ul>`;
+    const card = (title, inner) => `<div class="card"><h3 class="card-title">${title}</h3>${inner}</div>`;
+    add({
+      path: 'tae-kwon-do',
+      title: 'Tae Kwon Do Basics & Kids Class Cheat Sheet',
+      description: 'Tae Kwon Do basics (belts, terms, kicks, stances) and a cheat sheet for helping an instructor run kids’ classes.',
+      body:
+        pageHead({
+          eyebrow: 'Tae Kwon Do',
+          title: 'Tae Kwon Do basics & class helper cheat sheet',
+          lede: 'The essentials of Tae Kwon Do, plus a quick reference for the things I should know when I’m helping the instructor with kids’ classes.',
+        }) +
+        section(`<div class="stack">
+        <div class="callout callout-info"><p class="callout-title">Every school does things a little differently</p><div>Terms, belt colors, patterns and class routines vary by school and federation (Kukkiwon/World Taekwondo, ITF and others). Treat this as a starting point, and always follow my instructor’s lead and the school’s own rules.</div></div>
+        <p class="muted">Jump to: <a href="#basics">Basics</a> · <a href="#terms">Korean terms</a> · <a href="#techniques">Kicks, stances &amp; targets</a> · <a href="#cheat-sheet">Kids class cheat sheet</a> · <a href="#safety">Safety</a> · <a href="#situations">Common situations</a></p>
+
+        <section id="basics"><h2>The basics</h2>
+        <div class="grid cols-2">
+          ${card('What it is', `<p><strong>Tae Kwon Do</strong> is a Korean martial art best known for its kicks. The name breaks down as <em>tae</em> (foot), <em>kwon</em> (fist) and <em>do</em> (the way, or path). It is practiced for self-defense, fitness, discipline and sport, and has been an Olympic sport since 2000.</p><p>Training usually covers basics (stances, kicks, punches, blocks), <strong>forms</strong> (poomsae or hyung/tul), <strong>sparring</strong> (kyorugi) and <strong>breaking</strong> (kyokpa).</p>`)}
+          ${card('The five tenets', `<p>Many schools (especially ITF-style) teach five tenets:</p>${ul(['<strong>Courtesy</strong> (Ye Ui)', '<strong>Integrity</strong> (Yom Chi)', '<strong>Perseverance</strong> (In Nae)', '<strong>Self-control</strong> (Guk Gi)', '<strong>Indomitable spirit</strong> (Baekjul Boolgool)'])}`)}
+          ${card('Belts (typical order)', `<p>White → yellow → green → blue → red → black. Many schools add in-between colors or stripes, especially for kids. Black belts are ranked in degrees (<em>dan</em>); students under about 15 often wear a junior black belt called a <em>poom</em> until they are old enough for dan rank.</p>`)}
+          ${card('Dojang etiquette', ul(['Bow when entering and leaving the training floor.', 'Address instructors as <strong>Sabumnim</strong> (instructor) or as the school prefers, with “sir” or “ma’am.”', 'Uniform (<strong>dobok</strong>) clean, belt tied properly, shoes off the mat.', 'Be on time, stay quiet when the instructor is speaking, and ask before leaving the floor.', 'Respect partners: control your kicks and punches.']))}
+        </div></section>
+
+        <section id="terms"><h2>Korean terms</h2>
+        <div class="grid cols-2">
+          <div><h3>Class commands</h3>${t(['Korean', 'Meaning'], [
+            ['Charyeot', 'Attention'],
+            ['Kyeongnye', 'Bow'],
+            ['Joonbi', 'Ready position'],
+            ['Shijak', 'Begin / start'],
+            ['Geuman', 'Stop'],
+            ['Barro', 'Return to the ready position'],
+            ['Swieo', 'Rest / at ease'],
+            ['Kihap', 'Spirit shout (used when striking)'],
+            ['Sabumnim', 'Instructor'],
+            ['Kwanjangnim', 'Head of the school'],
+            ['Dojang', 'Training hall'],
+            ['Dobok', 'Uniform'],
+          ])}</div>
+          <div><h3>Counting (Korean)</h3>${t(['Number', 'Korean'], [
+            ['1', 'Hana'], ['2', 'Dul'], ['3', 'Set'], ['4', 'Net'], ['5', 'Dasot'], ['6', 'Yeoseot'], ['7', 'Ilgop'], ['8', 'Yeodeol'], ['9', 'Ahop'], ['10', 'Yeol'],
+          ])}</div>
+        </div></section>
+
+        <section id="techniques"><h2>Kicks, stances &amp; targets</h2>
+        <div class="grid cols-2">
+          <div><h3>Kicks (chagi)</h3>${t(['Korean', 'English'], [
+            ['Ap chagi', 'Front kick'],
+            ['Dollyo chagi', 'Roundhouse kick'],
+            ['Yeop chagi', 'Side kick'],
+            ['Dwi chagi', 'Back kick'],
+            ['Naeryeo chagi', 'Axe kick'],
+            ['Bandae dollyo chagi', 'Turning (spinning) kick'],
+          ])}</div>
+          <div><h3>Stances (seogi)</h3>${t(['Korean', 'English'], [
+            ['Joonbi seogi', 'Ready stance'],
+            ['Moa seogi', 'Attention stance (feet together)'],
+            ['Ap seogi', 'Walking stance'],
+            ['Ap kubi', 'Front stance'],
+            ['Dwit kubi', 'Back stance'],
+            ['Juchum seogi', 'Horse-riding stance'],
+          ])}</div>
+          <div><h3>Hand techniques</h3>${t(['Korean', 'English'], [
+            ['Jirugi', 'Punch'],
+            ['Makki', 'Block'],
+            ['Arae makki', 'Low block'],
+            ['Momtong makki', 'Middle block'],
+            ['Eolgul makki', 'High block'],
+          ])}</div>
+          <div><h3>Target areas</h3>${t(['Korean', 'English'], [
+            ['Eolgul', 'Face / head'],
+            ['Momtong', 'Trunk / body'],
+            ['Arae', 'Low section'],
+          ])}</div>
+        </div></section>
+
+        <section id="cheat-sheet"><h2>Kids class cheat sheet</h2>
+        <p class="muted">What I should know when helping the instructor with kids’ classes.</p>
+        <div class="grid cols-2">
+          ${card('Before class', ul(['Arrive early; check in with the instructor for the day’s plan and my role.', 'Look over the roster: new students, birthdays, belt tests, allergies or medical notes.', 'Check the mat is clean and clear, and set out pads, targets and cones.', 'Know where the first-aid kit, phone, water and the exits are.', 'Uniform neat; no loose jewelry or sharp items on the floor.']))}
+          ${card('During class', ul(['Stay where I can see every child, and move toward the kids who need help.', 'Get down to a child’s eye level and use short, simple cues.', 'Demonstrate, don’t just describe; slow and clear, then at speed.', 'Model good etiquette: bow, “sir/ma’am,” and a respectful tone.', 'Let the instructor lead discipline; support with a calm, quiet redirect.']))}
+          ${card('After class', ul(['Help with a closing bow and line-up; check no one is missing or hurt.', 'Release kids only to the approved parent or guardian.', 'Put away equipment and wipe down pads and mats.', 'Tell the instructor about any injuries, behavior concerns or big wins.', 'Note anything to follow up on for next time.']))}
+          ${card('Questions to ask my instructor', ul(['Which terms and commands does our school use?', 'What are the expectations for each belt level or age group?', 'What is the injury procedure and who contacts parents?', 'How do you want me to handle discipline and timeouts?', 'Which kids need extra support or have special needs?']))}
+        </div>
+
+        <h3>A typical kids class (about 45 minutes)</h3>
+        ${t(['Part', 'What happens', 'How I can help'], [
+          ['Line-up &amp; bow-in', 'Attention, bow, and a quick reminder of the rules.', 'Help kids find their spots; model a crisp bow.'],
+          ['Warm-up (5–8 min)', 'Jogging, jumping jacks, light stretches, fun movement games.', 'Join in; keep energy up and count out loud.'],
+          ['Basics (10–15 min)', 'Stances, kicks, punches and blocks, often as short drills.', 'Walk the line and give one quick correction per child.'],
+          ['Forms (5–10 min)', 'Practice the pattern for each belt level.', 'Help with foot placement and what comes next.'],
+          ['Partner or pad work (5–10 min)', 'Kicking pads, targets, light partner drills.', 'Hold pads at the right height and keep kids spaced.'],
+          ['Game or challenge (5 min)', 'A relay, obstacle or reaction game that sneaks in skills.', 'Referee fairly and keep it positive.'],
+          ['Cool-down &amp; bow-out', 'Stretching, a short lesson (like a tenet) and a closing bow.', 'Check on every child before they go.'],
+        ])}
+
+        <h3>Working with different ages</h3>
+        ${t(['Age', 'What works'], [
+          ['4–6', 'Very short tasks (1–2 minutes), lots of games and animal-style movements, simple one-step directions, plenty of praise and high-fives.'],
+          ['7–9', 'Clear steps, fun challenges and counting, small goals they can feel proud of (a stripe, a new kick).'],
+          ['10–12', 'Explain the “why” behind a technique, add some leadership roles, and use friendly competition carefully.'],
+          ['13+', 'Treat them with respect, give them responsibility (helping lower belts), and focus on technique and self-discipline.'],
+        ])}
+
+        <h3>Quick technique fixes</h3>
+        ${t(['Technique', 'Common mistake', 'Quick cue'], [
+          ['Front kick', 'Leaning back, knee not lifted.', '“Knee up first, then snap.” Hit with the ball of the foot.'],
+          ['Roundhouse kick', 'Standing foot doesn’t turn.', '“Pivot your base foot.” Turn the heel toward the target.'],
+          ['Side kick', 'Hips don’t turn over.', '“Show me your heel, hip over.” Chamber the knee first.'],
+          ['Punch', 'Wrist bent or thumb tucked inside.', 'Tight fist, thumb outside, wrist straight, rotate at the end.'],
+          ['Stances', 'Too narrow, knees collapsing, hunched back.', '“Tall back, knees over toes, feet shoulder-width or wider.”'],
+          ['Blocks', 'Arm swings wide or flaps.', 'Small, strong and tight to the body.'],
+          ['Forms', 'Rushing or losing the next move.', 'Slow down and say the next move before doing it.'],
+          ['General', 'Chatting, drifting, low effort.', 'Quick reset: bow, ready stance, give them a clear job.'],
+        ])}
+
+        <h3>Positive phrases that work</h3>
+        ${ul(['“Great effort, now try it with your knee a little higher.”', '“I like how you kept your eyes up.”', '“That was your best one yet. Show me again!”', '“Show me what you’re working on.”', '“Take a breath and try again. You’ve got this.”'])}
+        </section>
+
+        <section id="safety"><h2>Safety essentials</h2>
+        <div class="callout callout-warning"><p class="callout-title">Kids’ safety comes first</p><div>Know the school’s safety and child-protection policy, and follow it. If you’re ever unsure, stop and ask the instructor.</div></div>
+        <div class="grid cols-2">
+          ${card('On the mat', ul(['Keep kids spaced out by at least arm-and-leg length; watch for crowding during kicks.', 'Light contact only unless the instructor directs otherwise; pads and protective gear for sparring.', 'Keep kick heights safe and age-appropriate; never force a stretch.', 'Water breaks; watch for tired, dizzy or overheated kids.', 'Check the floor for hazards (water, gear, loose pads).']))}
+          ${card('Working with children', ul(['Stay visible to other adults; avoid being alone with one child out of sight.', 'Ask permission before touching to adjust a posture; use a demo on myself first when I can.', 'Use positive language; no teasing, sarcasm or harsh criticism.', 'No personal photos, social media contact or private messages with students.', 'Report concerns to the instructor right away.']))}
+          ${card('If someone gets hurt', ul(['Stop the activity and keep the other kids calm and away.', 'Don’t move a child with a possible head, neck or back injury; get the instructor and call for help.', 'Follow the school’s first-aid steps and tell the parent or guardian.', 'For anything serious, call emergency services first.', 'Write down what happened afterward.']))}
+          ${card('Never', ul(['Never leave kids unsupervised.', 'Never demonstrate unsafe moves at full power on a child.', 'Never release a child to someone who isn’t on the pickup list.']))}
+        </div></section>
+
+        <section id="situations"><h2>Common situations</h2>
+        ${t(['Situation', 'What I can do'], [
+          ['A child is shy or won’t join in', 'Offer a small, safe job (hold a pad, lead a count), give a partner they like, and praise any effort.'],
+          ['A child is crying or upset', 'Kneel to their level, stay calm, let them take a break, and tell the instructor. Don’t force them back in.'],
+          ['A child won’t listen', 'Get close, use their name, give one short instruction, praise when they follow it, and let the instructor handle repeats.'],
+          ['Too much energy or silliness', 'Give a quick physical job (jumping jacks, push-ups with a count), then refocus.'],
+          ['Two kids are arguing or too rough', 'Separate them calmly, remind them of the rules, and let the instructor decide next steps.'],
+          ['A child needs the bathroom', 'Follow the school’s rule (a buddy, or an adult at the door); keep them visible to other adults.'],
+          ['A child is much better or worse than the group', 'Give a harder challenge or a leadership role to the stronger kid; give extra attention and smaller steps to the one who’s struggling.'],
+          ['A parent has a question or concern', 'Be friendly, don’t make promises, and point them to the instructor.'],
+        ])}
+        </section>
+        </div>`),
+    });
+  }
 
   // ==========================================================================
   // Running results (from Athlinks)

@@ -101,7 +101,7 @@ function footer(root) {
       </div>
       <div>
         <h4>Reading &amp; fun</h4>
-        <ul>${a('booklist', 'Book List')}${a('quotes', 'Quotes')}${a('running-results', 'Running Results')}${a('pace-calculator', 'Pace Calculator')}${a('games/spellpress', 'Spell Press')}${a('riddles', 'Riddles &amp; Puzzles')}</ul>
+        <ul>${a('booklist', 'Book List')}${a('quotes', 'Quotes')}${a('running-results', 'Running Results')}${a('pace-calculator', 'Pace Calculator')}${a('games/spellpress', 'Spell Press')}${a('riddles', 'Riddles & Puzzles')}</ul>
       </div>
       <div>
         <h4>Work &amp; tech</h4>

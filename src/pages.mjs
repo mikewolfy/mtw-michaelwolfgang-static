@@ -679,7 +679,7 @@ mwIDAQAB
   // ==========================================================================
   {
     const t = (head, rows, cls = '') =>
-      `<div class="table-wrap"><table class="ref ${cls}"><thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows
+      `<div class="table-wrap"><table class="ref-table ${cls}"><thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows
         .map((r) => `<tr>${r.map((c, i) => (i === 0 ? `<td class="first">${c}</td>` : `<td>${c}</td>`)).join('')}</tr>`)
         .join('')}</tbody></table></div>`;
     const ul = (items) => `<ul class="checklist">${items.map((i) => `<li>${i}</li>`).join('')}</ul>`;
@@ -696,11 +696,11 @@ mwIDAQAB
         }) +
         section(`<div class="stack">
         <div class="callout callout-info"><p class="callout-title">Every school does things a little differently</p><div>Terms, belt colors, patterns and class routines vary by school and federation (Kukkiwon/World Taekwondo, ITF and others). Treat this as a starting point, and always follow my instructor’s lead and the school’s own rules.</div></div>
-        <p class="muted">Jump to: <a href="#basics">Basics</a> · <a href="#terms">Korean terms</a> · <a href="#techniques">Kicks, stances &amp; targets</a> · <a href="#cheat-sheet">Kids class cheat sheet</a> · <a href="#safety">Safety</a> · <a href="#situations">Common situations</a></p>
+        <p class="muted">Jump to: <a href="#basics">Basics</a> · <a href="#terms">Korean terms</a> · <a href="#techniques">Kicks, stances &amp; targets</a> · <a href="#forms">Forms</a> · <a href="#cheat-sheet">Kids class cheat sheet</a> · <a href="#safety">Safety</a> · <a href="#situations">Common situations</a></p>
 
         <section id="basics"><h2>The basics</h2>
         <div class="grid cols-2">
-          ${card('What it is', `<p><strong>Tae Kwon Do</strong> is a Korean martial art best known for its kicks. The name breaks down as <em>tae</em> (foot), <em>kwon</em> (fist) and <em>do</em> (the way, or path). It is practiced for self-defense, fitness, discipline and sport, and has been an Olympic sport since 2000.</p><p>Training usually covers basics (stances, kicks, punches, blocks), <strong>forms</strong> (poomsae or hyung/tul), <strong>sparring</strong> (kyorugi) and <strong>breaking</strong> (kyokpa).</p>`)}
+          ${card('What it is', `<p><strong>Tae Kwon Do</strong> is a Korean martial art best known for its kicks. The name breaks down as <em>tae</em> (foot), <em>kwon</em> (fist) and <em>do</em> (the way, or path). It is practiced for self-defense, fitness, discipline and sport, and has been an Olympic sport since 2000.</p><p>Training usually covers basics (stances, kicks, punches, blocks), <strong><a href="#forms">forms</a></strong> (poomsae or hyung/tul), <strong>sparring</strong> (kyorugi) and <strong>breaking</strong> (kyokpa).</p>`)}
           ${card('The five tenets', `<p>Many schools (especially ITF-style) teach five tenets:</p>${ul(['<strong>Courtesy</strong> (Ye Ui)', '<strong>Integrity</strong> (Yom Chi)', '<strong>Perseverance</strong> (In Nae)', '<strong>Self-control</strong> (Guk Gi)', '<strong>Indomitable spirit</strong> (Baekjul Boolgool)'])}`)}
           ${card('Belts (typical order)', `<p>White → yellow → green → blue → red → black. Many schools add in-between colors or stripes, especially for kids. Black belts are ranked in degrees (<em>dan</em>); students under about 15 often wear a junior black belt called a <em>poom</em> until they are old enough for dan rank.</p>`)}
           ${card('Dojang etiquette', ul(['Bow when entering and leaving the training floor.', 'Address instructors as <strong>Sabumnim</strong> (instructor) or as the school prefers, with “sir” or “ma’am.”', 'Uniform (<strong>dobok</strong>) clean, belt tied properly, shoes off the mat.', 'Be on time, stay quiet when the instructor is speaking, and ask before leaving the floor.', 'Respect partners: control your kicks and punches.']))}
@@ -758,6 +758,51 @@ mwIDAQAB
             ['Arae', 'Low section'],
           ])}</div>
         </div></section>
+
+        <section id="forms"><h2>Forms (poomsae)</h2>
+        <div class="grid cols-2">
+          ${card('What a form is', `<p>A <strong>form</strong> is a set sequence of stances, blocks, strikes and kicks performed against imaginary opponents. Different traditions use different names: <strong>poomsae</strong> (Kukkiwon and World Taekwondo), <strong>hyung</strong> (used by some schools) and <strong>tul</strong> or “patterns” (ITF). Students learn forms to build balance, power, focus and memory, and they are usually required for belt tests.</p>`)}
+          ${card('What instructors look for', ul(['Correct <strong>order</strong> of moves and turning in the right directions.', 'Strong, balanced <strong>stances</strong> with the right foot placement.', '<strong>Power and speed</strong> in the right places, with smooth rhythm and flow.', 'Eyes up and focused, with a sharp <strong>kihap</strong> where the form calls for it.', 'Finishing on the <strong>starting spot</strong>, then a bow and the return to ready.']))}
+        </div>
+        <p class="muted">Which set of forms a school teaches depends on its style, so I should ask my instructor which list and which belt order we follow.</p>
+        <div class="grid cols-2">
+          <div><h3>Taegeuk forms (Kukkiwon / World Taekwondo)</h3>${t(['Form', 'Meaning'], [
+            ['Taegeuk Il Jang (1)', 'Heaven'],
+            ['Taegeuk I Jang (2)', 'Joy'],
+            ['Taegeuk Sam Jang (3)', 'Fire'],
+            ['Taegeuk Sa Jang (4)', 'Thunder'],
+            ['Taegeuk O Jang (5)', 'Wind'],
+            ['Taegeuk Yuk Jang (6)', 'Water'],
+            ['Taegeuk Chil Jang (7)', 'Mountain'],
+            ['Taegeuk Pal Jang (8)', 'Earth'],
+          ])}
+          <p class="muted small">Black belt (dan) forms follow: Koryo, Keumgang, Taebaek, Pyongwon, Sipjin, Jitae, Cheonkwon, Hansu and Ilyeo.</p></div>
+          <div><h3>ITF patterns (colored belts)</h3>${t(['Pattern', 'Moves'], [
+            ['Chon-Ji', '19'],
+            ['Dan-Gun', '21'],
+            ['Do-San', '24'],
+            ['Won-Hyo', '28'],
+            ['Yul-Gok', '38'],
+            ['Joong-Gun', '32'],
+            ['Toi-Gye', '37'],
+            ['Hwa-Rang', '29'],
+            ['Choong-Moo', '30'],
+          ])}
+          <p class="muted small">ITF black belt patterns continue from Kwang-Gae onward, and the order above is the usual belt order.</p></div>
+        </div>
+        <div class="grid cols-2">
+          ${card('How I can help kids learn a form', ul(['Teach it in <strong>chunks</strong> (a few moves at a time), then link the chunks together.', 'Say the move names or count out loud while they practice slowly.', 'Demonstrate facing the <strong>same direction</strong> as the kids so they don’t have to mirror me.', 'Use floor markers or tape to show the starting spot and the turning points.', 'Stagger the line so every child can see the front, and let them follow a confident partner.', 'Slow first, then at speed. Accuracy matters before power.']))}
+          ${card('Common form mistakes', ul(['Forgetting the next move or doing moves out of order.', 'Turning the wrong way or ending off the starting spot.', 'Rushing, so stances are shallow and blocks are sloppy.', 'Missing or mistimed kihaps, or being too quiet.', 'Looking at the floor instead of where the technique is aimed.']))}
+        </div>
+        <h3>Quick form reminders for kids</h3>
+        ${t(['Cue', 'What to say'], [
+          ['Start', '“Bow, then ready stance. Take a breath and picture your first move.”'],
+          ['Stance', '“Tall back, strong legs, feet planted before you block.”'],
+          ['Eyes', '“Eyes up. Look where you’re about to go.”'],
+          ['Pace', '“Slow is smooth, and smooth gets fast.”'],
+          ['Finish', '“Come back to the exact spot you started on, then bow.”'],
+        ])}
+        </section>
 
         <section id="cheat-sheet"><h2>Kids class cheat sheet</h2>
         <p class="muted">What I should know when helping the instructor with kids’ classes.</p>

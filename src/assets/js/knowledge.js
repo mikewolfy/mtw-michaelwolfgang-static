@@ -24,6 +24,8 @@
   var answers = [], saved = null;
   try { saved = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { saved = null; }
   var valid = function (a) { return a && a.length === N; };
+  var historyKey = key + '.history';
+  var history = (window.QuizHistory ? QuizHistory.load(historyKey, saved) : []).filter(function (h) { return valid(h.answers); });
   function setView(n) { root.innerHTML = ''; root.appendChild(n); root.scrollIntoView({ block: 'nearest' }); }
 
   function score(a) {
@@ -51,7 +53,15 @@
       card.appendChild(el('p', { class: 'muted', text: N + ' questions · about ' + Math.ceil(N / 4) + ' minutes · results stay in this browser.' }));
       card.appendChild(el('div', { class: 'btn-row', style: 'justify-content:center;margin-top:1rem' }, [btn('Start', 'btn', start)]));
     }
-    setView(el('div', { class: 'quiz' }, [card]));
+    var wrap = el('div', { class: 'quiz' }, [card]);
+    var hist = window.QuizHistory && QuizHistory.render(history, {
+      label: function (h) { var r = score(h.answers); return r.right + '/' + N + ' · ' + r.band.name; },
+      score: function (h) { return score(h.answers).right; }, unit: ' correct',
+      view: function (h) { answers = h.answers.slice(); showResults(false); },
+      clear: function () { QuizHistory.clear(historyKey); history = []; try { localStorage.removeItem(key); } catch (e) { /* ignore */ } saved = null; showIntro(); }
+    });
+    if (hist) wrap.appendChild(hist);
+    setView(wrap);
   }
 
   function start() { answers = []; showQuestion(); }
@@ -90,7 +100,12 @@
 
   function showResults(persist) {
     var s = score(answers);
-    if (persist) { try { localStorage.setItem(key, JSON.stringify({ answers: answers, dateTaken: new Date().toISOString() })); } catch (e) { /* ignore */ } }
+    if (persist) {
+      var entry = { answers: answers, dateTaken: new Date().toISOString() };
+      try { localStorage.setItem(key, JSON.stringify(entry)); } catch (e) { /* ignore */ }
+      if (window.QuizHistory) history = QuizHistory.add(historyKey, saved, entry);
+      saved = entry;
+    }
     var wrap = el('div', { class: 'stack' });
     wrap.appendChild(el('div', { class: 'result-hero' }, [
       el('p', { class: 'eyebrow', style: 'color:#c9c2ff', text: data.heroLabel }),

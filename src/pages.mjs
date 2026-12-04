@@ -626,7 +626,7 @@ mwIDAQAB
       path: 'myers-briggs',
       title: 'Myers-Briggs Personality Test',
       description: 'Discover your Myers-Briggs personality type in 32 questions, with strengths, career paths and a guide to all 16 types.',
-      scripts: ['quiz.js', 'myers-briggs.js'],
+      scripts: ['history.js', 'quiz.js', 'myers-briggs.js'],
       body:
         pageHead({ eyebrow: 'Quiz', title: 'Myers-Briggs personality test', lede: 'Discover your personality type in 32 questions. Your answers stay in this browser — nothing is uploaded.' }) +
         section(`<div id="quiz"><noscript><div class="notice error">This quiz needs JavaScript enabled.</div></noscript></div>
@@ -638,7 +638,7 @@ mwIDAQAB
       path: 'love-languages',
       title: 'The 5 Love Languages Test',
       description: 'Discover how you prefer to give and receive love with a 30-question love languages quiz.',
-      scripts: ['quiz.js', 'love-languages.js'],
+      scripts: ['history.js', 'quiz.js', 'love-languages.js'],
       body:
         pageHead({ eyebrow: 'Quiz', title: 'The 5 love languages test', lede: 'Discover how you prefer to give and receive love. Your answers stay in this browser — nothing is uploaded.' }) +
         section(`<div id="quiz"><noscript><div class="notice error">This quiz needs JavaScript enabled.</div></noscript></div>
@@ -978,7 +978,7 @@ mwIDAQAB
         path,
         title: a.title,
         description: `A 20-statement assessment of ${a.subject === 'you' ? 'your' : 'a software team’s'} AI maturity, with a score, a maturity level and tailored tips, tools and actions to improve.`,
-        scripts: ['maturity.js'],
+        scripts: ['history.js', 'maturity.js'],
         body:
           pageHead({
             eyebrow: 'Assessment',
@@ -1028,7 +1028,7 @@ mwIDAQAB
       path: 'ocean-test',
       title: 'Big Five (OCEAN) Personality Test',
       description: 'A free 30-statement Big Five personality test measuring openness, conscientiousness, extraversion, agreeableness and neuroticism, with tips for each trait.',
-      scripts: ['bigfive.js'],
+      scripts: ['history.js', 'bigfive.js'],
       body:
         pageHead({ eyebrow: 'Quiz', title: 'Big Five (OCEAN) personality test', lede: 'Measure the five broad traits researchers use to describe personality. It takes about five minutes, and your answers stay in this browser — nothing is uploaded.' }) +
         section(`<div class="stack"><div id="quiz"><noscript><div class="notice error">This test needs JavaScript enabled.</div></noscript></div>
@@ -1041,7 +1041,7 @@ mwIDAQAB
       path: 'iq-test',
       title: 'IQ-Style Reasoning Test',
       description: 'A free 20-question reasoning quiz with number patterns, analogies, logic and spatial puzzles, with a score and answer explanations. For fun, not a clinical IQ test.',
-      scripts: ['knowledge.js'],
+      scripts: ['history.js', 'knowledge.js'],
       body:
         pageHead({ eyebrow: 'Quiz', title: 'IQ-style reasoning test', lede: '20 questions on number patterns, verbal reasoning, logic and spatial thinking. No timer, no calculator needed. For fun, not a clinical IQ test.' }) +
         section(`<div class="stack"><div id="quiz"><noscript><div class="notice error">This quiz needs JavaScript enabled.</div></noscript></div>
@@ -1075,7 +1075,7 @@ mwIDAQAB
         path,
         title: a.title,
         description: desc,
-        scripts: ['maturity.js'],
+        scripts: ['history.js', 'maturity.js'],
         body:
           pageHead({ eyebrow: 'Assessment', title: a.title, lede: `${a.intro} Your answers stay in this browser — nothing is uploaded.`, crumbs: crumbs(path, a.short) }) +
           section(`<div class="stack">
@@ -1091,7 +1091,7 @@ mwIDAQAB
       path: 'money/financial-awareness',
       title: fa.title,
       description: 'A 20-question quiz on money basics: saving, credit, investing, retirement and taxes, with explanations and tips on what to study next.',
-      scripts: ['knowledge.js'],
+      scripts: ['history.js', 'knowledge.js'],
       body:
         pageHead({ eyebrow: 'Quiz', title: fa.title, lede: 'How well do you know the money basics? 20 questions on saving, credit, investing and retirement. You see the explanation after every answer.', crumbs: crumbs('money/financial-awareness', 'Financial awareness') }) +
         section(`<div class="stack"><div id="quiz"><noscript><div class="notice error">This quiz needs JavaScript enabled.</div></noscript></div>

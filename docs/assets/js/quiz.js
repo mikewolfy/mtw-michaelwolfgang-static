@@ -23,6 +23,8 @@
     var answers = []; // array of chosen type keys, one per question answered
     var saved = null;
     try { saved = JSON.parse(localStorage.getItem(cfg.storageKey) || 'null'); } catch (e) { saved = null; }
+    var historyKey = cfg.storageKey + '.history';
+    var history = window.QuizHistory ? QuizHistory.load(historyKey, saved) : [];
 
     function setView(node) {
       root.innerHTML = '';
@@ -50,6 +52,12 @@
           el('div', { class: 'btn-row', style: 'justify-content:center;margin-top:1rem' }, [btn('Start the test', 'btn', startTest)])
         ]));
       }
+      var hist = window.QuizHistory && QuizHistory.render(history, {
+        label: function (h) { return cfg.savedHeadline(h); },
+        view: function (h) { answers = h.answers.slice(); showResults(false); },
+        clear: function () { QuizHistory.clear(historyKey); history = []; try { localStorage.removeItem(cfg.storageKey); } catch (e) { /* ignore */ } saved = null; showIntro(); }
+      });
+      if (hist) wrap.appendChild(hist);
       setView(wrap);
     }
 
@@ -103,7 +111,10 @@
     function showResults(persist) {
       var node = cfg.renderResults(answers);
       if (persist) {
-        try { localStorage.setItem(cfg.storageKey, JSON.stringify(cfg.toSaved(answers))); } catch (e) { /* ignore */ }
+        var entry = cfg.toSaved(answers);
+        try { localStorage.setItem(cfg.storageKey, JSON.stringify(entry)); } catch (e) { /* ignore */ }
+        if (window.QuizHistory) history = QuizHistory.add(historyKey, saved, entry);
+        saved = entry;
       }
       var wrap = el('div', { class: 'stack' });
       wrap.appendChild(node);

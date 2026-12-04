@@ -38,6 +38,8 @@
   var saved = null;
   try { saved = JSON.parse(localStorage.getItem(storageKey) || 'null'); } catch (e) { saved = null; }
   var valid = function (a) { return a && a.length === questions.length; };
+  var historyKey = storageKey + '.history';
+  var history = (window.QuizHistory ? QuizHistory.load(historyKey, saved) : []).filter(function (h) { return valid(h.answers); });
 
   function setView(n) { root.innerHTML = ''; root.appendChild(n); root.scrollIntoView({ block: 'nearest' }); }
 
@@ -69,6 +71,13 @@
       card.appendChild(el('div', { class: 'btn-row', style: 'justify-content:center;margin-top:1rem' }, [btn('Start the assessment', 'btn', start)]));
     }
     wrap.appendChild(card);
+    var hist = window.QuizHistory && QuizHistory.render(history, {
+      label: function (h) { var r = score(h.answers); return r.pct + '/100 · Level ' + r.level.n + ': ' + r.level.name; },
+      score: function (h) { return score(h.answers).pct; }, unit: ' pts',
+      view: function (h) { answers = h.answers.slice(); showResults(false); },
+      clear: function () { QuizHistory.clear(historyKey); history = []; try { localStorage.removeItem(storageKey); } catch (e) { /* ignore */ } saved = null; showIntro(); }
+    });
+    if (hist) wrap.appendChild(hist);
     setView(wrap);
   }
 
@@ -104,7 +113,12 @@
 
   function showResults(persist) {
     var s = score(answers);
-    if (persist) { try { localStorage.setItem(storageKey, JSON.stringify({ answers: answers, dateTaken: new Date().toISOString() })); } catch (e) { /* ignore */ } }
+    if (persist) {
+      var entry = { answers: answers, dateTaken: new Date().toISOString() };
+      try { localStorage.setItem(storageKey, JSON.stringify(entry)); } catch (e) { /* ignore */ }
+      if (window.QuizHistory) history = QuizHistory.add(historyKey, saved, entry);
+      saved = entry;
+    }
     var wrap = el('div', { class: 'stack' });
 
     wrap.appendChild(el('div', { class: 'result-hero' }, [

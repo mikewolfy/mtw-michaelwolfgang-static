@@ -93,7 +93,7 @@
       kids.push(el('h3', { text: '💡 Ideas for you' }), list(tipSet));
       wrap.appendChild(el('div', { class: 'card' }, kids));
     });
-    wrap.appendChild(el('p', { class: 'muted', text: 'The Big Five is the personality model most used in psychology research. This is a short, informal version for self-reflection, not a clinical or hiring assessment.' }));
+    wrap.appendChild(el('p', { class: 'muted', text: 'The Big Five is the personality model most used in psychology research.' }));
     wrap.appendChild(el('div', { class: 'center' }, [btn('Take the test again', 'btn', start)]));
     setView(wrap);
     window.scrollTo({ top: 0, behavior: 'smooth' });

@@ -21,7 +21,21 @@ const section = (inner, cls = '') => `<div class="wrap section ${cls}">${inner}<
 
 export function buildPages() {
   const pages = [];
-  const add = (p) => pages.push(p);
+  // Standard disclaimers appended to the bottom of assessments, calculators and financial pages.
+  const FIN_NOTE = '<strong>Educational only.</strong> These tools and this content are on my personal website for general education. They are not financial, tax, legal or investment advice and must not be used for actual financial or retirement planning. Results are simplified estimates based on assumptions that may not fit your situation, and rules, limits and rates change. For real decisions, talk to a qualified, licensed professional.';
+  const ENT_NOTE = '<strong>For entertainment only.</strong> This is an informal quiz on my personal website, offered for fun and self-reflection. It is not a validated, clinical or professional assessment, and it should not be used for hiring, medical, career or other real-world decisions.';
+  const AIM_NOTE = '<strong>Educational only.</strong> This is an informal self-assessment on my personal website, meant to start conversations about AI adoption. It is not a validated or professional assessment and should not be used for actual organizational planning or decisions.';
+  const noteFor = (path) => {
+    if (path === 'money' || path.startsWith('money/')) return FIN_NOTE;
+    if (['myers-briggs', 'love-languages', 'ocean-test', 'iq-test'].includes(path)) return ENT_NOTE;
+    if (path === 'developer/ai-maturity' || path.startsWith('developer/ai-maturity/')) return AIM_NOTE;
+    return null;
+  };
+  const add = (p) => {
+    const note = noteFor(p.path);
+    if (note) p = { ...p, body: p.body + section(`<aside class="disclaimer" role="note"><p>${note}</p></aside>`, 'disclaimer-wrap') };
+    pages.push(p);
+  };
 
   // ==========================================================================
   // Home
@@ -1045,8 +1059,7 @@ mwIDAQAB
       body:
         pageHead({ eyebrow: 'Quiz', title: 'IQ-style reasoning test', lede: '20 questions on number patterns, verbal reasoning, logic and spatial thinking. No timer, no calculator needed. For fun, not a clinical IQ test.' }) +
         section(`<div class="stack"><div id="quiz"><noscript><div class="notice error">This quiz needs JavaScript enabled.</div></noscript></div>
-        <script type="application/json" id="quiz-data">${jsonForScript(iq)}</script>
-        <p class="muted">${esc(iq.disclaimer)}</p></div>`),
+        <script type="application/json" id="quiz-data">${jsonForScript(iq)}</script></div>`),
     });
   }
 
@@ -1068,7 +1081,7 @@ mwIDAQAB
       </article>`
         )
         .join('')}</div>`;
-    const disclaimer = '<p class="muted"><strong>Educational only.</strong> Not financial, tax or legal advice. Examples and rules of thumb are US-based and general. Rules, limits and rates change, and your situation is unique, so check current details or talk to a qualified professional.</p>';
+    const disclaimer = ''; // the standard note is appended automatically by add()
     const crumbs = (path, label) => [{ label: 'Money', href: hrefFor(rootFor(path), 'money') }, { label }];
     const likert = (path, a, desc) =>
       add({

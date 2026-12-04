@@ -6,8 +6,8 @@
    "date": "November 2026",
    "category": "Fiction",
    "status": "In Progress",
-   "imageUrl": "https://covers.openlibrary.org/b/id/14815421-L.jpg",
-   "notes": "A standalone mystery from Richard Osman, following a famous author and a bodyguard who get pulled into a murder case while on the run."
+   "imageUrl": "images/books/we-solve-murders.jpg",
+   "notes": "A standalone mystery from Richard Osman, following a famous author and a bodyguard who get pulled into a murder case while on the run. I’m reading this one at the wedding."
   },
   {
    "title": "Jack Reacher - Blue Moon (#24)",
@@ -15,7 +15,7 @@
    "date": "November 2026",
    "category": "Fiction",
    "rating": 7,
-   "imageUrl": "https://covers.openlibrary.org/b/id/14425140-L.jpg",
+   "imageUrl": "images/books/blue-moon.jpg",
    "notes": "A Jack Reacher story where Reacher steps in to help an elderly man and ends up caught in a war between two rival gangs."
   },
   {
@@ -23,7 +23,7 @@
    "author": "Richard Osman",
    "date": "October 2026",
    "category": "Fiction",
-   "imageUrl": "https://covers.openlibrary.org/b/id/12002504-L.jpg",
+   "imageUrl": "images/books/man-who-died-twice.jpg",
    "notes": "Book two of the Thursday Murder Club series, as the retirees are pulled into a new case when a dangerous figure from Elizabeth’s past turns up.",
    "rating": 9
   },
@@ -33,7 +33,7 @@
    "date": "October 2026",
    "category": "Fiction",
    "status": "In Progress",
-   "imageUrl": "https://covers.openlibrary.org/b/id/15233609-L.jpg",
+   "imageUrl": "images/books/dungeon-anarchists-cookbook.jpg",
    "notes": "Book three of the Dungeon Crawler Carl series, continuing Carl and Princess Donut's fight to survive the dungeon."
   },
   {
@@ -42,7 +42,7 @@
    "date": "September 2026",
    "category": "Fiction",
    "rating": 9,
-   "imageUrl": "https://covers.openlibrary.org/b/id/11702962-L.jpg",
+   "imageUrl": "images/books/carls-doomsday-scenario.jpg",
    "notes": "Book two of the Dungeon Crawler Carl series, following Carl and Princess Donut deeper into the game-show dungeon built beneath a demolished Earth."
   },
   {
@@ -50,7 +50,7 @@
    "author": "Matt Dinniman",
    "date": "August 2026",
    "category": "Fiction",
-   "imageUrl": "https://covers.openlibrary.org/b/id/15143022-L.jpg",
+   "imageUrl": "images/books/dungeon-crawler-carl.jpg",
    "notes": "A darkly funny litRPG survival story where Carl and his cat Princess Donut fight for their lives through a dungeon built beneath the ruins of Earth."
   },
   {
@@ -58,7 +58,7 @@
    "author": "Richard Osman",
    "date": "June 2026",
    "category": "Fiction",
-   "imageUrl": "https://covers.openlibrary.org/b/id/10201431-L.jpg",
+   "imageUrl": "images/books/thursday-murder-club.jpg",
    "notes": "A cozy mystery about four retirees in a British retirement village who reopen a cold case and outwit the professionals investigating a new murder."
   },
   {
@@ -332,20 +332,6 @@
    "category": "Psychology",
    "imageUrl": "images/books/fast.and.slow.jpg",
    "notes": "A classic on cognitive biases and how human decision making often departs from strict rationality."
-  }
- ],
- "recommendationLists": [
-  {
-   "label": "Collins Book List",
-   "url": "https://www.amazon.com/dp/B07VVHPSZC?searchxofy=true&ref_=dbs_s_aps_series_rwt"
-  },
-  {
-   "label": "Sam Davies Book Lists and Summaries",
-   "url": "https://www.samuelthomasdavies.com/book-summaries/"
-  },
-  {
-   "label": "A list with several favorites",
-   "url": "https://rickkettner.com/the-best-self-help-books/"
   }
  ]
 }

@@ -44,6 +44,7 @@ export function buildPages() {
       ['🔤', 'Spell Press', 'Six letters, four words, beat the clock. A quick game I built.', 'games/spellpress'],
       ['🧩', 'Riddles & puzzles', 'The four-people bridge puzzle and other favorite logic puzzles, with hints and answers.', 'riddles'],
       ['🎈', 'Brain teasers for kids', 'Kid-friendly riddles and thinking puzzles with hints and answers.', 'kids-brain-teasers'],
+      ['🍳', 'Recipes', 'My favorite recipes, each with short, succinct instructions.', 'recipes'],
       ['🦉', 'Teach365', 'My learning site: Little Learner study guides and quizzes for Virginia SOL grades 3, 5 and 7, plus a free arcade of learning games.', 'https://teach365.org'],
     ];
 
@@ -899,6 +900,49 @@ mwIDAQAB
           <li>Have them make up a riddle of their own and try it on a friend.</li>
         </ul></div></section></div>`),
     });
+  }
+
+  // ==========================================================================
+  // Recipes (data/recipes.json): index + one short page per recipe
+  // ==========================================================================
+  {
+    const recipes = readJson('recipes.json');
+    add({
+      path: 'recipes',
+      title: 'Recipes',
+      description: 'My favorite recipes, each with a short page of succinct instructions.',
+      body:
+        pageHead({
+          eyebrow: 'In the kitchen',
+          title: 'Favorite recipes',
+          lede: 'The recipes I come back to, trimmed down to the essentials. Each one has its own short page.',
+        }) +
+        section(`<div class="recipe-grid">${recipes
+          .map(
+            (r) => `<a class="card recipe-card" href="${esc(r.slug)}/"><span class="recipe-emoji" aria-hidden="true">${r.emoji || '🍽️'}</span><h3 class="card-title">${esc(r.title)}</h3><p>${esc(r.summary)}</p><p class="muted">${esc(r.time)} · View recipe →</p></a>`
+          )
+          .join('')}</div>`),
+    });
+    for (const r of recipes) {
+      add({
+        path: `recipes/${r.slug}`,
+        title: r.title,
+        description: r.summary,
+        body:
+          pageHead({
+            eyebrow: 'Recipe',
+            title: r.title,
+            lede: r.summary,
+            crumbs: [{ label: 'Recipes', href: hrefFor(rootFor(`recipes/${r.slug}`), 'recipes') }, { label: r.title }],
+          }) +
+          section(`<div class="recipe">
+          <p class="recipe-meta"><span class="chip">⏱ ${esc(r.time)}</span> <span class="chip">🍽 ${esc(r.servings)}</span></p>
+          <div class="card"><h2>Ingredients</h2><ul class="checklist">${r.ingredients.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></div>
+          <div class="card"><h2>Instructions</h2><ol class="recipe-steps">${r.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol></div>
+          ${r.notes?.length ? `<div class="card"><h2>Notes</h2><ul>${r.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul></div>` : ''}
+          <p class="muted">Adapted from <a href="${esc(r.sourceUrl)}" target="_blank" rel="noopener">${esc(r.source)}</a>. <a href="${hrefFor(rootFor(`recipes/${r.slug}`), 'recipes')}">← All recipes</a></p></div>`),
+      });
+    }
   }
 
   // ==========================================================================

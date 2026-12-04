@@ -3,9 +3,8 @@
   "author": "Steve Jobs",
   "quote": "Simple can be harder than complex: You have to work hard to get your thinking clean to make it simple. But it’s worth it in the end because once you get there, you can move mountains.",
   "tags": [
-   "decision making",
-   "execution",
-   "vision"
+   "simplicity",
+   "focus"
   ],
   "fame": 7
  },
@@ -13,10 +12,8 @@
   "author": "Pablo Picasso",
   "quote": "Learn the rules like a pro, so you can break them like an artist",
   "tags": [
-   "decision making",
-   "execution",
-   "expertise",
-   "leadership"
+   "learning",
+   "creativity"
   ],
   "fame": 8
  },
@@ -24,9 +21,8 @@
   "author": "Dalai Lama",
   "quote": "Know the rules well, so you can break them effectively.",
   "tags": [
-   "execution",
-   "expertise",
-   "leadership"
+   "learning",
+   "wisdom"
   ],
   "fame": 6
  },
@@ -34,7 +30,8 @@
   "author": "John Maxwell",
   "quote": "Learn to say 'no' to the good so you can say 'yes' to the best.",
   "tags": [
-   "leadership"
+   "focus",
+   "decision making"
   ],
   "fame": 5
  },
@@ -42,7 +39,8 @@
   "author": "John Maxwell",
   "quote": "Leaders must be close enough to relate to others, but far enough ahead to motivate them.",
   "tags": [
-   "leadership"
+   "leadership",
+   "communication"
   ],
   "fame": 6
  },
@@ -50,7 +48,8 @@
   "author": "John Maxwell",
   "quote": "Change is inevitable. Growth is optional.",
   "tags": [
-   "leadership"
+   "change",
+   "growth"
   ],
   "fame": 7
  },
@@ -58,8 +57,7 @@
   "author": "John Maxwell",
   "quote": "Leadership is not about titles, positions, or flowcharts. It is about one life influencing another.",
   "tags": [
-   "leadership",
-   "teamwork"
+   "leadership"
   ],
   "fame": 6
  },
@@ -67,7 +65,8 @@
   "author": "Abraham Maslow",
   "quote": "One can choose to go back toward safety or forward toward growth. Growth must be chosen again and again; fear must be overcome again and again.",
   "tags": [
-   "growth"
+   "growth",
+   "mindset"
   ],
   "fame": 6
  },
@@ -75,7 +74,8 @@
   "author": "Abraham Maslow",
   "quote": "In any given moment we have two options: to step forward into growth or to step back into safety.",
   "tags": [
-   "growth"
+   "growth",
+   "mindset"
   ],
   "fame": 5
  },
@@ -126,7 +126,7 @@
   "quote": "Effective execution of a bad idea is better than the bad execution of a good idea.",
   "tags": [
    "execution",
-   "leadership"
+   "strategy"
   ],
   "fame": 5
  },
@@ -135,7 +135,7 @@
   "quote": "The most brilliant strategy won’t lead to success unless it’s executed effectively.",
   "tags": [
    "execution",
-   "leadership"
+   "strategy"
   ],
   "fame": 5
  },
@@ -151,7 +151,8 @@
   "author": "Thomas Edison",
   "quote": "Strategy without execution is hallucination.",
   "tags": [
-   "execution"
+   "execution",
+   "strategy"
   ],
   "fame": 5
  },
@@ -175,7 +176,8 @@
   "author": "Steve Jobs",
   "quote": "It doesn't make sense to hire smart people and tell them what to do; we hire smart people so they can tell us what to do.",
   "tags": [
-   "leadership"
+   "hiring",
+   "empowerment"
   ],
   "fame": 6
  },
@@ -183,7 +185,8 @@
   "author": "Bruce Lee",
   "quote": "A wise man can learn more from a foolish question than a fool can learn from a wise answer.",
   "tags": [
-   "philosophy"
+   "learning",
+   "wisdom"
   ],
   "fame": 6
  },
@@ -191,7 +194,8 @@
   "author": "Bruce Lee",
   "quote": "Do not pray for an easy life, pray for the strength to endure a difficult one.",
   "tags": [
-   "philosophy"
+   "resilience",
+   "mindset"
   ],
   "fame": 6
  },
@@ -199,6 +203,7 @@
   "author": "Albert Einstein",
   "quote": "It's not that I'm so smart, it's just that I stay with problems longer.",
   "tags": [
+   "resilience",
    "problem solving"
   ],
   "fame": 8
@@ -207,7 +212,8 @@
   "author": "Voltaire",
   "quote": "Judge a man by his questions rather than his answers.",
   "tags": [
-   "philosophy"
+   "wisdom",
+   "learning"
   ],
   "fame": 5
  },
@@ -216,7 +222,7 @@
   "quote": "In the practice of tolerance, one's enemy is the best teacher.",
   "tags": [
    "kindness",
-   "tolerance"
+   "wisdom"
   ],
   "fame": 5
  },
@@ -232,7 +238,6 @@
   "author": "Dalai Lama",
   "quote": "If you want others to be happy, practice compassion. If you want to be happy, practice compassion.",
   "tags": [
-   "compassion",
    "kindness"
   ],
   "fame": 7
@@ -241,7 +246,8 @@
   "author": "Chinese proverb",
   "quote": "When the winds of change blow, some people build walls and others build windmills.",
   "tags": [
-   "change"
+   "change",
+   "mindset"
   ],
   "fame": 7
  },
@@ -249,7 +255,9 @@
   "author": "Craig Groeschel",
   "quote": "The two currencies of empowerment are clarity and trust.",
   "tags": [
-   "leadership"
+   "trust",
+   "empowerment",
+   "communication"
   ],
   "fame": 3
  },
@@ -257,7 +265,8 @@
   "author": "Craig Groeschel",
   "quote": "People would rather follow a leader who is always real than a leader who is always right.",
   "tags": [
-   "leadership"
+   "leadership",
+   "character"
   ],
   "fame": 3
  },
@@ -265,7 +274,8 @@
   "author": "Craig Groeschel",
   "quote": "We might impress people with our strengths, but we connect with people through our weaknesses.",
   "tags": [
-   "leadership"
+   "character",
+   "trust"
   ],
   "fame": 3
  },
@@ -273,7 +283,7 @@
   "author": "Craig Groeschel",
   "quote": "The enemy of progress is complacency.",
   "tags": [
-   "leadership"
+   "growth"
   ],
   "fame": 3
  },
@@ -281,7 +291,8 @@
   "author": "Craig Groeschel",
   "quote": "The biggest threat to future success is current success.",
   "tags": [
-   "leadership"
+   "growth",
+   "success"
   ],
   "fame": 3
  },
@@ -289,7 +300,7 @@
   "author": "Craig Groeschel",
   "quote": "An organization's default mode is complacency, not urgency.",
   "tags": [
-   "leadership"
+   "change"
   ],
   "fame": 3
  },
@@ -297,6 +308,7 @@
   "author": "Craig Groeschel",
   "quote": "Delegate tasks and you'll get followers, delegate authority and you'll get leaders.",
   "tags": [
+   "empowerment",
    "leadership"
   ],
   "fame": 3
@@ -305,7 +317,8 @@
   "author": "Warren Buffett",
   "quote": "It takes 20 years to build a reputation and five minutes to ruin it. If you think about that, you'll do things differently.",
   "tags": [
-   "leadership"
+   "character",
+   "trust"
   ],
   "fame": 9
  },
@@ -313,7 +326,7 @@
   "author": "Warren Buffett",
   "quote": "You only find out who is swimming naked when the tide goes out",
   "tags": [
-   "leadership"
+   "investing"
   ],
   "fame": 8
  },
@@ -321,7 +334,8 @@
   "author": "Warren Buffett",
   "quote": "Be fearful when others are greedy and greedy when others are fearful.",
   "tags": [
-   "leadership"
+   "investing",
+   "decision making"
   ],
   "fame": 10
  },
@@ -329,7 +343,8 @@
   "author": "Warren Buffett",
   "quote": "Somebody once said that in looking for people to hire, you look for three qualities: integrity, intelligence, and energy. And if you don’t have the first, the other two will kill you. You think about it; it’s true. If you hire somebody without integrity, you really want them to be dumb and lazy.",
   "tags": [
-   "leadership"
+   "hiring",
+   "character"
   ],
   "fame": 5
  },
@@ -337,7 +352,7 @@
   "author": "Warren Buffett",
   "quote": "The most important thing to do if you find yourself in a hole is to stop digging.",
   "tags": [
-   "leadership"
+   "decision making"
   ],
   "fame": 7
  },
@@ -345,7 +360,7 @@
   "author": "Rob Fritzemeier",
   "quote": "I like your API.",
   "tags": [
-   "leadership"
+   "humor"
   ],
   "fame": 1
  },
@@ -353,7 +368,7 @@
   "author": "Ricky Bobby",
   "quote": "In the words of the late great Colonel Sanders, ‘I’m too drunk to taste this chicken’.",
   "tags": [
-   "leadership"
+   "humor"
   ],
   "fame": 4
  },
@@ -361,7 +376,7 @@
   "author": "Warren Buffett",
   "quote": "No matter how great the talent or efforts, some things just take time. You can't produce a baby in one month by getting nine women pregnant.",
   "tags": [
-   "leadership"
+   "time"
   ],
   "fame": 6
  },
@@ -369,7 +384,8 @@
   "author": "Charlie Munger",
   "quote": "You don’t have to be brilliant, only a little bit wiser than the other guys, on average, for a long time.",
   "tags": [
-   "leadership"
+   "decision making",
+   "wisdom"
   ],
   "fame": 6
  },
@@ -377,7 +393,8 @@
   "author": "Charlie Munger",
   "quote": "A majority of life’s errors are caused by forgetting what one is really trying to do.",
   "tags": [
-   "leadership"
+   "focus",
+   "decision making"
   ],
   "fame": 4
  },
@@ -385,7 +402,7 @@
   "author": "Craig Groeschel",
   "quote": "Trust is given; Mistrust is earned.",
   "tags": [
-   "leadership"
+   "trust"
   ],
   "fame": 2
  },
@@ -393,7 +410,8 @@
   "author": "Harvey Firestone",
   "quote": "The growth and development of people is the highest calling of leadership.",
   "tags": [
-   "leadership"
+   "leadership",
+   "empowerment"
   ],
   "fame": 2
  },
@@ -401,7 +419,8 @@
   "author": "Henry Ford",
   "quote": "If I had asked people what they wanted, they would have said faster horses.",
   "tags": [
-   "leadership"
+   "innovation",
+   "vision"
   ],
   "fame": 10
  },
@@ -409,7 +428,7 @@
   "author": "Fred ‘Mister’ Rogers",
   "quote": "I hope you’re proud of yourself for all the times you’ve said ‘yes’, when all it meant was extra work for you and was seemingly helpful only to somebody else.",
   "tags": [
-   "leadership"
+   "kindness"
   ],
   "fame": 5
  },
@@ -417,7 +436,7 @@
   "author": "Herbert Swope",
   "quote": "I cannot give you the formula for success, but I can give you the formula for failure, which is: Try to please everybody.",
   "tags": [
-   "leadership"
+   "success"
   ],
   "fame": 6
  },
@@ -433,7 +452,8 @@
   "author": "Craig Groeschel",
   "quote": "Without honest, timely feedback, your personal and organizational growth is always limited.",
   "tags": [
-   "leadership"
+   "feedback",
+   "growth"
   ],
   "fame": 3
  },
@@ -441,6 +461,7 @@
   "author": "Craig Groeschel",
   "quote": "Leadership cannot survive where there is no trust.",
   "tags": [
+   "trust",
    "leadership"
   ],
   "fame": 3
@@ -457,7 +478,8 @@
   "author": "Ronald Reagan",
   "quote": "The greatest leader is not necessarily the one who does the greatest things. He is the one that gets the people to do the greatest things.",
   "tags": [
-   "leadership"
+   "leadership",
+   "empowerment"
   ],
   "fame": 4
  },
@@ -465,7 +487,8 @@
   "author": "Tony Blair",
   "quote": "The art of leadership is saying no, not yes. It is very easy to say yes.",
   "tags": [
-   "leadership"
+   "focus",
+   "decision making"
   ],
   "fame": 2
  },
@@ -473,7 +496,7 @@
   "author": "Mark Gorman",
   "quote": "Leaders live by choice, not by accident.",
   "tags": [
-   "leadership"
+   "decision making"
   ],
   "fame": 1
  },
@@ -481,7 +504,8 @@
   "author": "Warren Buffett",
   "quote": "The difference between successful people and really successful people is that really successful people say no to almost everything.",
   "tags": [
-   "leadership"
+   "focus",
+   "success"
   ],
   "fame": 6
  },
@@ -489,7 +513,7 @@
   "author": "Craig Groeschel",
   "quote": "The best time to fire is before you hire.",
   "tags": [
-   "leadership"
+   "hiring"
   ],
   "fame": 3
  },
@@ -497,7 +521,8 @@
   "author": "Andy Stanley",
   "quote": "WOW ideas to life, don’t HOW them to death.",
   "tags": [
-   "leadership"
+   "execution",
+   "innovation"
   ],
   "fame": 2
  },
@@ -505,7 +530,8 @@
   "author": "Gary Haugen",
   "quote": "Fear is the difference between what you learn and what you actually do.",
   "tags": [
-   "leadership"
+   "execution",
+   "mindset"
   ],
   "fame": 1
  },
@@ -513,7 +539,8 @@
   "author": "Juliet Funt",
   "quote": "There is no space to be creative if everything is urgent.",
   "tags": [
-   "leadership"
+   "creativity",
+   "focus"
   ],
   "fame": 2
  },
@@ -521,7 +548,8 @@
   "author": "Craig Groeschel",
   "quote": "Respect is earned but honor is given.",
   "tags": [
-   "leadership"
+   "character",
+   "trust"
   ],
   "fame": 3
  },
@@ -529,7 +557,8 @@
   "author": "T.D. Jakes",
   "quote": "If you can dream it, you can achieve it. The secret to recapturing our dreams is to enjoy the pursuit of the dream, rather than to focus on the outcome.",
   "tags": [
-   "leadership"
+   "vision",
+   "mindset"
   ],
   "fame": 4
  },
@@ -537,7 +566,8 @@
   "author": "John Maxwell",
   "quote": "People never care how much you know until they know how much you care.",
   "tags": [
-   "leadership"
+   "leadership",
+   "trust"
   ],
   "fame": 9
  },
@@ -545,7 +575,8 @@
   "author": "Ray Dalio",
   "quote": "If you’re not failing, you’re not pushing your limits, and if you’re not pushing your limits, you’re not maximizing your potential.",
   "tags": [
-   "leadership"
+   "resilience",
+   "growth"
   ],
   "fame": 5
  },
@@ -553,7 +584,8 @@
   "author": "Ray Dalio",
   "quote": "Pain + Reflection = Progress.",
   "tags": [
-   "leadership"
+   "growth",
+   "resilience"
   ],
   "fame": 7
  },
@@ -561,6 +593,7 @@
   "author": "Sam Walton",
   "quote": "Outstanding leaders go out of the way to boost the self-esteem of their personnel. If people believe in themselves, it’s amazing what they can accomplish.",
   "tags": [
+   "empowerment",
    "leadership"
   ],
   "fame": 3
@@ -577,6 +610,7 @@
   "author": "Steve Jobs",
   "quote": "Innovation distinguishes between a leader and a follower.",
   "tags": [
+   "innovation",
    "leadership"
   ],
   "fame": 9
@@ -585,7 +619,8 @@
   "author": "Theodore Roosevelt",
   "quote": "Keep your eyes on the stars, and your feet on the ground",
   "tags": [
-   "leadership"
+   "vision",
+   "mindset"
   ],
   "fame": 4
  },
@@ -601,7 +636,8 @@
   "author": "Craig Groeschel",
   "quote": "A boss assigns blame, a leader assumes responsibility.",
   "tags": [
-   "leadership"
+   "leadership",
+   "character"
   ],
   "fame": 4
  },
@@ -609,7 +645,8 @@
   "author": "Craig Groeschel",
   "quote": "A boss demands loyalty, a leader extends trust.",
   "tags": [
-   "leadership"
+   "leadership",
+   "trust"
   ],
   "fame": 4
  },
@@ -617,7 +654,8 @@
   "author": "Craig Groeschel",
   "quote": "A boss controls people, a leader empowers people.",
   "tags": [
-   "leadership"
+   "leadership",
+   "empowerment"
   ],
   "fame": 4
  },
@@ -625,7 +663,8 @@
   "author": "Craig Groeschel",
   "quote": "A boss is often guarded, a leader is transparent.",
   "tags": [
-   "leadership"
+   "leadership",
+   "trust"
   ],
   "fame": 4
  },
@@ -633,7 +672,7 @@
   "author": "Craig Groeschel",
   "quote": "Hire passion, train skills.",
   "tags": [
-   "leadership"
+   "hiring"
   ],
   "fame": 3
  },
@@ -641,6 +680,7 @@
   "author": "Craig Groeschel",
   "quote": "Position may give you power to control, but trust will give you permission to lead.",
   "tags": [
+   "trust",
    "leadership"
   ],
   "fame": 3
@@ -649,7 +689,8 @@
   "author": "John Wooden",
   "quote": "Failure is not fatal, but failure to change might be.",
   "tags": [
-   "leadership"
+   "change",
+   "resilience"
   ],
   "fame": 5
  },
@@ -657,7 +698,8 @@
   "author": "John Wooden",
   "quote": "Things turn out best for the people who make the best of the way things turn out.",
   "tags": [
-   "leadership"
+   "mindset",
+   "resilience"
   ],
   "fame": 6
  },
@@ -665,7 +707,7 @@
   "author": "John Wooden",
   "quote": "Success is peace of mind, which is a direct result of self-satisfaction in knowing you made the effort to become the best of which you are capable.",
   "tags": [
-   "leadership"
+   "success"
   ],
   "fame": 5
  },
@@ -673,7 +715,8 @@
   "author": "Harry Truman",
   "quote": "It is amazing what you can accomplish if you do not care who gets the credit.",
   "tags": [
-   "leadership"
+   "teamwork",
+   "character"
   ],
   "fame": 8
  },
@@ -681,7 +724,8 @@
   "author": "Babe Ruth",
   "quote": "The loudest boos always come from the cheapest seats.",
   "tags": [
-   "leadership"
+   "resilience",
+   "mindset"
   ],
   "fame": 6
  },
@@ -689,7 +733,8 @@
   "author": "Craig Groeschel",
   "quote": "Your ability may get you to the top, but your character is what keeps you there.",
   "tags": [
-   "leadership"
+   "character",
+   "success"
   ],
   "fame": 4
  },
@@ -697,7 +742,8 @@
   "author": "Craig Groeschel",
   "quote": "Suffocate the flames of envy with a blanket of gratitude.",
   "tags": [
-   "leadership"
+   "gratitude",
+   "character"
   ],
   "fame": 3
  },
@@ -705,7 +751,7 @@
   "author": "Craig Groeschel",
   "quote": "Show more appreciation than you think you should and then double it.",
   "tags": [
-   "leadership"
+   "gratitude"
   ],
   "fame": 3
  },
@@ -713,7 +759,8 @@
   "author": "Ralph Waldo Emerson",
   "quote": "The man who knows how will always have a job the man who knows why will always be his boss.",
   "tags": [
-   "leadership"
+   "learning",
+   "vision"
   ],
   "fame": 4
  },
@@ -721,7 +768,8 @@
   "author": "Thomas Edison",
   "quote": "There are no rules here. We’re trying to accomplish something.",
   "tags": [
-   "leadership"
+   "innovation",
+   "execution"
   ],
   "fame": 3
  },
@@ -729,7 +777,8 @@
   "author": "John F. Kennedy",
   "quote": "Only those who dare to fail greatly, achieve greatly.",
   "tags": [
-   "leadership"
+   "resilience",
+   "success"
   ],
   "fame": 6
  },
@@ -737,7 +786,8 @@
   "author": "Albert Einstein",
   "quote": "Any intelligent fool can make things bigger, more complex, and more violent. It takes a touch of genius- and a lot of courage- to move in the opposite direction.",
   "tags": [
-   "leadership"
+   "simplicity",
+   "wisdom"
   ],
   "fame": 6
  },
@@ -745,7 +795,7 @@
   "author": "Steven Furtik",
   "quote": "Creativity can be like cracking a safe. It takes a while to get in, but once you're in, there's so much inside you can use.",
   "tags": [
-   "leadership"
+   "creativity"
   ],
   "fame": 1
  },
@@ -753,7 +803,7 @@
   "author": "Albert Einstein",
   "quote": "Not everything that can be counted counts, and not everything that counts can be counted.",
   "tags": [
-   "leadership"
+   "wisdom"
   ],
   "fame": 8
  },
@@ -761,7 +811,8 @@
   "author": "Albert Einstein",
   "quote": "Everybody is a genius. But if you judge a fish by its ability to climb a tree, it will live its whole life believing that it is stupid.",
   "tags": [
-   "leadership"
+   "wisdom",
+   "empowerment"
   ],
   "fame": 10
  },
@@ -769,7 +820,8 @@
   "author": "Craig Groeschel",
   "quote": "When your emotions are high, your wisdom is low.",
   "tags": [
-   "leadership"
+   "mindset",
+   "decision making"
   ],
   "fame": 3
  },
@@ -777,7 +829,8 @@
   "author": "Craig Groeschel",
   "quote": "If you live for the praise of people, you’ll die from the lack of it.",
   "tags": [
-   "leadership"
+   "character",
+   "mindset"
   ],
   "fame": 3
  },
@@ -785,7 +838,7 @@
   "author": "Craig Groeschel",
   "quote": "You can buy [someone’s] time, but you can’t buy their heart.",
   "tags": [
-   "leadership"
+   "trust"
   ],
   "fame": 3
  },
@@ -793,7 +846,8 @@
   "author": "Marcus Aurelius",
   "quote": "Waste no more time talking about great souls and how they should be. Become one yourself!",
   "tags": [
-   "leadership"
+   "character",
+   "growth"
   ],
   "fame": 7
  },
@@ -801,7 +855,7 @@
   "author": "Albert Einstein",
   "quote": "Everything should be made as simple as possible but not simpler.",
   "tags": [
-   "leadership"
+   "simplicity"
   ],
   "fame": 9
  },
@@ -809,7 +863,7 @@
   "author": "David Allen",
   "quote": "You can do anything, but not everything.",
   "tags": [
-   "leadership"
+   "focus"
   ],
   "fame": 5
  },
@@ -817,7 +871,8 @@
   "author": "Thomas Edison",
   "quote": "I have not failed. I’ve just found 10,000 ways that won’t work.",
   "tags": [
-   "leadership"
+   "resilience",
+   "innovation"
   ],
   "fame": 10
  },
@@ -825,7 +880,8 @@
   "author": "Craig Groeschel",
   "quote": "The potential of your organization rests on the strength of its people.",
   "tags": [
-   "leadership"
+   "leadership",
+   "teamwork"
   ],
   "fame": 3
  },
@@ -833,7 +889,8 @@
   "author": "Craig Groeschel",
   "quote": "As leaders, we want to work to promote potential, not just performance.",
   "tags": [
-   "leadership"
+   "leadership",
+   "growth"
   ],
   "fame": 3
  },
@@ -841,6 +898,7 @@
   "author": "Craig Groeschel",
   "quote": "Humility is usually a better indicator of potential than misplaced confidence.",
   "tags": [
+   "character",
    "leadership"
   ],
   "fame": 3
@@ -849,7 +907,8 @@
   "author": "Craig Groeschel",
   "quote": "Centered leaders don’t produce followers. Centered leaders create leaders.",
   "tags": [
-   "leadership"
+   "leadership",
+   "empowerment"
   ],
   "fame": 3
  },
@@ -857,7 +916,8 @@
   "author": "Craig Groeschel",
   "quote": "“It’s not what you do occasionally that makes your organization successful. It’s what you do consistently.",
   "tags": [
-   "leadership"
+   "execution",
+   "success"
   ],
   "fame": 3
  },
@@ -865,7 +925,8 @@
   "author": "Craig Groeschel",
   "quote": "Self-absorbed leaders produce resentful followers.",
   "tags": [
-   "leadership"
+   "leadership",
+   "character"
   ],
   "fame": 3
  },
@@ -873,7 +934,8 @@
   "author": "Bill Gates",
   "quote": "As we look ahead into the next century, leaders will be those who empower others.",
   "tags": [
-   "leadership"
+   "leadership",
+   "empowerment"
   ],
   "fame": 3
  },
@@ -881,7 +943,8 @@
   "author": "Lao Tzu",
   "quote": "To lead people, walk behind them.",
   "tags": [
-   "leadership"
+   "leadership",
+   "character"
   ],
   "fame": 7
  },
@@ -889,7 +952,7 @@
   "author": "African Proverb",
   "quote": "If you want to go fast, go alone. If you want to go far, go together.",
   "tags": [
-   "leadership"
+   "teamwork"
   ],
   "fame": 9
  },
@@ -897,7 +960,8 @@
   "author": "Theodore Roosevelt",
   "quote": "The best leader is the one who has sense enough to pick good men to do what he wants done, and the self-restraint to keep from meddling with them while they do it.",
   "tags": [
-   "leadership"
+   "leadership",
+   "empowerment"
   ],
   "fame": 3
  },
@@ -905,7 +969,8 @@
   "author": "Andy Stanley",
   "quote": "Your friends will determine the quality and direction of your life.",
   "tags": [
-   "leadership"
+   "growth",
+   "wisdom"
   ],
   "fame": 4
  },
@@ -913,7 +978,7 @@
   "author": "Mother Teresa",
   "quote": "Spread love everywhere you go. Let no one ever come to you without leaving happier.",
   "tags": [
-   "leadership"
+   "kindness"
   ],
   "fame": 8
  },
@@ -921,7 +986,7 @@
   "author": "Ralph Waldo Emerson",
   "quote": "Cultivate the habit of being grateful for every good thing that comes to you, and to give thanks continuously. And because all things have contributed to your advancement, you should include all things in your gratitude.",
   "tags": [
-   "leadership"
+   "gratitude"
   ],
   "fame": 4
  },
@@ -929,7 +994,7 @@
   "author": "C.S. Lewis",
   "quote": "True humility is not thinking less of yourself; it is thinking of yourself less.",
   "tags": [
-   "leadership"
+   "character"
   ],
   "fame": 9
  },
@@ -937,7 +1002,8 @@
   "author": "Lao Tzu",
   "quote": "If you are depressed you are living in the past. If you are anxious you are living in the future. If you are at peace you are living in the present.",
   "tags": [
-   "leadership"
+   "mindset",
+   "wisdom"
   ],
   "fame": 8
  },
@@ -945,8 +1011,8 @@
   "author": "Buddha",
   "quote": "Thousands of candles can be lighted from a single candle, and the life of the candle will not be shortened. Happiness never decreases by being shared.",
   "tags": [
-   "leadership",
-   "philosophy"
+   "kindness",
+   "wisdom"
   ],
   "fame": 8
  },
@@ -954,7 +1020,8 @@
   "author": "Craig Groeschel",
   "quote": "Successful people do consistently what other people do occasionally.",
   "tags": [
-   "leadership"
+   "success",
+   "execution"
   ],
   "fame": 4
  },
@@ -962,7 +1029,8 @@
   "author": "Jim Rohn",
   "quote": "The challenge of leadership is to be strong, but not rude; be kind, but not weak; be thoughtful, but not lazy; be humble, but not timid; be proud, but not arrogant; have humor, but without folly.",
   "tags": [
-   "leadership"
+   "leadership",
+   "character"
   ],
   "fame": 5
  },
@@ -970,7 +1038,8 @@
   "author": "Bob Goff",
   "quote": "Assume you don’t need permission to do good.",
   "tags": [
-   "leadership"
+   "kindness",
+   "execution"
   ],
   "fame": 3
  },
@@ -978,7 +1047,8 @@
   "author": "Arnold H. Glasow",
   "quote": "A good leader takes a little more than his share of the blame, a little less than his share of the credit.",
   "tags": [
-   "leadership"
+   "leadership",
+   "character"
   ],
   "fame": 3
  },
@@ -986,7 +1056,7 @@
   "author": "Martin Luther King, Jr.",
   "quote": "Our lives begin to end the day we become silent about things that matter.",
   "tags": [
-   "leadership"
+   "character"
   ],
   "fame": 8
  },
@@ -994,7 +1064,7 @@
   "author": "Martin Luther King, Jr.",
   "quote": "I have decided to stick to love…Hate is too great a burden to bear.",
   "tags": [
-   "leadership"
+   "kindness"
   ],
   "fame": 8
  },
@@ -1002,7 +1072,7 @@
   "author": "Martin Luther King, Jr.",
   "quote": "Change does not roll in on the wheels of inevitability, but comes through continuous struggle.",
   "tags": [
-   "leadership"
+   "change"
   ],
   "fame": 5
  },
@@ -1010,7 +1080,7 @@
   "author": "George S. Patton Jr.",
   "quote": "Pressure makes diamonds.",
   "tags": [
-   "leadership"
+   "resilience"
   ],
   "fame": 5
  },
@@ -1018,7 +1088,7 @@
   "author": "F. Scott Fitzgerald",
   "quote": "The test of a first-rate intelligence is the ability to hold two opposed ideas in mind at the same time and still retain the ability to function.",
   "tags": [
-   "leadership"
+   "wisdom"
   ],
   "fame": 8
  },
@@ -1026,7 +1096,8 @@
   "author": "Charlie Munger",
   "quote": "I never allow myself to have an opinion on anything that I don’t know the other side’s argument better than they do.",
   "tags": [
-   "leadership"
+   "decision making",
+   "learning"
   ],
   "fame": 5
  },
@@ -1034,7 +1105,8 @@
   "author": "General Colin Powell, former U.S. Secretary of State",
   "quote": "Leadership is solving problems. The day soldiers stop bringing you their problems is the day you have stopped leading them. They have either lost confidence that you can help or concluded you do not care. Either case is a failure of leadership",
   "tags": [
-   "leadership"
+   "leadership",
+   "problem solving"
   ],
   "fame": 6
  },
@@ -1042,7 +1114,8 @@
   "author": "Craig Groeschel",
   "quote": "The key to growth is not doing more, but doing more of what really matters.",
   "tags": [
-   "leadership"
+   "growth",
+   "focus"
   ],
   "fame": 3
  },
@@ -1050,7 +1123,8 @@
   "author": "Craig Groeschel",
   "quote": "You can have control, or you can have growth, but you can't have both.",
   "tags": [
-   "leadership"
+   "growth",
+   "empowerment"
   ],
   "fame": 3
  },
@@ -1058,7 +1132,7 @@
   "author": "Tony Robbins",
   "quote": "Stop being afraid of what could go wrong, and start being excited of what could go right.",
   "tags": [
-   "leadership"
+   "mindset"
   ],
   "fame": 4
  },
@@ -1066,6 +1140,7 @@
   "author": "Craig Groeschel",
   "quote": "Healthy systems never happen by accident. They are created.",
   "tags": [
+   "execution",
    "leadership"
   ],
   "fame": 3
@@ -1074,7 +1149,7 @@
   "author": "Benjamin Franklin",
   "quote": "It is a grand mistake to think of being great without goodness and I pronounce it as certain that there was never a truly great man that was not at the same time truly virtuous.",
   "tags": [
-   "leadership"
+   "character"
   ],
   "fame": 3
  },
@@ -1082,7 +1157,8 @@
   "author": "Annie Dillard",
   "quote": "How we spend our days is, of course, how we spend our lives. What we do with this hour, and that one, is what we are doing. A schedule defends from chaos and whim. It is a net for catching days.",
   "tags": [
-   "leadership"
+   "time",
+   "wisdom"
   ],
   "fame": 7
  },
@@ -1090,7 +1166,8 @@
   "author": "Maya Angelou",
   "quote": "I've learned that people will forget what you said, people will forget what you did, but people will never forget how you made them feel.",
   "tags": [
-   "leadership"
+   "kindness",
+   "communication"
   ],
   "fame": 10
  },
@@ -1098,7 +1175,8 @@
   "author": "Andy Grove",
   "quote": "Bad companies are destroyed by crises; good companies survive them; great companies are improved by them.",
   "tags": [
-   "leadership"
+   "resilience",
+   "change"
   ],
   "fame": 4
  },
@@ -1106,7 +1184,8 @@
   "author": "John Maxwell",
   "quote": "If you don’t change the direction you are going, then you’re likely to end up where you’re heading…",
   "tags": [
-   "leadership"
+   "change",
+   "decision making"
   ],
   "fame": 4
  },
@@ -1114,7 +1193,7 @@
   "author": "John Maxwell",
   "quote": "You cannot overestimate the unimportance of practically everything.",
   "tags": [
-   "leadership"
+   "focus"
   ],
   "fame": 3
  },
@@ -1122,7 +1201,8 @@
   "author": "Thomas J. Watson",
   "quote": "Nothing so conclusively proves a man's ability to lead others as what he does from day to day to lead himself.",
   "tags": [
-   "leadership"
+   "leadership",
+   "character"
   ],
   "fame": 3
  },
@@ -1130,7 +1210,8 @@
   "author": "Warren Buffett",
   "quote": "You only have to do a very few things right in your life so long as you don’t do too many things wrong.",
   "tags": [
-   "leadership"
+   "decision making",
+   "wisdom"
   ],
   "fame": 3
  },
@@ -1138,7 +1219,8 @@
   "author": "Theodore Roosevelt",
   "quote": "It is not the critic who counts; not the man who points out how the strong man stumbles, or where the doer of deeds could have done them better. The credit belongs to the man who is actually in the arena, whose face is marred by dust and sweat and blood; who strives valiantly; who errs, who comes short again and again... who at the best knows in the end the triumph of high achievement, and who at the worst, if he fails, at least fails while daring greatly.",
   "tags": [
-   "leadership"
+   "resilience",
+   "character"
   ],
   "fame": 10
  },
@@ -1146,7 +1228,8 @@
   "author": "Joseph Campbell",
   "quote": "The cave you fear to enter holds the treasure you seek.",
   "tags": [
-   "leadership"
+   "resilience",
+   "growth"
   ],
   "fame": 7
  },
@@ -1154,7 +1237,8 @@
   "author": "Dwight D. Eisenhower",
   "quote": "I have two kinds of problems, the urgent and the important. The urgent are not important, and the important are never urgent.",
   "tags": [
-   "leadership"
+   "focus",
+   "time"
   ],
   "fame": 8
  },
@@ -1162,7 +1246,8 @@
   "author": "Craig Groeschel",
   "quote": "Discipline is choosing between what you want now and what you want most.",
   "tags": [
-   "leadership"
+   "focus",
+   "mindset"
   ],
   "fame": 4
  },
@@ -1170,23 +1255,15 @@
   "author": "Craig Groeschel",
   "quote": "The biggest issue with communication is the illusion that it has taken place.",
   "tags": [
-   "leadership"
+   "communication"
   ],
   "fame": 4
- },
- {
-  "author": "Henry Ford",
-  "quote": "If I had asked the public what they wanted, they would have said a faster horse.",
-  "tags": [
-   "leadership"
-  ],
-  "fame": 10
  },
  {
   "author": "Bryant McGill",
   "quote": "Your calm mind is the ultimate weapon against your challenges. So relax.",
   "tags": [
-   "leadership"
+   "mindset"
   ],
   "fame": 3
  },
@@ -1194,7 +1271,7 @@
   "author": "Alan Cohen",
   "quote": "There is virtue in work and there is virtue in rest. Use both and overlook neither.",
   "tags": [
-   "leadership"
+   "time"
   ],
   "fame": 2
  },
@@ -1202,8 +1279,8 @@
   "author": "Albert Einstein",
   "quote": "If I were given one hour to save the planet, I would spend 59 minutes defining the problem and one minute resolving it.",
   "tags": [
-   "leadership",
-   "problem solving"
+   "problem solving",
+   "decision making"
   ],
   "fame": 7
  },
@@ -1211,7 +1288,8 @@
   "author": "Steve Jobs",
   "quote": "Focus and simplicity… Once you get there, you can move mountains.",
   "tags": [
-   "leadership"
+   "focus",
+   "simplicity"
   ],
   "fame": 6
  },
@@ -1219,7 +1297,8 @@
   "author": "Martin Luther King, Jr.",
   "quote": "Only in the darkness can you see the stars.",
   "tags": [
-   "leadership"
+   "mindset",
+   "resilience"
   ],
   "fame": 9
  },
@@ -1227,7 +1306,8 @@
   "author": "Paul Erdos",
   "quote": "It is not enough to be in the right place at the right time. You should also have an open mind at the right time.",
   "tags": [
-   "leadership"
+   "mindset",
+   "learning"
   ],
   "fame": 1
  },
@@ -1235,7 +1315,8 @@
   "author": "Albert Einstein",
   "quote": "The secret to creativity is knowing how to hide your sources.",
   "tags": [
-   "leadership"
+   "creativity",
+   "learning"
   ],
   "fame": 6
  },
@@ -1243,7 +1324,8 @@
   "author": "Zig Ziglar",
   "quote": "Lack of direction, not lack of time, is the problem. We all have twenty-four hour days.",
   "tags": [
-   "leadership"
+   "focus",
+   "time"
   ],
   "fame": 4
  },
@@ -1251,7 +1333,8 @@
   "author": "Zig Ziglar",
   "quote": "Rich people have small TVs and big libraries, and poor people have small libraries and big TVs.",
   "tags": [
-   "leadership"
+   "learning",
+   "growth"
   ],
   "fame": 5
  },
@@ -1259,7 +1342,7 @@
   "author": "Zig Ziglar",
   "quote": "People often say that motivation doesn’t last. Well, neither does bathing – that’s why we recommend it daily.",
   "tags": [
-   "leadership"
+   "mindset"
   ],
   "fame": 7
  },
@@ -1267,7 +1350,7 @@
   "author": "Harold Wilson",
   "quote": "He who rejects change is the architect of decay. The only human institution which rejects progress is the cemetery.",
   "tags": [
-   "leadership"
+   "change"
   ],
   "fame": 3
  },
@@ -1275,7 +1358,8 @@
   "author": "Steve Jobs",
   "quote": "People think focus means saying yes to the thing you've got to focus on. But that's not what it means at all. It means saying no to the hundred other good ideas that there are. You have to pick carefully. I'm actually as proud of the things we haven't done as the things I have done. Innovation is saying no to 1,000 things.",
   "tags": [
-   "leadership"
+   "focus",
+   "decision making"
   ],
   "fame": 7
  },
@@ -1283,7 +1367,8 @@
   "author": "John Maxwell",
   "quote": "Leaders must be close enough to relate to others, but far enough ahead to motivate them.",
   "tags": [
-   "leadership"
+   "leadership",
+   "communication"
   ],
   "fame": 6
  },
@@ -1299,7 +1384,7 @@
   "author": "Felix Dennis",
   "quote": "Ideas don’t make you rich. The correct execution of ideas does.",
   "tags": [
-   "leadership"
+   "execution"
   ],
   "fame": 2
  },
@@ -1307,7 +1392,8 @@
   "author": "George S. Patton Jr.",
   "quote": "A good plan, violently executed now is better than a perfect plan tomorrow.",
   "tags": [
-   "leadership"
+   "execution",
+   "decision making"
   ],
   "fame": 6
  },
@@ -1315,7 +1401,7 @@
   "author": "Michael Dell",
   "quote": "Ideas are a commodity. Execution of them is not.",
   "tags": [
-   "leadership"
+   "execution"
   ],
   "fame": 3
  },
@@ -1323,7 +1409,7 @@
   "author": "Steve Jobs",
   "quote": "To me, ideas are worth nothing unless executed. They are just a multiplier. Execution is worth millions.",
   "tags": [
-   "leadership"
+   "execution"
   ],
   "fame": 4
  },
@@ -1331,7 +1417,7 @@
   "author": "Melchor Lim",
   "quote": "There is no exercise better for the improvement of our world than reaching down on a daily basis to lift someone up.",
   "tags": [
-   "leadership"
+   "kindness"
   ],
   "fame": 1
  },
@@ -1339,7 +1425,7 @@
   "author": "Mark Twain",
   "quote": "Continuous improvement is better than delayed perfection.",
   "tags": [
-   "leadership"
+   "growth"
   ],
   "fame": 4
  },
@@ -1347,7 +1433,8 @@
   "author": "Craig Groeschel",
   "quote": "Our importance isn't a reflection of who we are, but of who we empower. It's not what happens in our presence that determines our effectiveness, but in our absence.",
   "tags": [
-   "leadership"
+   "leadership",
+   "empowerment"
   ],
   "fame": 2
  },
@@ -1355,7 +1442,7 @@
   "author": "Charles Kettering",
   "quote": "A problem well stated is a problem half-solved.",
   "tags": [
-   "leadership"
+   "problem solving"
   ],
   "fame": 4
  },
@@ -1363,7 +1450,8 @@
   "author": "Lao Tzu",
   "quote": "A leader is best when people barely know he exists, when his work is done, his aim fulfilled, they will say: we did it ourselves.",
   "tags": [
-   "leadership"
+   "leadership",
+   "empowerment"
   ],
   "fame": 8
  },
@@ -1371,7 +1459,8 @@
   "author": "Vala Afshar",
   "quote": "We are not a team because we work together. We are a team because we respect, trust, and care for each other.",
   "tags": [
-   "leadership"
+   "teamwork",
+   "trust"
   ],
   "fame": 2
  },
@@ -1379,7 +1468,8 @@
   "author": "Albert Einstein",
   "quote": "If you can't explain it simply, you don't understand it well enough.",
   "tags": [
-   "leadership"
+   "simplicity",
+   "learning"
   ],
   "fame": 9
  },
@@ -1387,7 +1477,8 @@
   "author": "James Clear",
   "quote": "Every action you take is a vote for the type of person you wish to become. No single instance will transform your beliefs, but as the votes build up, so does the evidence of your new identity. This is one reason why meaningful change does not require radical change. Small habits can make a meaningful difference by providing evidence of a new identity. And if a change is meaningful, it is actually big. That's the paradox of making small improvements.",
   "tags": [
-   "leadership"
+   "growth",
+   "mindset"
   ],
   "fame": 6
  },
@@ -1395,7 +1486,8 @@
   "author": "James Clear",
   "quote": "When you fall in love with the process rather than the product, you don’t have to wait to give yourself permission to be happy. You can be satisfied anytime your system is running.",
   "tags": [
-   "leadership"
+   "mindset",
+   "growth"
   ],
   "fame": 4
  }

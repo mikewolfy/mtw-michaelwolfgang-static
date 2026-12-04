@@ -33,6 +33,7 @@ export const NAV = [
       { label: 'Big Five (OCEAN) Test', path: 'ocean-test', desc: 'Five-trait personality profile' },
       { label: 'IQ-Style Reasoning Test', path: 'iq-test', desc: '20 logic & pattern questions' },
       { label: 'Spell Press', path: 'games/spellpress', desc: 'A quick spelling game' },
+      { label: 'Space Defender', path: 'games/space-defender', desc: 'Arcade shooter, touch ready' },
       { label: 'Riddles & Puzzles', path: 'riddles', desc: 'Logic puzzles with answers' },
       { label: 'Recipes', path: 'recipes', desc: 'Favorite recipes, short & simple' },
       { label: 'Kids Brain Teasers', path: 'kids-brain-teasers', desc: 'Riddles & puzzles for kids' },
@@ -119,7 +120,7 @@ function footer(root) {
       </div>
       <div>
         <h4>Reading &amp; fun</h4>
-        <ul>${a('booklist', 'Book List')}${a('quotes', 'Quotes')}${a('running-results', 'Running Results')}${a('pace-calculator', 'Pace Calculator')}${a('games/spellpress', 'Spell Press')}${a('riddles', 'Riddles & Puzzles')}${a('recipes', 'Recipes')}${a('kids-brain-teasers', 'Kids Brain Teasers')}${a('ocean-test', 'Big Five (OCEAN) Test')}${a('iq-test', 'IQ-Style Test')}</ul>
+        <ul>${a('booklist', 'Book List')}${a('quotes', 'Quotes')}${a('running-results', 'Running Results')}${a('pace-calculator', 'Pace Calculator')}${a('games/spellpress', 'Spell Press')}${a('games/space-defender', 'Space Defender')}${a('riddles', 'Riddles & Puzzles')}${a('recipes', 'Recipes')}${a('kids-brain-teasers', 'Kids Brain Teasers')}${a('ocean-test', 'Big Five (OCEAN) Test')}${a('iq-test', 'IQ-Style Test')}</ul>
       </div>
       <div>
         <h4>Money</h4>

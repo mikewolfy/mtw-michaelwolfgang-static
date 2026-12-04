@@ -22,16 +22,18 @@ const section = (inner, cls = '') => `<div class="wrap section ${cls}">${inner}<
 export function buildPages() {
   const pages = [];
   // Standard disclaimers appended to the bottom of assessments, calculators and financial pages.
-  const FIN_NOTE = 'The tools and content on this page are provided on my personal website for general information, education and fun only. They are <strong>not</strong> financial, tax, legal or investment advice and are <strong>not intended for actual financial or retirement planning</strong>. Results are simplified estimates built on assumptions that may not fit your situation, and rules, limits and rates change. For real decisions, talk to a qualified, licensed professional.';
-  const QUIZ_NOTE = 'This is an informal tool on my personal website, offered for self-reflection and fun. It is <strong>not</strong> a scientifically validated, clinical or professional assessment and is <strong>not intended for real planning or decision-making</strong>, such as hiring, medical, career or organizational decisions.';
+  const FIN_NOTE = '<strong>Educational only.</strong> These tools and this content are on my personal website for general education. They are not financial, tax, legal or investment advice and must not be used for actual financial or retirement planning. Results are simplified estimates based on assumptions that may not fit your situation, and rules, limits and rates change. For real decisions, talk to a qualified, licensed professional.';
+  const ENT_NOTE = '<strong>For entertainment only.</strong> This is an informal quiz on my personal website, offered for fun and self-reflection. It is not a validated, clinical or professional assessment, and it should not be used for hiring, medical, career or other real-world decisions.';
+  const AIM_NOTE = '<strong>Educational only.</strong> This is an informal self-assessment on my personal website, meant to start conversations about AI adoption. It is not a validated or professional assessment and should not be used for actual organizational planning or decisions.';
   const noteFor = (path) => {
     if (path === 'money' || path.startsWith('money/')) return FIN_NOTE;
-    if (['myers-briggs', 'love-languages', 'ocean-test', 'iq-test'].includes(path) || path === 'developer/ai-maturity' || path.startsWith('developer/ai-maturity/')) return QUIZ_NOTE;
+    if (['myers-briggs', 'love-languages', 'ocean-test', 'iq-test'].includes(path)) return ENT_NOTE;
+    if (path === 'developer/ai-maturity' || path.startsWith('developer/ai-maturity/')) return AIM_NOTE;
     return null;
   };
   const add = (p) => {
     const note = noteFor(p.path);
-    if (note) p = { ...p, body: p.body + section(`<aside class="disclaimer" role="note"><strong class="disclaimer-title">Please note</strong><p>${note}</p></aside>`, 'disclaimer-wrap') };
+    if (note) p = { ...p, body: p.body + section(`<aside class="disclaimer" role="note"><p>${note}</p></aside>`, 'disclaimer-wrap') };
     pages.push(p);
   };
 
@@ -1057,8 +1059,7 @@ mwIDAQAB
       body:
         pageHead({ eyebrow: 'Quiz', title: 'IQ-style reasoning test', lede: '20 questions on number patterns, verbal reasoning, logic and spatial thinking. No timer, no calculator needed. For fun, not a clinical IQ test.' }) +
         section(`<div class="stack"><div id="quiz"><noscript><div class="notice error">This quiz needs JavaScript enabled.</div></noscript></div>
-        <script type="application/json" id="quiz-data">${jsonForScript(iq)}</script>
-        <p class="muted">${esc(iq.disclaimer)}</p></div>`),
+        <script type="application/json" id="quiz-data">${jsonForScript(iq)}</script></div>`),
     });
   }
 

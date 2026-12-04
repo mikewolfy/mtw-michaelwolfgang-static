@@ -57,5 +57,35 @@
    "Don't reuse raw marinade as a sauce unless you boil it first."
   ],
   "source": "My own recipe"
+ },
+ {
+  "slug": "la-siesta-white-salsa",
+  "title": "La Siesta-Style White Salsa",
+  "emoji": "🌶️",
+  "summary": "Creamy green chile salsa, a copycat of the late La Siesta's.",
+  "time": "10 min + 8 to 24 hr chilling",
+  "servings": "About 2½ cups",
+  "ingredients": [
+   "1½ to 2 cups sour cream",
+   "1 cup roasted green chilies (Hatch, Anaheim or canned)",
+   "2 cloves garlic, minced",
+   "1 tsp salt",
+   "½ tsp red pepper flakes",
+   "½ tsp lemon juice",
+   "¼ tsp black pepper",
+   "¼ tsp ground cumin",
+   "⅛ tsp cayenne pepper",
+   "2 dashes hot sauce"
+  ],
+  "steps": [
+   "Blend the chilies, garlic, salt, red pepper flakes, lemon juice, black pepper, cumin, cayenne and hot sauce until smooth.",
+   "Stir the blend into the sour cream until uniform.",
+   "Chill 8 to 24 hours so the flavors meld.",
+   "Serve with chips or tacos."
+  ],
+  "notes": [
+   "Use the smaller amount of sour cream for a spicier, greener salsa."
+  ],
+  "source": "A copycat of La Siesta's white salsa, from a Reddit r/rva post"
  }
 ]

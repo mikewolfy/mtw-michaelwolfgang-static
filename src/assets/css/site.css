@@ -725,3 +725,9 @@ table.ref-table tr.total td { font-weight: 700; border-top: 2px solid var(--bord
 table.ref-table tr.current td { background: var(--accent-soft); }
 table.ref-table tr.short td { background: var(--danger-soft); color: var(--danger); }
 .calc-results .result-hero { margin: 0; }
+
+/* Disclaimer */
+.disclaimer-wrap { padding-top: 0; padding-bottom: 2.5rem; }
+.disclaimer { border: 1px solid var(--border-strong); border-left: 5px solid var(--warning); background: var(--warning-soft); border-radius: var(--radius-sm); padding: 1rem 1.2rem; }
+.disclaimer-title { display: block; color: var(--warning); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 0.3rem; }
+.disclaimer p { margin: 0; font-size: 0.93rem; }

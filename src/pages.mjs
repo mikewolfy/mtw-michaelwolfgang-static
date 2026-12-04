@@ -21,7 +21,19 @@ const section = (inner, cls = '') => `<div class="wrap section ${cls}">${inner}<
 
 export function buildPages() {
   const pages = [];
-  const add = (p) => pages.push(p);
+  // Standard disclaimers appended to the bottom of assessments, calculators and financial pages.
+  const FIN_NOTE = 'The tools and content on this page are provided on my personal website for general information, education and fun only. They are <strong>not</strong> financial, tax, legal or investment advice and are <strong>not intended for actual financial or retirement planning</strong>. Results are simplified estimates built on assumptions that may not fit your situation, and rules, limits and rates change. For real decisions, talk to a qualified, licensed professional.';
+  const QUIZ_NOTE = 'This is an informal tool on my personal website, offered for self-reflection and fun. It is <strong>not</strong> a scientifically validated, clinical or professional assessment and is <strong>not intended for real planning or decision-making</strong>, such as hiring, medical, career or organizational decisions.';
+  const noteFor = (path) => {
+    if (path === 'money' || path.startsWith('money/')) return FIN_NOTE;
+    if (['myers-briggs', 'love-languages', 'ocean-test', 'iq-test'].includes(path) || path === 'developer/ai-maturity' || path.startsWith('developer/ai-maturity/')) return QUIZ_NOTE;
+    return null;
+  };
+  const add = (p) => {
+    const note = noteFor(p.path);
+    if (note) p = { ...p, body: p.body + section(`<aside class="disclaimer" role="note"><strong class="disclaimer-title">Please note</strong><p>${note}</p></aside>`, 'disclaimer-wrap') };
+    pages.push(p);
+  };
 
   // ==========================================================================
   // Home
@@ -1068,7 +1080,7 @@ mwIDAQAB
       </article>`
         )
         .join('')}</div>`;
-    const disclaimer = '<p class="muted"><strong>Educational only.</strong> Not financial, tax or legal advice. Examples and rules of thumb are US-based and general. Rules, limits and rates change, and your situation is unique, so check current details or talk to a qualified professional.</p>';
+    const disclaimer = ''; // the standard note is appended automatically by add()
     const crumbs = (path, label) => [{ label: 'Money', href: hrefFor(rootFor(path), 'money') }, { label }];
     const likert = (path, a, desc) =>
       add({

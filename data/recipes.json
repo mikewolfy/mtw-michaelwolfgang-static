@@ -28,5 +28,34 @@
   ],
   "source": "Once Upon a Chef (adapted from Gourmet)",
   "sourceUrl": "https://www.onceuponachef.com/recipes/caesar-salad-dressing.html"
+ },
+ {
+  "slug": "grilled-pork-tenderloin",
+  "title": "Grilled Pork Tenderloin",
+  "emoji": "🔥",
+  "summary": "A soy, Dijon and honey marinade, grilled to 150°F.",
+  "time": "20 min + marinating",
+  "servings": "4 servings (2 tenderloins)",
+  "ingredients": [
+   "2 pork tenderloins (about 1 to 1½ lb each), silver skin trimmed",
+   "⅓ cup soy sauce",
+   "2 Tbsp Dijon mustard",
+   "2 Tbsp honey",
+   "3 cloves garlic, minced",
+   "½ tsp black pepper"
+  ],
+  "steps": [
+   "Whisk the soy sauce, Dijon, honey, garlic and pepper. Add the pork in a bag or dish and turn to coat.",
+   "Marinate in the fridge for 2 to 4 hours.",
+   "Heat the grill to medium-high. Remove the pork and shake off the excess marinade.",
+   "Grill, turning every few minutes, until a thermometer reads about 150°F, 15 to 20 minutes.",
+   "Rest 5 minutes, then slice."
+  ],
+  "notes": [
+   "Amounts are a starting point. Adjust to taste.",
+   "Check the temperature early and often, since tenderloin cooks quickly.",
+   "Don't reuse raw marinade as a sauce unless you boil it first."
+  ],
+  "source": "My own recipe"
  }
 ]

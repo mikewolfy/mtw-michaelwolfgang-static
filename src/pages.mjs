@@ -940,7 +940,7 @@ mwIDAQAB
           <div class="card"><h2>Ingredients</h2><ul class="checklist">${r.ingredients.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></div>
           <div class="card"><h2>Instructions</h2><ol class="recipe-steps">${r.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol></div>
           ${r.notes?.length ? `<div class="card"><h2>Notes</h2><ul>${r.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul></div>` : ''}
-          <p class="muted">Adapted from <a href="${esc(r.sourceUrl)}" target="_blank" rel="noopener">${esc(r.source)}</a>. <a href="${hrefFor(rootFor(`recipes/${r.slug}`), 'recipes')}">← All recipes</a></p></div>`),
+          <p class="muted">${r.sourceUrl ? `Adapted from <a href="${esc(r.sourceUrl)}" target="_blank" rel="noopener">${esc(r.source)}</a>.` : `${esc(r.source || '')}.`} <a href="${hrefFor(rootFor(`recipes/${r.slug}`), 'recipes')}">← All recipes</a></p></div>`),
       });
     }
   }

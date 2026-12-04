@@ -43,6 +43,7 @@ export function buildPages() {
       ['🧠', 'Personality tests', 'Myers-Briggs and the 5 Love Languages — free and private.', 'myers-briggs'],
       ['🔤', 'Spell Press', 'Six letters, four words, beat the clock. A quick game I built.', 'games/spellpress'],
       ['🧩', 'Riddles & puzzles', 'The four-people bridge puzzle and other favorite logic puzzles, with hints and answers.', 'riddles'],
+      ['🎈', 'Brain teasers for kids', 'Kid-friendly riddles and thinking puzzles with hints and answers.', 'kids-brain-teasers'],
       ['🦉', 'Teach365', 'My learning site: Little Learner study guides and quizzes for Virginia SOL grades 3, 5 and 7, plus a free arcade of learning games.', 'https://teach365.org'],
     ];
 
@@ -781,6 +782,122 @@ mwIDAQAB
           )
           .join('\n')}
         </section></div>`),
+    });
+  }
+
+  // ==========================================================================
+  // Brain teasers for kids
+  // ==========================================================================
+  {
+    const warm = [
+      ['What has hands but cannot clap?', 'A clock.'],
+      ['What has legs but cannot walk?', 'A table (or a chair).'],
+      ['What can you catch but never throw?', 'A cold.'],
+      ['What goes up but never comes back down?', 'Your age.'],
+      ['What has an eye but cannot see?', 'A needle.'],
+      ['What has teeth but cannot bite?', 'A comb.'],
+      ['What building has the most stories?', 'A library.'],
+      ['I am tall when I am young and short when I am old. What am I?', 'A candle.'],
+      ['What begins with T, ends with T, and has T inside it?', 'A teapot.'],
+      ['Which is heavier: a pound of feathers or a pound of bricks?', 'Neither. They both weigh one pound.'],
+      ['What has a thumb and four fingers but is not alive?', 'A glove.'],
+      ['What runs all day but never gets anywhere?', 'Water in a river (or a clock’s second hand).'],
+    ];
+    const teasers = [
+      {
+        id: 'cookies', level: 'Easy', title: 'The cookie plate',
+        prompt: 'There are 5 cookies on a plate and you take away 3. How many cookies do <em>you</em> have?',
+        hint: 'Read the question carefully. Who is it asking about?',
+        answer: '<strong>3.</strong> The question asks how many <em>you</em> have, and you took 3 cookies.',
+      },
+      {
+        id: 'rooster', level: 'Easy', title: 'The rooster’s egg',
+        prompt: 'A rooster lays an egg on top of a pointed roof. Which way does the egg roll?',
+        hint: 'Think about who lays eggs.',
+        answer: 'Roosters do not lay eggs. Hens do, so there is no egg to roll!',
+      },
+      {
+        id: 'maya', level: 'Easy', title: 'Four children',
+        prompt: 'Maya’s mom has four children. The first is named April, the second is May, and the third is June. What is the name of the fourth child?',
+        hint: 'Read the first sentence again: whose children are they?',
+        answer: '<strong>Maya.</strong> They are Maya’s mom’s children, so Maya is one of the four.',
+      },
+      {
+        id: 'sequence', level: 'Medium', title: 'What number comes next?',
+        prompt: 'Look at this pattern: <strong>1, 1, 2, 3, 5, 8, ?</strong> What number comes next?',
+        hint: 'Look at how 2, 3 and 5 relate to the numbers before them.',
+        answer: '<strong>13.</strong> Each number is the two numbers before it added together: 5 + 8 = 13. This is called the Fibonacci sequence, and it shows up in sunflowers and seashells.',
+      },
+      {
+        id: 'socks', level: 'Medium', title: 'Socks in the dark',
+        prompt: 'A drawer holds 10 red socks and 10 blue socks, all mixed up. The lights are off and you cannot see. How many socks must you pull out to be <em>sure</em> you have a matching pair?',
+        hint: 'What is the worst luck you could have after two socks?',
+        answer: '<strong>3.</strong> The first two socks might be one red and one blue. The third sock must match one of them, because there are only two colors.',
+      },
+      {
+        id: 'cats', level: 'Medium', title: 'Cats and mice',
+        prompt: 'Three cats catch three mice in three minutes. At the same speed, how many cats does it take to catch 100 mice in 100 minutes?',
+        hint: 'How many mice does one cat catch in three minutes?',
+        answer: '<strong>3 cats.</strong> Each cat catches one mouse every three minutes. In 100 minutes, each cat catches 100 ÷ 3 mice, so three cats catch 100 mice together.',
+      },
+      {
+        id: 'pancakes', level: 'Medium', title: 'Three pancakes',
+        prompt: 'Two dads and two sons shared pancakes. Each of them ate exactly one pancake, and only <strong>three</strong> pancakes were eaten. How is that possible?',
+        hint: 'Could one person be both a dad and a son?',
+        answer: 'There were only <strong>three people</strong>: a grandfather, his son, and his grandson. The middle one is a dad <em>and</em> a son, so that counts as two dads and two sons.',
+      },
+      {
+        id: 'ball', level: 'Tricky', title: 'The pencil and the eraser',
+        prompt: 'A pencil and an eraser cost $1.10 together. The pencil costs $1.00 more than the eraser. How much does the eraser cost?',
+        hint: 'It is not 10 cents. Try 10 cents and check that the pencil costs exactly $1.00 more.',
+        answer: '<strong>5 cents.</strong> If the eraser is 5¢, the pencil is $1.05, which is exactly $1.00 more, and together they cost $1.10. With a 10¢ eraser the pencil would be $1.10 and the total $1.20.',
+      },
+      {
+        id: 'clock', level: 'Tricky', title: 'The striking clock',
+        prompt: 'A clock takes 6 seconds to strike 6 o’clock. How long does it take to strike 12 o’clock?',
+        hint: 'Count the pauses between the strikes, not the strikes.',
+        answer: '<strong>13.2 seconds.</strong> Six strikes have 5 pauses, so each pause is 6 ÷ 5 = 1.2 seconds. Twelve strikes have 11 pauses, and 11 × 1.2 = 13.2 seconds.',
+      },
+      {
+        id: 'boxes', level: 'Tricky', title: 'The mislabeled fruit boxes',
+        prompt: 'Three boxes are labeled <strong>Apples</strong>, <strong>Oranges</strong>, and <strong>Apples &amp; Oranges</strong>. Every label is wrong. You may take out one piece of fruit from one box, without looking inside. How do you fix all three labels?',
+        hint: 'Since every label is wrong, one box tells you the most. Which one?',
+        answer: 'Pick from the box labeled <strong>Apples &amp; Oranges</strong>. Its label is wrong, so it holds only one kind of fruit. Say you pull out an apple: that box is Apples. The box labeled Oranges cannot be oranges, and apples are taken, so it holds the mix. The last box is Oranges. If you pull out an orange, swap the roles of apples and oranges.',
+      },
+    ];
+    const chip = (l) => `<span class="chip">${l}</span>`;
+    const puzzle = (z, i) => `<article class="card puzzle" id="${z.id}">
+      <div class="puzzle-head"><h3 class="card-title">${i + 1}. ${z.title}</h3>${chip(z.level)}</div>
+      <p>${z.prompt}</p>
+      <details class="qa"><summary><span class="num" aria-hidden="true">💡</span><span>Hint</span></summary><div class="answer"><p>${z.hint}</p></div></details>
+      <details class="qa"><summary><span class="num" aria-hidden="true">✅</span><span>Answer</span></summary><div class="answer"><p>${z.answer}</p></div></details>
+    </article>`;
+    add({
+      path: 'kids-brain-teasers',
+      title: 'Brain Teasers for Kids',
+      description: 'Fun riddles and brain teasers for kids, with hints and answers, from easy warm-ups to tricky thinkers.',
+      body:
+        pageHead({
+          eyebrow: 'For kids',
+          title: 'Brain teasers for kids',
+          lede: 'Riddles and puzzles that are fun to solve together. Start with the warm-ups, then try the thinkers. Try each one first, then open the hint, and last the answer.',
+        }) +
+        section(`<div class="stack">
+        <p class="muted">Jump to: <a href="#warmups">Warm-up riddles</a> · <a href="#thinkers">Thinking puzzles</a> · <a href="#together">Solving together</a> · <a href="../riddles/">Harder puzzles for grown-ups</a></p>
+        <section id="warmups"><h2>Warm-up riddles</h2>
+        ${warm
+          .map(
+            ([q, a], i) => `<details class="qa"><summary><span class="num">${i + 1}</span><span>${q}</span></summary><div class="answer"><p>${a}</p></div></details>`
+          )
+          .join('\n')}
+        </section>
+        <section id="thinkers"><h2>Thinking puzzles</h2><div class="stack">${teasers.map(puzzle).join('\n')}</div></section>
+        <section id="together"><h2>Solving together</h2>
+        <div class="card"><ul class="checklist">
+          <li>Let kids guess out loud first. A wrong guess is part of the fun.</li>
+          <li>Open the hint before the answer, and ask “why?” after each answer.</li>
+          <li>Have them make up a riddle of their own and try it on a friend.</li>
+        </ul></div></section></div>`),
     });
   }
 

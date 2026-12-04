@@ -15,6 +15,29 @@
   };
   var el = Fin.el;
 
+  // Persistent store: localStorage, falling back to a cookie when storage is blocked.
+  Fin.store = {
+    get: function (key) {
+      try { var v = localStorage.getItem(key); if (v != null) return JSON.parse(v); } catch (e) { /* fall through */ }
+      try {
+        var m = document.cookie.split('; ').filter(function (c) { return c.indexOf(encodeURIComponent(key) + '=') === 0; })[0];
+        if (m) return JSON.parse(decodeURIComponent(m.slice(m.indexOf('=') + 1)));
+      } catch (e) { /* ignore */ }
+      return null;
+    },
+    set: function (key, val) {
+      var json = JSON.stringify(val), ok = false;
+      try { localStorage.setItem(key, json); ok = true; } catch (e) { /* fall through */ }
+      if (!ok) {
+        try { document.cookie = encodeURIComponent(key) + '=' + encodeURIComponent(json) + '; max-age=31536000; path=/; SameSite=Lax'; } catch (e) { /* ignore */ }
+      }
+    },
+    remove: function (key) {
+      try { localStorage.removeItem(key); } catch (e) { /* ignore */ }
+      try { document.cookie = encodeURIComponent(key) + '=; max-age=0; path=/; SameSite=Lax'; } catch (e) { /* ignore */ }
+    }
+  };
+
   Fin.usd = function (n) {
     if (!isFinite(n)) return '—';
     var s = Math.round(Math.abs(n)).toLocaleString('en-US');
@@ -33,8 +56,7 @@
   Fin.form = function (container, groups, storageKey, onChange) {
     var defaults = {}, inputs = {}, timer = null;
     groups.forEach(function (g) { g.fields.forEach(function (f) { defaults[f.id] = f.value; }); });
-    var saved = null;
-    try { saved = JSON.parse(localStorage.getItem(storageKey) || 'null'); } catch (e) { saved = null; }
+    var saved = Fin.store.get(storageKey);
     var values = {};
     Object.keys(defaults).forEach(function (k) { values[k] = saved && saved[k] != null ? saved[k] : defaults[k]; });
 
@@ -47,14 +69,23 @@
       });
       return v;
     }
+    function persist() { Fin.store.set(storageKey, read()); }
     function changed() {
+      persist(); // save right away so nothing is lost if the tab is closed
       clearTimeout(timer);
-      timer = setTimeout(function () {
-        var v = read();
-        try { localStorage.setItem(storageKey, JSON.stringify(v)); } catch (e) { /* ignore */ }
-        onChange(v);
-      }, 80);
+      timer = setTimeout(function () { onChange(read()); }, 80);
     }
+    // Save again when the tab is hidden or closed, and pick up edits made in another tab.
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') persist(); });
+    window.addEventListener('pagehide', persist);
+    window.addEventListener('storage', function (e) {
+      if (e.key !== storageKey || !e.newValue) return;
+      try {
+        var v = JSON.parse(e.newValue);
+        Object.keys(inputs).forEach(function (k) { if (v[k] != null) inputs[k].value = String(v[k]); });
+        onChange(read());
+      } catch (err) { /* ignore */ }
+    });
 
     groups.forEach(function (g) {
       var card = el('div', { class: 'card calc-group' }, [el('h2', { text: g.title })]);
@@ -87,7 +118,7 @@
     var reset = el('button', { type: 'button', class: 'btn btn-ghost btn-sm', text: 'Reset to defaults' });
     reset.addEventListener('click', function () {
       Object.keys(inputs).forEach(function (k) { inputs[k].value = String(defaults[k]); });
-      try { localStorage.removeItem(storageKey); } catch (e) { /* ignore */ }
+      Fin.store.remove(storageKey);
       onChange(read());
     });
     container.appendChild(el('div', { class: 'center' }, [reset]));

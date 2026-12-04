@@ -1497,6 +1497,7 @@ mwIDAQAB
   {
     const quotes = readJson('quotes.json');
     const authors = [...new Set(quotes.map((q) => q.author))].sort((a, b) => a.localeCompare(b));
+    const authorCount = (a) => quotes.filter((q) => q.author === a).length;
     const tags = [...new Set(quotes.flatMap((q) => q.tags))].sort((a, b) => a.localeCompare(b));
     add({
       path: 'quotes',
@@ -1512,15 +1513,15 @@ mwIDAQAB
         section(`
       <div class="toolbar" role="search">
         <div><label for="q">Search</label><input id="q" type="search" placeholder="Search quotes, authors, tags…" autocomplete="off"></div>
-        <div><label for="author">Author</label><select id="author"><option value="">All authors</option>${authors.map((a) => `<option>${esc(a)}</option>`).join('')}</select></div>
+        <div><label for="author">Author</label><select id="author"><option value="">All authors</option>${authors.map((a) => `<option value="${esc(a)}">${esc(a)} (${authorCount(a)})</option>`).join('')}</select></div>
         <div><label for="tag">Tag</label><select id="tag"><option value="">All tags</option>${tags.map((t) => `<option>${esc(t)}</option>`).join('')}</select></div>
-        <div><label for="sort">Sort by</label><select id="sort"><option value="author-asc">Author (A–Z)</option><option value="author-desc">Author (Z–A)</option><option value="quote-asc">Quote (A–Z)</option><option value="quote-desc">Quote (Z–A)</option></select></div>
+        <div><label for="sort">Sort by</label><select id="sort"><option value="fame-desc">Most well-known first</option><option value="fame-asc">Least well-known first</option><option value="author-asc">Author (A–Z)</option><option value="author-desc">Author (Z–A)</option><option value="quote-asc">Quote (A–Z)</option><option value="quote-desc">Quote (Z–A)</option></select></div>
       </div>
       <p class="result-count"><span id="count" aria-live="polite"></span><button class="btn btn-ghost btn-sm" type="button" id="reset" hidden>Clear filters</button></p>
       <div id="quote-list">
       ${quotes
         .map(
-          (q) => `<article class="quote" data-author="${esc(q.author)}" data-quote="${esc(q.quote)}" data-tags="${esc(q.tags.join('|'))}" data-search="${esc((q.author + ' ' + q.quote + ' ' + q.tags.join(' ')).toLowerCase())}">
+          (q) => `<article class="quote" data-author="${esc(q.author)}" data-fame="${q.fame ?? 3}" data-quote="${esc(q.quote)}" data-tags="${esc(q.tags.join('|'))}" data-search="${esc((q.author + ' ' + q.quote + ' ' + q.tags.join(' ')).toLowerCase())}">
         <blockquote>“${esc(q.quote)}”</blockquote>
         <div class="quote-meta"><button class="quote-author" type="button" data-pick-author="${esc(q.author)}" title="Show only quotes by ${esc(q.author)}">— ${esc(q.author)}</button>
         ${q.tags.map((t) => `<button class="chip" type="button" data-pick-tag="${esc(t)}">${esc(t)}</button>`).join('')}</div>

@@ -33,7 +33,7 @@
 
   var questions = [];
   data.dimensions.forEach(function (d, di) { d.questions.forEach(function (q) { questions.push({ text: q, dim: di }); }); });
-  var storageKey = 'aiMaturity.' + data.slug + '.v1';
+  var storageKey = (data.storagePrefix || 'aiMaturity') + '.' + data.slug + '.v1';
   var answers = [];
   var saved = null;
   try { saved = JSON.parse(localStorage.getItem(storageKey) || 'null'); } catch (e) { saved = null; }
@@ -108,7 +108,7 @@
     var wrap = el('div', { class: 'stack' });
 
     wrap.appendChild(el('div', { class: 'result-hero' }, [
-      el('p', { class: 'eyebrow', style: 'color:#c9c2ff', text: data.short + ' AI maturity · Level ' + s.level.n + ' of 5' }),
+      el('p', { class: 'eyebrow', style: 'color:#c9c2ff', text: (data.heroLabel || (data.short + ' AI maturity')) + ' · Level ' + s.level.n + ' of 5' }),
       el('div', { class: 'type', style: 'font-size:clamp(2.4rem,7vw,3.8rem);letter-spacing:0', text: s.pct + ' / 100' }),
       el('h2', { text: s.level.name }),
       el('p', { text: s.level.summary })

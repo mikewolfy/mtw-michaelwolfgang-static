@@ -44,6 +44,9 @@ export function buildPages() {
       ['🔤', 'Spell Press', 'Six letters, four words, beat the clock. A quick game I built.', 'games/spellpress'],
       ['🧩', 'Riddles & puzzles', 'The four-people bridge puzzle and other favorite logic puzzles, with hints and answers.', 'riddles'],
       ['🎈', 'Brain teasers for kids', 'Kid-friendly riddles and thinking puzzles with hints and answers.', 'kids-brain-teasers'],
+      ['🧬', 'Big Five (OCEAN) test', 'A 30-statement personality profile across openness, conscientiousness, extraversion, agreeableness and neuroticism.', 'ocean-test'],
+      ['🧠', 'IQ-style reasoning test', '20 questions on patterns, logic and spatial reasoning, with explanations.', 'iq-test'],
+      ['💰', 'Money & financial health', 'A plain-English guide plus financial health, retirement readiness and financial awareness assessments.', 'money'],
       ['🍳', 'Recipes', 'My favorite recipes, each with short, succinct instructions.', 'recipes'],
       ['🦉', 'Teach365', 'My learning site: Little Learner study guides and quizzes for Virginia SOL grades 3, 5 and 7, plus a free arcade of learning games.', 'https://teach365.org'],
     ];
@@ -137,7 +140,11 @@ export function buildPages() {
     body: `<p>Personal finance is an important part of any adult’s life, especially for those of us with kids and families depending on us. The basics are pretty simple, but not very well understood — we spend more time researching our next TV than our investment options.</p>
       <h3>3 major keys to individual investing success</h3>
       <ol><li>Minimize costs (taxes and fees)</li><li>Minimize risk through diversification</li><li>Eliminate emotion by automating investing and rebalancing</li></ol>
-      <p>I share more on my little investing site: ${ext(PRUDENT, 'prudentheed.com ↗')}</p>`,
+      <p>I share more on my little investing site: ${ext(PRUDENT, 'prudentheed.com ↗')}</p>
+      <ul class="links">
+        <li><a href="${u('money')}">Financial health guide &amp; assessments →</a></li>
+        <li><a href="${u('money/retirement-readiness')}">Retirement readiness check →</a></li>
+      </ul>`,
   })}
   ${feature({
     img: 'cloud-datacenter.jpg',
@@ -1010,6 +1017,162 @@ mwIDAQAB
     });
     quizPage(ai.individual);
     quizPage(ai.team);
+  }
+
+  // ==========================================================================
+  // Big Five (OCEAN) test and IQ-style reasoning test
+  // ==========================================================================
+  {
+    const oc = readJson('ocean.json');
+    add({
+      path: 'ocean-test',
+      title: 'Big Five (OCEAN) Personality Test',
+      description: 'A free 30-statement Big Five personality test measuring openness, conscientiousness, extraversion, agreeableness and neuroticism, with tips for each trait.',
+      scripts: ['bigfive.js'],
+      body:
+        pageHead({ eyebrow: 'Quiz', title: 'Big Five (OCEAN) personality test', lede: 'Measure the five broad traits researchers use to describe personality. It takes about five minutes, and your answers stay in this browser — nothing is uploaded.' }) +
+        section(`<div class="stack"><div id="quiz"><noscript><div class="notice error">This test needs JavaScript enabled.</div></noscript></div>
+        <script type="application/json" id="quiz-data">${jsonForScript(oc)}</script>
+        <section><h2>The five traits</h2><ul class="checklist">${oc.traits.map((t) => `<li><strong>${esc(t.name)}.</strong> ${esc(t.blurb)}</li>`).join('')}</ul>
+        <p class="muted">Unlike type systems such as Myers-Briggs, the Big Five places you on a scale for each trait, and it is the model most used in psychology research.</p></section></div>`),
+    });
+    const iq = readJson('iq.json');
+    add({
+      path: 'iq-test',
+      title: 'IQ-Style Reasoning Test',
+      description: 'A free 20-question reasoning quiz with number patterns, analogies, logic and spatial puzzles, with a score and answer explanations. For fun, not a clinical IQ test.',
+      scripts: ['knowledge.js'],
+      body:
+        pageHead({ eyebrow: 'Quiz', title: 'IQ-style reasoning test', lede: '20 questions on number patterns, verbal reasoning, logic and spatial thinking. No timer, no calculator needed. For fun, not a clinical IQ test.' }) +
+        section(`<div class="stack"><div id="quiz"><noscript><div class="notice error">This quiz needs JavaScript enabled.</div></noscript></div>
+        <script type="application/json" id="quiz-data">${jsonForScript(iq)}</script>
+        <p class="muted">${esc(iq.disclaimer)}</p></div>`),
+    });
+  }
+
+  // ==========================================================================
+  // Money: hub, financial guide, and three assessments
+  // ==========================================================================
+  {
+    const mh = readJson('money-health.json');
+    const fa = readJson('money-awareness.json');
+    const levelCards = (a) =>
+      `<div class="level-grid">${a.levels
+        .map(
+          (l) => `<article class="card level-card" data-level="${l.n}">
+        <div class="lvl" aria-hidden="true">${l.n}</div>
+        <div><h3>${esc(l.name)}</h3><p class="tagline">${esc(l.tagline)}</p></div>
+        <div class="lc-body"><p>${esc(l.summary)}</p>
+        <h4>What it looks like</h4><ul>${l.signs.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+        <h4>How to level up</h4><ul>${l.next.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+      </article>`
+        )
+        .join('')}</div>`;
+    const disclaimer = '<p class="muted"><strong>Educational only.</strong> Not financial, tax or legal advice. Examples and rules of thumb are US-based and general. Rules, limits and rates change, and your situation is unique, so check current details or talk to a qualified professional.</p>';
+    const crumbs = (path, label) => [{ label: 'Money', href: hrefFor(rootFor(path), 'money') }, { label }];
+    const likert = (path, a, desc) =>
+      add({
+        path,
+        title: a.title,
+        description: desc,
+        scripts: ['maturity.js'],
+        body:
+          pageHead({ eyebrow: 'Assessment', title: a.title, lede: `${a.intro} Your answers stay in this browser — nothing is uploaded.`, crumbs: crumbs(path, a.short) }) +
+          section(`<div class="stack">
+          <div id="quiz"><noscript><div class="notice error">This assessment needs JavaScript enabled.</div></noscript></div>
+          <script type="application/json" id="quiz-data">${jsonForScript({ scale: mh.scale, ...a })}</script>
+          <section><h2>What it measures</h2><ul class="checklist">${a.dimensions.map((d) => `<li><strong>${esc(d.name)}.</strong> ${esc(d.blurb)}</li>`).join('')}</ul></section>
+          <section><h2>The five levels</h2><p class="muted">From very immature (1) to very mature (5). After you finish, your level is highlighted here.</p>${levelCards(a)}</section>
+          ${disclaimer}</div>`),
+      });
+    likert('money/financial-health', mh.health, 'A 20-statement financial health check covering spending, savings, debt, protection and planning, with a score, a level and tips to improve.');
+    likert('money/retirement-readiness', mh.retirement, 'A 20-statement retirement readiness check covering saving, your number, investing, income and risks, with a score, a level and tips to improve.');
+    add({
+      path: 'money/financial-awareness',
+      title: fa.title,
+      description: 'A 20-question quiz on money basics: saving, credit, investing, retirement and taxes, with explanations and tips on what to study next.',
+      scripts: ['knowledge.js'],
+      body:
+        pageHead({ eyebrow: 'Quiz', title: fa.title, lede: 'How well do you know the money basics? 20 questions on saving, credit, investing and retirement. You see the explanation after every answer.', crumbs: crumbs('money/financial-awareness', 'Financial awareness') }) +
+        section(`<div class="stack"><div id="quiz"><noscript><div class="notice error">This quiz needs JavaScript enabled.</div></noscript></div>
+        <script type="application/json" id="quiz-data">${jsonForScript(fa)}</script>${disclaimer}</div>`),
+    });
+
+    // ---- Guide ----
+    const fv = (monthly, years, rate = 0.07) => {
+      const r = rate / 12, n = years * 12;
+      return Math.round(monthly * ((Math.pow(1 + r, n) - 1) / r));
+    };
+    const usd = (n) => '$' + n.toLocaleString('en-US');
+    const rows = [10, 20, 30, 40].map((y) => `<tr><td class="first">${y} years</td><td>${usd(500 * 12 * y)}</td><td>${usd(fv(500, y))}</td></tr>`).join('');
+    const block = (id, title, inner) => `<section id="${id}"><h2>${title}</h2>${inner}</section>`;
+    const ul = (items) => `<ul class="checklist">${items.map((i) => `<li>${i}</li>`).join('')}</ul>`;
+    const sections = [
+      ['pillars', 'What financial health means', `<p>Financial health is not about being rich. It is being able to handle today’s bills, absorb surprises, and move toward your goals with less stress. A useful way to think about it is four pillars:</p>
+        ${ul(['<strong>Spend:</strong> live within your means and know where the money goes', '<strong>Save:</strong> hold a cushion for emergencies and set money aside for goals', '<strong>Borrow:</strong> use debt carefully and protect your credit', '<strong>Plan:</strong> insure the big risks, invest for the long term and prepare for retirement'])}
+        <p>Small, automatic habits beat big, occasional efforts. The rest of this guide takes the pillars one at a time.</p>`],
+      ['numbers', 'Know your numbers', `<p>You cannot manage what you cannot see. Start with three numbers:</p>
+        ${ul(['<strong>Net worth:</strong> everything you own minus everything you owe. The trend matters more than the starting point.', '<strong>Monthly cash flow:</strong> income minus spending. It should be positive.', '<strong>Savings rate:</strong> the share of your income you save and invest. Many planners suggest aiming for 15% or more toward retirement alone, and 20% overall is a common target.'])}
+        <p>Pull three months of bank and card statements, sort spending into needs, wants and savings, and write the totals down. That one hour is the best first step you can take.</p>`],
+      ['budget', 'A budget that works', `<p>A budget is a plan for your money, not a punishment. Pick the simplest approach you will actually follow:</p>
+        ${ul(['<strong>50/30/20:</strong> about 50% to needs, 30% to wants, 20% to saving and debt payoff. Adjust the numbers for your cost of living.', '<strong>Pay yourself first:</strong> automate savings on payday and spend what is left.', '<strong>Zero-based:</strong> give every dollar a job each month so nothing is left unassigned.'])}
+        <p>Plan for irregular costs such as car repairs, holidays and annual fees by setting aside a little each month, so they stop feeling like emergencies.</p>`],
+      ['emergency', 'Your emergency fund', `<p>An emergency fund is cash set aside for job loss, medical bills and repairs. It keeps surprises from becoming debt.</p>
+        ${ul(['Start with a first goal of $1,000 or one month of essential expenses', 'Build toward three to six months of essential expenses. Aim higher if your income is irregular or you support others.', 'Keep it in an insured, easy-to-reach savings account, ideally a high-yield one', 'Refill it after you use it'])}`],
+      ['debt', 'Debt and credit', `<p>Not all debt is equal. A mortgage at a moderate rate is very different from a credit card at 25%.</p>
+        ${ul(['<strong>Avalanche:</strong> pay minimums on everything, then put extra money on the highest-interest debt. It minimizes total interest.', '<strong>Snowball:</strong> pay the smallest balance first for quick wins. It costs more interest but can keep you motivated.', '<strong>Credit score basics:</strong> payment history and credit utilization matter most, followed by the age of your accounts. Pay on time and keep card balances well below your limits.', 'Check your free credit reports at AnnualCreditReport.com at least once a year and dispute errors'])}`],
+      ['protect', 'Protect what you have', `<p>Insurance is for losses you could not afford to cover yourself.</p>
+        ${ul(['<strong>Health:</strong> an unexpected medical bill is one of the most common causes of debt', '<strong>Disability and life:</strong> if anyone depends on your income, term life and disability coverage are usually the most cost-effective ways to protect them', '<strong>Home, renters and auto:</strong> make sure liability limits are high enough, and use a higher deductible to lower your premium if you have a cushion', '<strong>Estate basics:</strong> a will, named beneficiaries on accounts, and powers of attorney. Beneficiary designations override a will, so keep them current.'])}`],
+      ['investing', 'Investing basics', `<p>Investing is how savings outgrow inflation. A few ideas do most of the work:</p>
+        ${ul(['<strong>Compound growth:</strong> returns earn returns. Time is the strongest lever you have, so start early, even with small amounts.', '<strong>Rule of 72:</strong> divide 72 by your annual return to estimate how many years it takes money to double. At 6%, about 12 years.', '<strong>Diversify:</strong> own many companies and asset types through broad index funds instead of a few individual stocks.', '<strong>Watch fees:</strong> a 1% annual fee versus 0.1% can cost a large share of your final balance over decades.', '<strong>Match risk to time horizon:</strong> money you need within a few years belongs in safer places, and long-term money can take more stock exposure.', '<strong>Stay the course:</strong> markets fall sometimes. Selling in a panic locks in the loss. Regular investing and rebalancing help you avoid it.'])}
+        <h3>What steady investing can do</h3>
+        <p class="muted">Illustration only: $500 per month at a constant 7% annual return. Real returns vary and are not guaranteed.</p>
+        <div class="table-wrap"><table class="ref-table"><thead><tr><th>Time</th><th>You contributed</th><th>It could grow to</th></tr></thead><tbody>${rows}</tbody></table></div>`],
+      ['retirement', 'Retirement basics', `<p>Retirement saving is a long game, and the tax-advantaged accounts do a lot of the work.</p>
+        ${ul(['<strong>Employer plan (401(k) or 403(b)):</strong> contribute at least enough to get any employer match, which is an immediate return on your money', '<strong>IRA:</strong> an individual account you open yourself. <strong>Traditional</strong> contributions may be deductible now and are taxed on withdrawal. <strong>Roth</strong> contributions are taxed now and qualified withdrawals are tax-free. Income and contribution limits change, so check the current rules.', '<strong>How much:</strong> a common target is 15% of income including employer contributions, and a rough retirement number is about 25 times your annual spending (the 4% rule of thumb)', '<strong>Social Security:</strong> benefits rise the longer you wait to claim, up to age 70. Check your estimate at ssa.gov.', '<strong>Healthcare:</strong> plan for premiums and out-of-pocket costs, which are among the largest retirement expenses'])}`],
+      ['habits', 'A 30-day starter plan', `<p>You do not need to fix everything at once. Work through one item a few days at a time:</p>
+        ${ul(['<strong>Week 1:</strong> total three months of spending and list every account, asset and debt to find your net worth', '<strong>Week 2:</strong> open a separate high-yield savings account and automate a transfer on payday', '<strong>Week 3:</strong> list all debts with rates, pick a payoff order and set up automatic minimum payments', '<strong>Week 4:</strong> confirm your employer match, check beneficiaries on all accounts and book a yearly money review on your calendar'])}`],
+      ['mistakes', 'Common mistakes to avoid', ul(['Not capturing a free employer match', 'Carrying high-interest card debt while saving at low interest', 'Having no emergency fund, then borrowing when something breaks', 'Chasing hot tips or timing the market', 'Ignoring fees on funds and accounts', 'Cashing out retirement accounts when changing jobs', 'Lifestyle creep: letting spending rise with every raise', 'Putting off insurance and estate basics until it is too late'])],
+      ['glossary', 'Quick glossary', `<dl class="glossary">${[
+        ['APR', 'Annual percentage rate: the yearly cost of borrowing, including fees.'],
+        ['Asset allocation', 'How your investments are split among stocks, bonds and cash.'],
+        ['Expense ratio', 'The yearly fee a fund charges, as a percent of your investment.'],
+        ['Index fund', 'A fund that tracks a market index, usually at very low cost.'],
+        ['Net worth', 'Assets minus liabilities.'],
+        ['Rebalancing', 'Adjusting your investments back to your target mix.'],
+        ['Utilization', 'The share of your credit limit you are using.'],
+      ].map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl>`],
+    ];
+    add({
+      path: 'money/guide',
+      title: 'Financial Health Guide',
+      description: 'A plain-English guide to financial health: budgeting, emergency funds, debt and credit, insurance, investing basics, retirement, and a 30-day starter plan.',
+      body:
+        pageHead({ eyebrow: 'Money', title: 'Financial health guide', lede: 'The essentials of personal finance in plain English, from budgeting and debt to investing and retirement.', crumbs: crumbs('money/guide', 'Guide') }) +
+        section(`<div class="stack">
+        <p class="muted">On this page: ${sections.map(([id, t]) => `<a href="#${id}">${t}</a>`).join(' · ')}</p>
+        ${sections.map(([id, t, inner]) => block(id, t, inner)).join('\n')}
+        <div class="card"><h2 class="card-title">Check where you stand</h2>
+          <ul class="link-list"><li><a href="../financial-health/">Financial Health Check</a></li><li><a href="../retirement-readiness/">Retirement Readiness Check</a></li><li><a href="../financial-awareness/">Financial Awareness Quiz</a></li></ul></div>
+        ${disclaimer}</div>`),
+    });
+
+    add({
+      path: 'money',
+      title: 'Money & Financial Health',
+      description: 'Financial health guide plus three short assessments: financial health, retirement readiness and financial awareness.',
+      body:
+        pageHead({ eyebrow: 'Money', title: 'Money & financial health', lede: 'Learn the basics, then check where you stand. A plain-English guide and three short assessments, each with a score and clear next steps.' }) +
+        section(`<div class="stack">
+        <div class="grid cols-2">
+          <a class="card recipe-card" href="guide/"><span class="recipe-emoji" aria-hidden="true">📘</span><h3 class="card-title">Financial health guide</h3><p>Budgeting, emergency funds, debt, insurance, investing, retirement and a 30-day starter plan.</p><p class="muted">Read the guide →</p></a>
+          <a class="card recipe-card" href="financial-health/"><span class="recipe-emoji" aria-hidden="true">💚</span><h3 class="card-title">Financial health check</h3><p>20 statements across spending, savings, debt, protection and planning. Get a score and level from Fragile to Thriving.</p><p class="muted">About 5 minutes · Take it →</p></a>
+          <a class="card recipe-card" href="retirement-readiness/"><span class="recipe-emoji" aria-hidden="true">🏖️</span><h3 class="card-title">Retirement readiness</h3><p>20 statements on saving, your number, investing, income and risks. Get a score and level from Not Started to Well Prepared.</p><p class="muted">About 5 minutes · Take it →</p></a>
+          <a class="card recipe-card" href="financial-awareness/"><span class="recipe-emoji" aria-hidden="true">🧠</span><h3 class="card-title">Financial awareness quiz</h3><p>20 questions on saving, credit, investing, retirement and taxes, with an explanation after each answer.</p><p class="muted">About 5 minutes · Take it →</p></a>
+        </div>
+        <section><h2>Five habits that move the needle</h2>${ul(['Spend less than you earn and know where the money goes', 'Automate savings so it happens first', 'Keep three to six months of expenses for emergencies', 'Pay off high-interest debt and protect your credit', 'Invest early and steadily in low-cost, diversified funds, starting with any employer match'])}</section>
+        ${disclaimer}</div>`),
+    });
   }
 
   // ==========================================================================

@@ -30,10 +30,22 @@ export const NAV = [
       { label: 'Life Timers', path: 'life-timers', desc: 'Time until year-end, retirement…' },
       { label: 'Myers-Briggs Test', path: 'myers-briggs', desc: '32-question personality test' },
       { label: 'Love Languages', path: 'love-languages', desc: 'How you give & receive love' },
+      { label: 'Big Five (OCEAN) Test', path: 'ocean-test', desc: 'Five-trait personality profile' },
+      { label: 'IQ-Style Reasoning Test', path: 'iq-test', desc: '20 logic & pattern questions' },
       { label: 'Spell Press', path: 'games/spellpress', desc: 'A quick spelling game' },
       { label: 'Riddles & Puzzles', path: 'riddles', desc: 'Logic puzzles with answers' },
       { label: 'Recipes', path: 'recipes', desc: 'Favorite recipes, short & simple' },
       { label: 'Kids Brain Teasers', path: 'kids-brain-teasers', desc: 'Riddles & puzzles for kids' },
+    ],
+  },
+  {
+    group: 'Money',
+    items: [
+      { label: 'Overview', path: 'money', desc: 'Guide & assessments' },
+      { label: 'Financial Health Guide', path: 'money/guide', desc: 'Money basics in plain English' },
+      { label: 'Financial Health Check', path: 'money/financial-health', desc: 'Score your money habits' },
+      { label: 'Retirement Readiness', path: 'money/retirement-readiness', desc: 'Are you on track?' },
+      { label: 'Financial Awareness Quiz', path: 'money/financial-awareness', desc: 'Test your money knowledge' },
     ],
   },
   {
@@ -104,7 +116,11 @@ function footer(root) {
       </div>
       <div>
         <h4>Reading &amp; fun</h4>
-        <ul>${a('booklist', 'Book List')}${a('quotes', 'Quotes')}${a('running-results', 'Running Results')}${a('pace-calculator', 'Pace Calculator')}${a('games/spellpress', 'Spell Press')}${a('riddles', 'Riddles & Puzzles')}${a('recipes', 'Recipes')}${a('kids-brain-teasers', 'Kids Brain Teasers')}</ul>
+        <ul>${a('booklist', 'Book List')}${a('quotes', 'Quotes')}${a('running-results', 'Running Results')}${a('pace-calculator', 'Pace Calculator')}${a('games/spellpress', 'Spell Press')}${a('riddles', 'Riddles & Puzzles')}${a('recipes', 'Recipes')}${a('kids-brain-teasers', 'Kids Brain Teasers')}${a('ocean-test', 'Big Five (OCEAN) Test')}${a('iq-test', 'IQ-Style Test')}</ul>
+      </div>
+      <div>
+        <h4>Money</h4>
+        <ul>${a('money', 'Overview')}${a('money/guide', 'Financial Health Guide')}${a('money/financial-health', 'Financial Health Check')}${a('money/retirement-readiness', 'Retirement Readiness')}${a('money/financial-awareness', 'Financial Awareness')}</ul>
       </div>
       <div>
         <h4>Work &amp; tech</h4>

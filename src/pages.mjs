@@ -1098,6 +1098,49 @@ mwIDAQAB
         <script type="application/json" id="quiz-data">${jsonForScript(fa)}</script>${disclaimer}</div>`),
     });
 
+    // ---- Calculators ----
+    const calcPage = ({ path, title, description, lede, script, how, short }) =>
+      add({
+        path,
+        title,
+        description,
+        scripts: ['fin.js', script],
+        body:
+          pageHead({ eyebrow: 'Calculator', title, lede, crumbs: crumbs(path, short) }) +
+          section(`<div class="stack">
+          <div class="calc-layout"><div id="calc" class="calc-inputs"><noscript><div class="notice error">This calculator needs JavaScript enabled.</div></noscript></div><div id="results" class="calc-results" aria-live="polite"></div></div>
+          <section><h2>How it works</h2><ul class="checklist">${how.map((i) => `<li>${i}</li>`).join('')}</ul></section>
+          <p class="muted">Your entries are saved only in this browser. Nothing is uploaded.</p>
+          ${disclaimer}</div>`),
+      });
+    calcPage({
+      path: 'money/retirement-income-calculator',
+      short: 'Retirement income calculator',
+      title: 'Retirement Income & Spending Calculator',
+      description: 'For people already in retirement: enter savings, investments and tax-protected accounts, plus income and spending, to see how long your money lasts.',
+      lede: 'Already retired? Enter your accounts, income and expected spending to see how long your money should last, how this year balances, and what you can do.',
+      script: 'retire-income.js',
+      how: ['Enter your cash, taxable investments, tax-deferred accounts (like a traditional 401(k) or IRA) and tax-free Roth accounts.', 'Add Social Security, pension and other income, then your expected monthly spending, with healthcare shown separately because it tends to rise faster.', 'The calculator pays each year’s spending from income first, then draws from cash, taxable, tax-deferred and tax-free accounts in that order, with estimated taxes.', 'It projects your savings to your plan age, tests weaker markets, and estimates the spending you could sustain.', 'Rules like required minimum distributions and the exact taxation of Social Security are not modeled, so treat results as a guide.'],
+    });
+    calcPage({
+      path: 'money/retirement-planner',
+      short: 'Retirement planner',
+      title: 'Retirement Planner & Savings Calculator',
+      description: 'For people planning ahead: find out how much you need to retire, whether you are on track, how much more to save, and how to invest.',
+      lede: 'Planning for retirement? Find out how much you need, whether you are on track, how much more to save each month, and a sensible way to invest.',
+      script: 'retire-plan.js',
+      how: ['Choose your retirement age and the monthly spending you want, in today’s dollars.', 'The calculator subtracts Social Security and pension, adjusts for taxes and inflation, and works out the savings you need on the day you retire.', 'It projects your current savings and monthly contributions, including your employer match and yearly increases, and compares the two.', 'If you fall short, it shows the extra amount to save each month, and what would happen at other retirement ages.', 'It also suggests a moderate, diversified investment mix for your age. Use the portfolio calculator to place it across your accounts.'],
+    });
+    calcPage({
+      path: 'money/portfolio-calculator',
+      short: 'Portfolio calculator',
+      title: 'Diversified Portfolio Calculator',
+      description: 'Build a moderate, diversified portfolio for your age and plans, with suggested placement across taxable, tax-deferred and Roth accounts.',
+      lede: 'Get a moderate, diversified mix that fits your age and retirement plans, then see which of your accounts should hold which investments.',
+      script: 'portfolio.js',
+      how: ['The stock share starts from a simple age-based rule (about 110 minus your age) and is adjusted for your comfort with ups and downs.', 'It is kept between 30% and 80% so the mix is never extreme, and it is spread across US and international stocks, real estate, core and inflation-protected bonds, and cash.', 'As retirement gets closer the mix shifts toward bonds and cash so a market drop matters less.', 'Asset location puts investments where they are most tax-efficient: bonds in tax-deferred, high-growth stocks in Roth, and tax-efficient funds in taxable.', 'This is general guidance, not a recommendation of specific funds.'],
+    });
+
     // ---- Guide ----
     const fv = (monthly, years, rate = 0.07) => {
       const r = rate / 12, n = years * 12;
@@ -1170,6 +1213,11 @@ mwIDAQAB
           <a class="card recipe-card" href="retirement-readiness/"><span class="recipe-emoji" aria-hidden="true">🏖️</span><h3 class="card-title">Retirement readiness</h3><p>20 statements on saving, your number, investing, income and risks. Get a score and level from Not Started to Well Prepared.</p><p class="muted">About 5 minutes · Take it →</p></a>
           <a class="card recipe-card" href="financial-awareness/"><span class="recipe-emoji" aria-hidden="true">🧠</span><h3 class="card-title">Financial awareness quiz</h3><p>20 questions on saving, credit, investing, retirement and taxes, with an explanation after each answer.</p><p class="muted">About 5 minutes · Take it →</p></a>
         </div>
+        <section><h2>Retirement calculators</h2><div class="grid cols-2">
+          <a class="card recipe-card" href="retirement-planner/"><span class="recipe-emoji" aria-hidden="true">🧮</span><h3 class="card-title">Retirement planner</h3><p>Planning ahead? See how much you need, whether you are on track, and how much more to save each month.</p><p class="muted">Open the calculator →</p></a>
+          <a class="card recipe-card" href="retirement-income-calculator/"><span class="recipe-emoji" aria-hidden="true">🪑</span><h3 class="card-title">Retirement income calculator</h3><p>Already retired? Enter your accounts, income and spending to see how long your money lasts.</p><p class="muted">Open the calculator →</p></a>
+          <a class="card recipe-card" href="portfolio-calculator/"><span class="recipe-emoji" aria-hidden="true">🥧</span><h3 class="card-title">Diversified portfolio calculator</h3><p>A moderate, diversified mix for your age, and which accounts should hold what.</p><p class="muted">Open the calculator →</p></a>
+        </div></section>
         <section><h2>Five habits that move the needle</h2>${ul(['Spend less than you earn and know where the money goes', 'Automate savings so it happens first', 'Keep three to six months of expenses for emergencies', 'Pay off high-interest debt and protect your credit', 'Invest early and steadily in low-cost, diversified funds, starting with any employer match'])}</section>
         ${disclaimer}</div>`),
     });

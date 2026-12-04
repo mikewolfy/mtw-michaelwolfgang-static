@@ -695,3 +695,33 @@ table.ref-table td.first { font-weight: 650; white-space: nowrap; }
 .glossary dt { font-weight: 700; }
 .glossary dd { margin: 0; color: var(--muted); }
 @media (max-width: 560px) { .glossary { grid-template-columns: 1fr; gap: 0.1rem; } .glossary dd { margin-bottom: 0.6rem; } }
+
+/* Money calculators */
+.calc-layout { display: grid; grid-template-columns: minmax(280px, 380px) 1fr; gap: 1.5rem; align-items: start; }
+.calc-inputs { display: grid; gap: 1rem; }
+.calc-results { display: grid; gap: 1.2rem; min-width: 0; }
+@media (max-width: 900px) { .calc-layout { grid-template-columns: minmax(0, 1fr); } }
+.calc-layout > *, .calc-inputs > *, .calc-results > * { min-width: 0; }
+.calc-group h2 { margin-top: 0; font-size: 1.05rem; }
+.calc-note { font-size: 0.88rem; margin: 0 0 0.8rem; }
+.calc-fields { display: grid; gap: 0.9rem; }
+.calc-fields .field { margin: 0; }
+.calc-fields small { display: block; margin-top: 0.25rem; font-size: 0.8rem; }
+.input-wrap { display: flex; align-items: stretch; }
+.input-wrap input, .input-wrap select { flex: 1; min-width: 0; }
+.input-wrap .pre, .input-wrap .suf { display: flex; align-items: center; padding: 0 0.7rem; background: var(--surface-2); border: 1px solid var(--border-strong); color: var(--muted); font-weight: 650; }
+.input-wrap .pre { border-right: 0; border-radius: var(--radius-sm) 0 0 var(--radius-sm); }
+.input-wrap .suf { border-left: 0; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+.input-wrap .pre + input { border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+.input-wrap input:has(+ .suf) { border-radius: var(--radius-sm) 0 0 var(--radius-sm); }
+.chart-box { margin: 0.5rem 0; }
+.fin-chart { width: 100%; height: auto; display: block; }
+.fin-chart .grid { stroke: var(--border); stroke-width: 1; }
+.fin-chart .tick { fill: var(--muted); font-size: 11px; font-family: var(--font); }
+.fin-chart .marker { stroke: var(--muted); stroke-dasharray: 3 4; stroke-width: 1; }
+.chart-legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; font-size: 0.88rem; color: var(--muted); margin-top: 0.4rem; }
+.chart-legend i { display: inline-block; width: 22px; height: 4px; border-radius: 2px; margin-right: 0.4rem; vertical-align: middle; }
+table.ref-table tr.total td { font-weight: 700; border-top: 2px solid var(--border-strong); }
+table.ref-table tr.current td { background: var(--accent-soft); }
+table.ref-table tr.short td { background: var(--danger-soft); color: var(--danger); }
+.calc-results .result-hero { margin: 0; }

@@ -1,0 +1,121 @@
+{
+ "scale": ["Strongly disagree", "Disagree", "Neutral", "Agree", "Strongly agree"],
+ "health": {
+  "slug": "health", "storagePrefix": "money", "heroLabel": "Financial health",
+  "title": "Financial Health Check", "short": "Financial health", "subject": "you",
+  "intro": "Rate how true each statement is for you right now. Think about your real habits, not your intentions.",
+  "levels": [
+   {"n": 1, "name": "Fragile", "tagline": "Very immature: money feels stressful",
+    "summary": "Money is tight and surprises are hard to absorb. You may be living paycheck to paycheck, carrying costly debt, or without a clear picture of where your money goes.",
+    "signs": ["Little or no emergency savings", "Bills or debt payments sometimes feel out of reach", "You are not sure what you spend or owe", "Little protection if something goes wrong"],
+    "next": ["Track every dollar for 30 days so you know where you stand", "Build a starter emergency fund, even a small one, with automatic transfers", "List all debts with rates and make every minimum payment on time"]},
+   {"n": 2, "name": "Getting By", "tagline": "Early: covering the basics",
+    "summary": "You cover the essentials most months, but there is little cushion. Saving and debt payoff happen when there is money left over, not by plan.",
+    "signs": ["You usually pay bills on time but have a thin buffer", "Saving is irregular", "You carry some credit card or other high-interest debt", "Few written goals or a budget you rarely check"],
+    "next": ["Pay yourself first with an automatic transfer on payday", "Pick a debt payoff method and put every spare dollar to it", "Grow your emergency fund toward one month of expenses, then three"]},
+   {"n": 3, "name": "Steady", "tagline": "Middle: stable and on the right track",
+    "summary": "Your finances are stable. You have a budget, some savings and manageable debt, but your plan has gaps in protection, investing or long-term goals.",
+    "signs": ["A working budget and an emergency fund of a few months", "Debt is manageable and not growing", "You save regularly, though perhaps not for every goal", "Some insurance and estate basics are still missing"],
+    "next": ["Complete your emergency fund to three to six months of expenses", "Raise your savings rate and invest through tax-advantaged accounts", "Close protection gaps: insurance, beneficiaries and a will"]},
+   {"n": 4, "name": "Strong", "tagline": "Mature: planned and well protected",
+    "summary": "You live within your means, save and invest consistently, and are protected against common risks. Your money is mostly working toward your goals.",
+    "signs": ["Automatic saving and investing", "Little or no high-interest debt", "Adequate insurance and an up-to-date estate plan", "Clear goals with progress you can measure"],
+    "next": ["Review your investments and fees at least once a year", "Optimize taxes and use all the tax-advantaged accounts you can", "Plan big goals such as a home, education or early retirement"]},
+   {"n": 5, "name": "Thriving", "tagline": "Very mature: resilient and in control",
+    "summary": "Your money is a tool you control. You are resilient to shocks, steadily building wealth, and your spending reflects your values.",
+    "signs": ["A large buffer and no consumer debt", "Investments aligned to goals and risk tolerance", "Strong protection and an estate plan that is kept current", "Money habits you could teach to someone else"],
+    "next": ["Consider giving, mentoring and teaching the next generation", "Stress-test your plan against job loss, market drops and health events", "Revisit your plan yearly and after every major life change"]}
+  ],
+  "dimensions": [
+   {"id": "spend", "name": "Spending & budgeting", "blurb": "Knowing where your money goes.",
+    "questions": ["I spend less than I earn most months.", "I know roughly what I spend each month in the main categories.", "I follow a budget or spending plan and check it regularly.", "I plan ahead for irregular costs such as car repairs, gifts and annual bills."],
+    "rec": {
+     "tips": ["Try the 50/30/20 guide as a starting point: about 50% needs, 30% wants, 20% saving and debt", "Pay yourself first by moving savings out on payday so you spend what is left", "Set aside a small monthly amount for irregular costs, sometimes called sinking funds", "Review the budget monthly and adjust to reality instead of aiming for perfect"],
+     "tools": ["Budgeting apps such as YNAB, Monarch Money or EveryDollar", "A simple spreadsheet if you prefer something free and flexible", "Your bank’s own spending categories and alerts"],
+     "actions": ["Download 90 days of transactions and total them by category", "Pick one category to trim by 10% next month"]}},
+   {"id": "save", "name": "Savings & emergency fund", "blurb": "Your cushion and your savings habits.",
+    "questions": ["I have an emergency fund that covers at least three months of essential expenses.", "I save a set amount automatically each month.", "I am saving for specific goals such as a home, a car, education or a vacation.", "A surprise bill of $1,000 would not cause me real stress."],
+    "rec": {
+     "tips": ["Start with a first target of $1,000 or one month of expenses, then grow to three to six months", "Automate the transfer so saving happens without willpower", "Keep your emergency fund in a separate high-yield savings account", "Give each goal its own name and target so you can see progress"],
+     "tools": ["A high-yield savings account at an online or credit union bank", "Automatic transfers or round-up features in your banking app", "Separate savings sub-accounts or buckets for each goal"],
+     "actions": ["Open a separate savings account for emergencies this week", "Schedule an automatic transfer for every payday"]}},
+   {"id": "debt", "name": "Debt & credit", "blurb": "Borrowing wisely and protecting your credit.",
+    "questions": ["I pay all my bills on time, every time.", "I pay my credit cards in full, or I am not carrying high-interest debt.", "I know my credit score and have reviewed my credit reports in the past year.", "My monthly debt payments (excluding rent or mortgage) are comfortably manageable."],
+    "rec": {
+     "tips": ["Automate at least the minimum payments so nothing is ever late", "Pay down the highest-interest debt first (avalanche) or the smallest balance first (snowball) for motivation", "Keep credit card balances well under 30% of limits, and lower is better", "Consider a lower-rate refinance or balance transfer only if you can avoid new debt"],
+     "tools": ["AnnualCreditReport.com for free credit reports", "Your card issuer or bank for a free credit score", "A debt payoff calculator or spreadsheet to compare snowball and avalanche"],
+     "actions": ["List every debt with its balance, interest rate and minimum payment", "Pull your credit reports and dispute any errors"]}},
+   {"id": "protect", "name": "Protection & insurance", "blurb": "Guarding against the big risks.",
+    "questions": ["I have health insurance coverage that I understand.", "If others depend on my income, I have enough life and disability insurance.", "My home, renters or auto insurance coverage is adequate and reviewed regularly.", "I have a will and my beneficiaries are named and up to date on my accounts."],
+    "rec": {
+     "tips": ["Insure against losses you could not afford, not small ones you could pay yourself", "Term life insurance is usually the most affordable way to protect dependents", "Check beneficiaries on retirement accounts and insurance, since they override a will", "Shop and compare coverage every year or two"],
+     "tools": ["An insurance comparison site or an independent agent", "Online will and estate-planning services, or an attorney for complex cases", "Your employer’s benefits portal for group coverage options"],
+     "actions": ["Confirm the beneficiaries on every account this week", "Write down who depends on your income and what coverage they would need"]}},
+   {"id": "plan", "name": "Goals, investing & planning", "blurb": "Building wealth on purpose.",
+    "questions": ["I have written down my financial goals and a rough timeline for each.", "I invest regularly, such as through a 401(k), IRA or brokerage account.", "I understand what I am invested in and what it costs in fees.", "I review my full financial picture, including net worth, at least once a year."],
+    "rec": {
+     "tips": ["Write goals as amount, date and why, then work backward to a monthly number", "Invest regularly in low-cost, diversified funds that match your time horizon", "Capture any employer retirement match before anything else", "Calculate your net worth once or twice a year and track the trend"],
+     "tools": ["Low-cost index funds or target-date funds", "A net-worth tracker in a budgeting app or spreadsheet", "A fee-only fiduciary financial planner for a one-time review if you want help"],
+     "actions": ["Write your top three goals with a number and a date", "Check the fees on each investment you own"]}}
+  ]
+ },
+ "retirement": {
+  "slug": "retirement", "storagePrefix": "money", "heroLabel": "Retirement readiness",
+  "title": "Retirement Readiness Check", "short": "Retirement readiness", "subject": "you",
+  "intro": "Answer for your situation today. If you are far from retirement, answer based on what you are doing now. If you are already retired, answer for your current plan.",
+  "levels": [
+   {"n": 1, "name": "Not Started", "tagline": "Very immature: no plan yet",
+    "summary": "Retirement saving has not really begun and there is no target. The good news is that every year you start earlier makes a large difference.",
+    "signs": ["No retirement account or regular contributions", "No idea how much you will need", "Not sure what Social Security might provide", "Debt or daily expenses crowd out saving"],
+    "next": ["Join your employer plan or open an IRA and start with any amount", "Capture the full employer match if one is offered", "Raise your contribution a little every year"]},
+   {"n": 2, "name": "Behind", "tagline": "Early: saving, but not enough or not on purpose",
+    "summary": "You are saving something, but probably not enough, and you lack a clear target. Without changes, the gap at retirement may be large.",
+    "signs": ["Contributions are small or irregular", "You have not estimated your retirement number", "Investments were picked casually", "You have not looked at Social Security or healthcare costs"],
+    "next": ["Estimate your number using a simple calculator", "Increase your savings rate toward 10% to 15% of income", "Set up automatic increases so saving rises over time"]},
+   {"n": 3, "name": "Building", "tagline": "Middle: a plan is taking shape",
+    "summary": "You are contributing regularly, have a rough target and understand the basics. The plan needs tuning in savings rate, investing and income sources.",
+    "signs": ["Regular contributions with the match captured", "A rough estimate of your retirement number", "Diversified investments, though you may not know the fees", "Limited planning for healthcare and withdrawal strategy"],
+    "next": ["Aim for a savings rate near or above 15%, including employer contributions", "Review fund fees and your asset mix", "Look up your Social Security estimate and add it to your plan"]},
+   {"n": 4, "name": "On Track", "tagline": "Mature: a solid, informed plan",
+    "summary": "You save at a healthy rate, know your target and are diversified at reasonable cost. Your plan covers income sources, and the focus now is on risk and details.",
+    "signs": ["Savings rate of about 15% or more", "A clear estimate that you are on track", "Low-cost, diversified investments rebalanced regularly", "Awareness of Social Security timing and healthcare costs"],
+    "next": ["Stress-test your plan against a market drop early in retirement", "Plan a tax-efficient withdrawal order and Social Security timing", "Prepare for healthcare costs, long-term care and inflation"]},
+   {"n": 5, "name": "Well Prepared", "tagline": "Very mature: ready for retirement",
+    "summary": "You have a thorough plan that covers savings, income, taxes, healthcare and risks, and you review it regularly.",
+    "signs": ["A funded, tested plan with margin for error", "A defined withdrawal strategy and tax plan", "Income sources lined up, such as Social Security, pensions and savings", "Plans for healthcare, housing and legacy"],
+    "next": ["Keep reviewing the plan every year and after big life changes", "Consider a fee-only fiduciary for a second opinion", "Plan how you want to spend your time and what retirement will look like, not just the money"]}
+  ],
+  "dimensions": [
+   {"id": "saving", "name": "Saving rate & accounts", "blurb": "How much, how often and where.",
+    "questions": ["I save at least 10% to 15% of my income for retirement, including any employer contributions.", "I contribute enough to get my employer’s full retirement match, if one is offered.", "My contributions are automatic and increase when my income rises.", "I use tax-advantaged accounts such as a 401(k), 403(b), IRA or Roth IRA."],
+    "rec": {
+     "tips": ["Capture the full match first, since it is an immediate return", "Increase your contribution rate by 1% every year or with each raise", "Learn the Roth and traditional trade-off and consider using both for tax diversification", "Check the current annual contribution limits before you set a target"],
+     "tools": ["Your employer’s 401(k) or 403(b) portal and its auto-escalation feature", "Roth or traditional IRAs from a low-cost brokerage", "A retirement calculator from your plan provider or a major brokerage"],
+     "actions": ["Log in and confirm you are getting the full match", "Turn on automatic yearly increases for your contribution rate"]}},
+   {"id": "target", "name": "Knowing your number", "blurb": "Having a target and tracking progress.",
+    "questions": ["I have estimated how much money I will need in retirement.", "I know roughly how much I would need to withdraw each year to cover my expenses.", "I track my retirement balance and progress at least once a year.", "I have a target retirement age or range and know how it affects my plan."],
+    "rec": {
+     "tips": ["A rough rule is to aim to replace about 70% to 80% of pre-retirement income, though your own spending matters most", "The 4% rule of thumb says a portfolio can support about 4% withdrawals in the first year, so multiply annual spending by 25 for a rough target", "Update your estimate every year and after major life events", "Test different retirement ages to see how work-years change the plan"],
+     "tools": ["Retirement planning calculators from your plan provider, Fidelity, Vanguard or similar", "A spreadsheet projecting balances, contributions and withdrawals", "A one-time session with a fee-only fiduciary planner"],
+     "actions": ["Estimate your annual retirement spending and multiply by 25 for a first rough target", "Put a yearly retirement-plan review on your calendar"]}},
+   {"id": "invest", "name": "Investing & risk", "blurb": "Asset mix, fees and staying the course.",
+    "questions": ["My investments are diversified across stocks, bonds and other assets that fit my age and risk tolerance.", "I know the fees on my retirement funds and keep them low.", "I rebalance or use a target-date fund so my risk stays appropriate over time.", "I stay invested during market declines instead of selling in a panic."],
+    "rec": {
+     "tips": ["Low-cost broad index funds or target-date funds are a sound default for many people", "Reduce risk gradually as retirement approaches, so a market fall does not derail your plan", "Check expense ratios, because even 1% a year can cost a large share of your final balance", "Write down your plan for market drops before one happens"],
+     "tools": ["Target-date funds for a hands-off approach", "A portfolio analysis tool that shows your asset mix and fees", "Index funds from a low-cost provider"],
+     "actions": ["List every fund you hold with its expense ratio and asset class", "Decide your target stock and bond mix and rebalance toward it"]}},
+   {"id": "income", "name": "Income sources & Social Security", "blurb": "Where your retirement income will come from.",
+    "questions": ["I have looked up my estimated Social Security benefit.", "I understand how claiming age affects Social Security benefits.", "I know what other income I may have, such as a pension, part-time work or rental income.", "I have a plan for turning savings into income, including withdrawal order and taxes."],
+    "rec": {
+     "tips": ["Benefits grow if you delay claiming, up to age 70, so timing is one of the biggest decisions", "Combine guaranteed income such as Social Security or a pension with portfolio withdrawals", "Plan the order you withdraw from taxable, tax-deferred and Roth accounts to manage taxes", "Consider part-time work in early retirement as a bridge"],
+     "tools": ["Your online Social Security account at ssa.gov for benefit estimates", "A Social Security claiming calculator", "Withdrawal and tax planning tools, or a fee-only fiduciary planner"],
+     "actions": ["Create your account at ssa.gov and download your benefit estimate", "List every expected income source with an amount and a start date"]}},
+   {"id": "risks", "name": "Healthcare, debt & risks", "blurb": "Costs and surprises that can derail a plan.",
+    "questions": ["I have considered healthcare costs in retirement, including Medicare and what it does not cover.", "I expect to be mostly or entirely debt-free, or with manageable debt, by retirement.", "I have thought about long-term care and how I would pay for it.", "I have an estate plan, with a will, beneficiaries and powers of attorney, that is current."],
+    "rec": {
+     "tips": ["Healthcare is among the largest retirement expenses, so plan for it on purpose", "Aim to enter retirement without high-interest debt and, ideally, with housing costs under control", "Inflation matters over a 25 to 30 year retirement, so keep some growth investments", "Review beneficiaries and legal documents after major life events"],
+     "tools": ["A health savings account (HSA) if you are eligible, as a tax-advantaged way to pay medical costs", "Medicare.gov for coverage and cost information", "An estate-planning attorney or reputable online will service"],
+     "actions": ["Estimate a yearly healthcare budget for retirement", "Check that your will, beneficiaries and powers of attorney are current"]}}
+  ]
+ }
+}

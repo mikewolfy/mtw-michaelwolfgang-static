@@ -17,7 +17,12 @@
     });
     var dir = sortSel.value.slice(-4) === 'desc' ? -1 : 1;
     var field = sortSel.value.split('-')[0];
-    visible.sort(function (a, b) { return dir * a.dataset[field].localeCompare(b.dataset[field]); });
+    visible.sort(function (a, b) {
+      if (field === 'fame') {
+        return dir * (Number(a.dataset.fame) - Number(b.dataset.fame)) || a.dataset.author.localeCompare(b.dataset.author) || a.dataset.quote.localeCompare(b.dataset.quote);
+      }
+      return dir * a.dataset[field].localeCompare(b.dataset[field]);
+    });
     visible.forEach(function (el) { list.appendChild(el); });
     count.textContent = 'Showing ' + visible.length + ' of ' + items.length + ' quotes';
     empty.hidden = visible.length > 0;

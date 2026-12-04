@@ -1,0 +1,91 @@
+[
+ {
+  "slug": "caesar-dressing",
+  "title": "Homemade Caesar Dressing",
+  "emoji": "🥗",
+  "summary": "Creamy, garlicky, no raw egg. Ready in 10 minutes.",
+  "time": "10 min",
+  "servings": "Makes about 1⅓ cups (10 servings)",
+  "ingredients": [
+   "2 small cloves garlic, minced",
+   "1 tsp anchovy paste",
+   "2 Tbsp fresh lemon juice (about 1 lemon)",
+   "1 tsp Dijon mustard",
+   "1 tsp Worcestershire sauce",
+   "1 cup good mayonnaise",
+   "½ cup freshly grated Parmigiano-Reggiano",
+   "¼ tsp salt",
+   "¼ tsp black pepper"
+  ],
+  "steps": [
+   "Whisk the garlic, anchovy paste, lemon juice, Dijon and Worcestershire in a bowl.",
+   "Whisk in the mayonnaise, Parmigiano-Reggiano, salt and pepper until smooth.",
+   "Taste and adjust, then serve or chill."
+  ],
+  "notes": [
+   "Keeps up to 1 week in an airtight container in the fridge.",
+   "It thickens as it chills. Stir in a little cold water or milk, a teaspoon at a time, to thin it."
+  ],
+  "source": "Once Upon a Chef (adapted from Gourmet)",
+  "sourceUrl": "https://www.onceuponachef.com/recipes/caesar-salad-dressing.html"
+ },
+ {
+  "slug": "grilled-pork-tenderloin",
+  "title": "Grilled Pork Tenderloin",
+  "emoji": "🔥",
+  "summary": "A soy, Dijon and honey marinade, grilled to 150°F.",
+  "time": "20 min + marinating",
+  "servings": "4 servings (2 tenderloins)",
+  "ingredients": [
+   "2 pork tenderloins (about 1 to 1½ lb each), silver skin trimmed",
+   "⅓ cup soy sauce",
+   "2 Tbsp Dijon mustard",
+   "2 Tbsp honey",
+   "3 cloves garlic, minced",
+   "½ tsp black pepper"
+  ],
+  "steps": [
+   "Whisk the soy sauce, Dijon, honey, garlic and pepper. Add the pork in a bag or dish and turn to coat.",
+   "Marinate in the fridge for 2 to 4 hours.",
+   "Heat the grill to medium-high. Remove the pork and shake off the excess marinade.",
+   "Grill, turning every few minutes, until a thermometer reads about 150°F, 15 to 20 minutes.",
+   "Rest 5 minutes, then slice."
+  ],
+  "notes": [
+   "Amounts are a starting point. Adjust to taste.",
+   "Check the temperature early and often, since tenderloin cooks quickly.",
+   "Don't reuse raw marinade as a sauce unless you boil it first."
+  ],
+  "source": "My own recipe"
+ },
+ {
+  "slug": "la-siesta-white-salsa",
+  "title": "La Siesta-Style White Salsa",
+  "emoji": "🌶️",
+  "summary": "Creamy green chile salsa, a copycat of the late La Siesta's.",
+  "time": "10 min + 8 to 24 hr chilling",
+  "servings": "About 2½ cups",
+  "ingredients": [
+   "1½ to 2 cups sour cream",
+   "1 cup roasted green chilies (Hatch, Anaheim or canned)",
+   "2 cloves garlic, minced",
+   "1 tsp salt",
+   "½ tsp red pepper flakes",
+   "½ tsp lemon juice",
+   "¼ tsp black pepper",
+   "¼ tsp ground cumin",
+   "⅛ tsp cayenne pepper",
+   "2 dashes hot sauce"
+  ],
+  "steps": [
+   "Blend the chilies, garlic, salt, red pepper flakes, lemon juice, black pepper, cumin, cayenne and hot sauce until smooth.",
+   "Stir the blend into the sour cream until uniform.",
+   "Chill 8 to 24 hours so the flavors meld.",
+   "Serve with chips or tacos."
+  ],
+  "notes": [
+   "Use the smaller amount of sour cream for a spicier, greener salsa."
+  ],
+  "source": "A copycat of La Siesta's white salsa, from a Reddit r/rva post"
+ }
+]

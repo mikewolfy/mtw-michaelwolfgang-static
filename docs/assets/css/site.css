@@ -654,3 +654,15 @@ table.ref-table td.first { font-weight: 650; white-space: nowrap; }
 .puzzle .puzzle-head .card-title { margin: 0; }
 .puzzle details.qa:last-child { margin-bottom: 0; }
 .puzzle details.qa { margin-top: 0.6rem; margin-bottom: 0; }
+
+/* Recipes */
+.recipe-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
+.recipe-card { display: block; text-decoration: none; color: inherit; }
+.recipe-card:hover { border-color: var(--accent); }
+.recipe-emoji { font-size: 2rem; display: block; margin-bottom: 0.3rem; }
+.recipe { display: grid; gap: 1rem; max-width: 46rem; }
+.recipe h2 { margin-top: 0; font-size: 1.2rem; }
+.recipe-meta { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; }
+.recipe-steps { padding-left: 1.25rem; margin: 0; }
+.recipe-steps li { margin-bottom: 0.5rem; }
+@media print { .recipe .card { box-shadow: none; } }

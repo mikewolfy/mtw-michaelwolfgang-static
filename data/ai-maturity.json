@@ -1,0 +1,165 @@
+{
+ "scale": ["Strongly disagree", "Disagree", "Neutral", "Agree", "Strongly agree"],
+ "individual": {
+  "slug": "individual",
+  "title": "Individual AI Maturity Assessment",
+  "short": "Individual",
+  "subject": "you",
+  "intro": "Rate how true each statement is for you today, in your real day-to-day work. Be honest: the point is to find your next step, not to impress anyone.",
+  "levels": [
+   {"n": 1, "name": "Curious Observer", "tagline": "Very immature: on the sidelines",
+    "summary": "You have little or no regular hands-on use of AI. You may be skeptical, unsure where to start, or worried about getting it wrong.",
+    "signs": ["You rarely or never use AI tools for real work", "Your impression of AI comes mostly from headlines and demos", "You are unsure what is safe to paste into a tool", "Mistakes or hallucinations make you doubt it is worth the time"],
+    "next": ["Pick one approved assistant and use it for 15 minutes a day for two weeks", "Start with low-risk tasks: summarizing, drafting, explaining unfamiliar code or concepts", "Learn your organization’s rules on what data you may share"]},
+   {"n": 2, "name": "Casual Experimenter", "tagline": "Early: trying things out",
+    "summary": "You use AI now and then, mostly as a smarter search or a quick draft generator. Results are hit-or-miss and your habits are not yet consistent.",
+    "signs": ["You use AI a few times a week, usually for one-off questions", "Prompts are short and you rarely add context", "You often accept the first answer or give up after one bad result", "You have tried one tool and not compared others"],
+    "next": ["Give every request a goal, context, constraints and an example of good output", "Iterate: reply with corrections instead of starting over", "Keep a personal list of prompts that worked and reuse them"]},
+   {"n": 3, "name": "Regular Practitioner", "tagline": "Middle: part of the routine",
+    "summary": "AI is part of your normal workflow. You get dependable value from it and check its output, but your use is mostly manual and one task at a time.",
+    "signs": ["You use AI daily for writing, coding, research or analysis", "You write structured prompts and provide relevant context", "You verify important claims and test generated code", "You know the strengths and weak spots of the tools you use"],
+    "next": ["Save reusable instructions, templates and custom assistants", "Try agent-style tools that read files, run commands and make multi-step changes", "Share what works with teammates and learn from theirs"]},
+   {"n": 4, "name": "Skilled Integrator", "tagline": "Mature: AI wired into how you work",
+    "summary": "You have built AI into repeatable workflows, choose the right tool for each job, and have strong habits for checking results and protecting data.",
+    "signs": ["You have reusable prompts, instruction files and automations", "You use agents or connected tools for multi-step work", "You review and test AI output with the same rigor as a colleague’s work", "You coach others and can explain why a result is trustworthy or not"],
+    "next": ["Measure the time or quality you gain and double down on what pays off", "Build small evaluations so you can compare models and prompts objectively", "Turn your best workflows into shared team assets"]},
+   {"n": 5, "name": "AI-Native Orchestrator", "tagline": "Very mature: directing AI at scale",
+    "summary": "You design work around AI: you decompose problems, run agents in parallel, build evaluations and guardrails, and raise the capability of everyone around you.",
+    "signs": ["You orchestrate multiple agents or tools toward a larger goal", "You write specs, tests and evals that make AI output dependable", "You stay current, experiment deliberately and retire what stops working", "Colleagues come to you for patterns, reviews and guardrails"]
+    , "next": ["Teach and publish: run workshops, write internal guides, mentor others", "Contribute to team standards, governance and shared tooling", "Keep experimenting at the edge, and re-test your assumptions as models change"]}
+  ],
+  "dimensions": [
+   {"id": "habits", "name": "Everyday use", "blurb": "How often and how deeply AI is part of your work.",
+    "questions": [
+     "I use an AI assistant on most working days.",
+     "I use AI for a range of tasks (drafting, coding, analysis, learning), not just one.",
+     "When I start a task, I naturally consider whether AI could help.",
+     "I can point to specific work where AI saved me meaningful time or improved quality."],
+    "rec": {
+     "tips": ["Attach AI to a daily habit, such as starting every task by asking it to outline the approach", "Keep one assistant open all day instead of opening it only when stuck", "Track one win per week so you can see what is actually paying off"],
+     "tools": ["A general assistant such as Claude, ChatGPT, Gemini or Microsoft Copilot", "An IDE assistant such as GitHub Copilot, Cursor or Claude Code for coding", "A meeting or note summarizer approved by your organization"],
+     "actions": ["Choose three recurring tasks this week and do each one with AI", "Set a 10-minute daily slot for AI practice for the next month"]}},
+   {"id": "prompting", "name": "Prompting & context", "blurb": "How well you explain what you need.",
+    "questions": [
+     "I give the AI a clear goal, relevant background and constraints.",
+     "I include examples or a desired format when the output matters.",
+     "When a result is off, I refine with specific feedback instead of starting over or giving up.",
+     "I keep and reuse prompts, templates or instruction files that work well for me."],
+    "rec": {
+     "tips": ["Use the pattern: role, goal, context, constraints, output format", "Show one good example; it beats a paragraph of description", "Ask the AI to ask you clarifying questions before it answers", "For code, provide the relevant files and conventions rather than describing them"],
+     "tools": ["Custom instructions or projects in your assistant", "Instruction files in your repos such as AGENTS.md or CLAUDE.md", "A personal prompt library in a notes app or snippets tool"],
+     "actions": ["Rewrite your three most-used prompts with the role, goal, context, constraints, format pattern", "Save your five best prompts in one place and reuse them"]}},
+   {"id": "verification", "name": "Verification & judgment", "blurb": "How you check, test and decide what to trust.",
+    "questions": [
+     "I verify important facts, numbers and citations before relying on them.",
+     "I read, run and test AI-generated code rather than pasting it in blindly.",
+     "I know the common failure modes: hallucinations, outdated knowledge, confident wrong answers.",
+     "I can tell which tasks are a good fit for AI and which still need me."],
+    "rec": {
+     "tips": ["Ask for sources, then open and check them", "Ask the AI to critique its own answer or list what could be wrong", "Write or request tests first, then judge generated code by whether they pass", "Cross-check high-stakes answers with a second model or a trusted reference"],
+     "tools": ["Your normal test runner, linters and type checker as the first line of defense", "Static analysis such as Semgrep or CodeQL for generated code", "A second assistant used as an independent reviewer"],
+     "actions": ["Before you accept the next AI answer, find one claim and verify it", "For the next AI-written function, write the tests first and run them"]}},
+   {"id": "tools", "name": "Tools & automation", "blurb": "How far beyond chat you have gone.",
+    "questions": [
+     "I have tried more than one AI tool and choose the one that fits the task.",
+     "I use agent-style tools that can read files, run commands or take multiple steps.",
+     "I have automated at least one repeating task with AI.",
+     "I connect AI to my own data or tools (for example through MCP, plugins or APIs)."],
+    "rec": {
+     "tips": ["Compare two tools on the same real task to learn their strengths", "Start agents on small, well-tested tasks with clear success checks", "Automate the most boring repeated task first"],
+     "tools": ["Agentic coding tools such as Claude Code, Cursor or GitHub Copilot agent mode", "Model Context Protocol (MCP) servers for connecting tools and data", "Automation platforms such as GitHub Actions, Zapier or n8n", "Scripts calling a model API for repeatable jobs"],
+     "actions": ["Try an agent on one small bug fix or cleanup task and review every change", "Automate one weekly task, such as a report summary or release notes draft"]}},
+   {"id": "responsible", "name": "Responsible use & learning", "blurb": "Safety, privacy and staying current.",
+    "questions": [
+     "I know what company and customer data I must not put into AI tools.",
+     "I follow my organization’s AI policies and use approved tools for work.",
+     "I regularly learn about new AI capabilities and try them on real problems.",
+     "I share what I learn with colleagues and help them get started."],
+    "rec": {
+     "tips": ["When in doubt, remove names, secrets and customer data before you paste", "Never paste credentials, keys or personal data into a tool that is not approved", "Follow two or three trusted sources instead of chasing every headline"],
+     "tools": ["Your organization’s approved AI tools and policy page", "Secret scanners such as gitleaks or GitHub secret scanning", "Newsletters, release notes and docs from the tools you actually use"],
+     "actions": ["Read your organization’s AI policy this week and note anything unclear", "Share one prompt or workflow that worked with a teammate"]}}
+  ]
+ },
+ "team": {
+  "slug": "team",
+  "title": "Software Team AI Readiness & Maturity Assessment",
+  "short": "Software team",
+  "subject": "your team",
+  "intro": "Answer for your team as a whole, based on what really happens today rather than what is planned. If members differ, answer for the typical engineer.",
+  "levels": [
+   {"n": 1, "name": "Ad Hoc", "tagline": "Very immature: unmanaged and uneven",
+    "summary": "AI use is unofficial, scattered or absent. There is no shared approach, policy or support, and risk is mostly unmanaged.",
+    "signs": ["A few individuals experiment on their own, if anyone does", "No approved tools, policy or guidance on data handling", "No training and no shared learning", "Leadership has not taken a position on AI"],
+    "next": ["Agree an approved tool list and a one-page acceptable-use policy", "Name an owner for AI adoption and give people time to explore", "Run a small pilot with a few volunteers on low-risk work"]},
+   {"n": 2, "name": "Exploring", "tagline": "Early: pilots and curiosity",
+    "summary": "The team is trying AI, typically through pilots or licenses for some people. Value is anecdotal, practices differ by person, and guardrails are basic.",
+    "signs": ["Some engineers have licenses or are piloting tools", "Early policy exists but is not widely known", "Results are shared informally, if at all", "Code review and testing practices have not changed for AI-generated code"],
+    "next": ["Pick two or three concrete use cases and measure before and after", "Share prompts, wins and failures in a regular forum", "Add AI-specific checks to code review and testing"]},
+   {"n": 3, "name": "Adopting", "tagline": "Middle: common practices taking hold",
+    "summary": "Most of the team uses approved AI tools regularly. There are shared practices, basic governance and some measurement, though integration is still uneven.",
+    "signs": ["Most engineers use an approved assistant weekly or daily", "Shared instruction files, prompts or conventions exist", "A security and data policy is understood and mostly followed", "You track a few usage or outcome metrics"],
+    "next": ["Move from assistants to agents on well-scoped tasks with strong tests", "Build AI into the pipeline: review help, test generation, documentation", "Define success metrics tied to delivery outcomes, not just usage"]},
+   {"n": 4, "name": "Integrated", "tagline": "Mature: AI built into the delivery process",
+    "summary": "AI is embedded in how the team plans, builds, reviews and ships. Guardrails, measurement and enablement are systematic and the results are visible.",
+    "signs": ["AI is part of the SDLC: design, coding, review, testing, docs, operations", "Standards, evaluations and security checks apply to AI-generated work", "Delivery metrics show gains, and you act on them", "New hires are onboarded to the team’s AI practices"],
+    "next": ["Automate more of the workflow with agents and evaluations", "Share your patterns across other teams", "Revisit policy and tooling regularly as the technology changes"]},
+   {"n": 5, "name": "AI-Native", "tagline": "Very mature: continuously improving with AI",
+    "summary": "The team designs its process around AI. It runs evaluations, orchestrates agents, treats prompts and specs as engineering assets, and continuously tunes for quality, security and speed.",
+    "signs": ["Specs, tests and evals drive agent work end to end", "Governance is automated and risk is monitored continuously", "The team contributes reusable assets and mentors other teams", "Experiments are routine, and tools that stop paying off are retired"],
+    "next": ["Keep a deliberate experiment budget and retire what stops working", "Publish playbooks and lead cross-team communities of practice", "Stay close to security, legal and customers as expectations evolve"]}
+  ],
+  "dimensions": [
+   {"id": "strategy", "name": "Strategy & leadership", "blurb": "Direction, priorities and sponsorship.",
+    "questions": [
+     "Leadership has a clear position on how the team should use AI and why.",
+     "The team has specific goals for AI, such as faster delivery or fewer defects.",
+     "Engineers are given time and support to learn and experiment with AI.",
+     "There is a named owner or group responsible for AI adoption."],
+    "rec": {
+     "tips": ["Tie AI goals to outcomes the business already cares about, like lead time or quality", "Pick two or three use cases instead of trying everything", "Make experimentation time explicit, for example a few hours per sprint"],
+     "tools": ["A simple adoption roadmap in your existing planning tool", "An AI champions group of volunteers from each squad", "A lightweight business case template comparing before and after"],
+     "actions": ["Write a one-page AI direction statement and review it with the team", "Appoint an owner and set a recurring review of AI results"]}},
+   {"id": "tooling", "name": "Tooling & access", "blurb": "What engineers can actually use.",
+    "questions": [
+     "Everyone on the team has access to approved AI coding and chat tools.",
+     "Tools work with our repositories, issue tracker and documentation through approved integrations.",
+     "We evaluate and compare tools and models instead of defaulting to the first one.",
+     "Reusable assets such as instruction files, prompts and templates are stored in shared repos."],
+    "rec": {
+     "tips": ["Remove access friction first, since a tool nobody can use delivers nothing", "Evaluate tools on your own code and tasks, not demos", "Keep shared instruction files next to the code they describe"],
+     "tools": ["GitHub Copilot, Cursor or Claude Code for coding assistance", "AGENTS.md or CLAUDE.md files for repo-level guidance", "Model Context Protocol (MCP) servers to connect agents to approved systems", "An internal prompt and template repository"],
+     "actions": ["Run a two-week bake-off of two tools on real backlog items", "Add an instruction file to your busiest repo and refine it weekly"]}},
+   {"id": "skills", "name": "Skills & culture", "blurb": "Capability, sharing and mindset.",
+    "questions": [
+     "Engineers receive training or coaching on using AI effectively.",
+     "People share prompts, wins and failures openly with the team.",
+     "The team is curious and constructive about AI instead of fearful or dismissive.",
+     "New and junior engineers are guided on using AI without skipping fundamentals."],
+    "rec": {
+     "tips": ["Hold a short recurring show-and-tell where someone demonstrates a real workflow", "Pair people who are strong with AI with those just starting", "Be explicit that fundamentals still matter, and review for understanding"],
+     "tools": ["A shared channel for AI tips and failures", "Internal workshops built around your own codebase", "Vendor and community courses for the tools you adopt"],
+     "actions": ["Schedule a monthly 30-minute AI show-and-tell", "Create a getting-started guide for new team members"]}},
+   {"id": "practices", "name": "Engineering practices", "blurb": "How AI fits into quality and delivery.",
+    "questions": [
+     "AI-generated code goes through the same code review, testing and security checks as any other code.",
+     "We use AI across the lifecycle, including design, tests, documentation and operations, not just autocomplete.",
+     "We have strong automated tests and CI that give us confidence to accept AI-assisted changes.",
+     "We write clear specs or acceptance criteria that we can hand to a human or an agent."],
+    "rec": {
+     "tips": ["Strengthen your test suite and CI before you scale agent use", "Write specs and acceptance criteria that an agent can act on", "Ask for small, reviewable changes instead of large rewrites", "Use AI for the dull parts too: tests, docs, migrations, release notes"],
+     "tools": ["CI pipelines with linting, tests and static analysis such as Semgrep or CodeQL", "AI-assisted code review inside your pull request flow", "Agentic tools working on branches that open pull requests", "Spec-first tools and templates for requirements"],
+     "actions": ["Add a pull request checklist item covering AI-assisted changes", "Pick one agent-friendly task type, such as test coverage or dependency upgrades, and pilot it"]}},
+   {"id": "governance", "name": "Governance, security & measurement", "blurb": "Risk, policy and proof of value.",
+    "questions": [
+     "We have a clear, known policy for what data and code may be used with AI tools.",
+     "Security, legal and privacy have reviewed the tools and workflows we use.",
+     "We measure AI outcomes such as cycle time, quality or developer experience, not just license usage.",
+     "We regularly review results and adjust tools, policy and practices."],
+    "rec": {
+     "tips": ["Make the policy short, specific and easy to find", "Measure outcomes, not just adoption: lead time, change failure rate, review time", "Combine usage data with a brief developer survey for the full picture"],
+     "tools": ["DORA metrics and developer-experience surveys", "Secret scanning, dependency scanning and software composition analysis", "Vendor admin dashboards for usage and audit logs", "Evaluation frameworks such as promptfoo for repeatable tests of prompts and models"],
+     "actions": ["Publish a one-page acceptable-use policy and walk the team through it", "Pick two outcome metrics, baseline them now and review in 90 days"]}}
+  ]
+ }
+}

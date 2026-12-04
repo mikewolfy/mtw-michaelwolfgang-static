@@ -255,6 +255,7 @@ export function buildPages() {
         <div class="grid cols-3" style="margin:1rem 0 2.5rem">
           ${card('❓', 'Interview Questions', 'Solution architect interview questions on CIAM, Azure, AI, teamwork and delivery.', 'developer/interview-questions')}
           ${card('🎧', 'Podcasts', 'The podcasts I listen to during my commute and on runs.', 'developer/podcasts')}
+          ${card('📈', 'AI Maturity Assessments', 'Score your own or your software team’s AI maturity, see your level, and get tips, tools and next steps.', 'developer/ai-maturity')}
           ${card('🔗', 'Resources', 'Helpful learning resources for Azure, .NET and software engineering.', 'developer/resources')}
         </div>
         <h2>Tools</h2>
@@ -941,6 +942,74 @@ mwIDAQAB
           <p class="muted">${r.sourceUrl ? `Adapted from <a href="${esc(r.sourceUrl)}" target="_blank" rel="noopener">${esc(r.source)}</a>.` : `${esc(r.source || '')}.`} <a href="${hrefFor(rootFor(`recipes/${r.slug}`), 'recipes')}">← All recipes</a></p></div>`),
       });
     }
+  }
+
+  // ==========================================================================
+  // AI maturity: hub + individual and team assessments (data/ai-maturity.json)
+  // ==========================================================================
+  {
+    const ai = readJson('ai-maturity.json');
+    const levelCards = (a) =>
+      `<div class="level-grid">${a.levels
+        .map(
+          (l) => `<article class="card level-card" data-level="${l.n}">
+        <div class="lvl" aria-hidden="true">${l.n}</div>
+        <div><h3>${esc(l.name)}</h3><p class="tagline">${esc(l.tagline)}</p></div>
+        <div class="lc-body"><p>${esc(l.summary)}</p>
+        <h4>What it looks like</h4><ul>${l.signs.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+        <h4>How to level up</h4><ul>${l.next.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+      </article>`
+        )
+        .join('')}</div>`;
+    const dimList = (a) =>
+      `<ul class="checklist">${a.dimensions.map((d) => `<li><strong>${esc(d.name)}.</strong> ${esc(d.blurb)}</li>`).join('')}</ul>`;
+    const hubHref = (p) => hrefFor(rootFor(p), 'developer/ai-maturity');
+    const quizPage = (a) => {
+      const path = `developer/ai-maturity/${a.slug}`;
+      const other = a.slug === 'individual' ? 'team' : 'individual';
+      add({
+        path,
+        title: a.title,
+        description: `A 20-statement assessment of ${a.subject === 'you' ? 'your' : 'a software team’s'} AI maturity, with a score, a maturity level and tailored tips, tools and actions to improve.`,
+        scripts: ['maturity.js'],
+        body:
+          pageHead({
+            eyebrow: 'Assessment',
+            title: a.title,
+            lede: a.intro + ' Your answers stay in this browser — nothing is uploaded.',
+            crumbs: [{ label: 'Work & Tech', href: hrefFor(rootFor(path), 'developer') }, { label: 'AI Maturity', href: hubHref(path) }, { label: a.short }],
+          }) +
+          section(`<div class="stack">
+          <div id="quiz"><noscript><div class="notice error">This assessment needs JavaScript enabled.</div></noscript></div>
+          <script type="application/json" id="quiz-data">${jsonForScript({ scale: ai.scale, ...a })}</script>
+          <section><h2>What it measures</h2>${dimList(a)}</section>
+          <section><h2>The five maturity levels</h2><p class="muted">From very immature (1) to very mature (5). After you finish, your level is highlighted here.</p>${levelCards(a)}</section>
+          <p class="muted">Also try the <a href="${hrefFor(rootFor(path), `developer/ai-maturity/${other}`)}">${other === 'team' ? 'software team' : 'individual'} assessment</a>.</p></div>`),
+      });
+    };
+    add({
+      path: 'developer/ai-maturity',
+      title: 'AI Maturity Assessments',
+      description: 'Two assessments and level guides for AI maturity: one for individuals and one for software teams, with scores, recommendations, tools and next steps.',
+      body:
+        pageHead({
+          eyebrow: 'Work & Tech',
+          title: 'AI maturity assessments',
+          lede: 'How mature is your use of AI, and what should you do next? Take a short assessment for yourself or your software team, get a score and a level from 1 to 5, and see tips, tools and actions to improve.',
+          crumbs: [{ label: 'Work & Tech', href: hrefFor(rootFor('developer/ai-maturity'), 'developer') }, { label: 'AI Maturity' }],
+        }) +
+        section(`<div class="stack">
+        <div class="grid cols-2">
+          <a class="card recipe-card" href="individual/"><span class="recipe-emoji" aria-hidden="true">🧑‍💻</span><h3 class="card-title">Individual assessment</h3><p>20 statements about your own habits, prompting, verification, tools and responsible use.</p><p class="muted">About 5 minutes · Take it →</p></a>
+          <a class="card recipe-card" href="team/"><span class="recipe-emoji" aria-hidden="true">👥</span><h3 class="card-title">Software team assessment</h3><p>20 statements about strategy, tooling, culture, engineering practices and governance.</p><p class="muted">About 5 minutes · Take it →</p></a>
+        </div>
+        <section><h2>How scoring works</h2>
+          <p>You rate each statement from strongly disagree to strongly agree. Answers become a score from 0 to 100, split into five bands: <strong>0 to 19</strong> is Level 1, <strong>20 to 39</strong> Level 2, <strong>40 to 59</strong> Level 3, <strong>60 to 79</strong> Level 4 and <strong>80 to 100</strong> Level 5. You also see a score for each of five areas, so you know where to focus first. This is a conversation starter, not a certification.</p></section>
+        <section id="individual"><h2>Maturity levels for individuals</h2><div class="lvl-scale" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>${levelCards(ai.individual)}</section>
+        <section id="team"><h2>Maturity levels for software teams</h2><div class="lvl-scale" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>${levelCards(ai.team)}</section></div>`),
+    });
+    quizPage(ai.individual);
+    quizPage(ai.team);
   }
 
   // ==========================================================================

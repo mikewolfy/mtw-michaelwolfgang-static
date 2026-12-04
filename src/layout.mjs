@@ -41,6 +41,7 @@ export const NAV = [
     items: [
       { label: 'Overview', path: 'developer', desc: 'My software corner' },
       { label: 'Interview Questions', path: 'developer/interview-questions', desc: 'CIAM, Azure, AI & delivery' },
+      { label: 'AI Maturity', path: 'developer/ai-maturity', desc: 'Individual & team assessments' },
       { label: 'Resources', path: 'developer/resources', desc: 'Azure, .NET & engineering' },
       { label: 'JWT Decoder', path: 'developer/jwt-decoder', desc: 'Inspect JSON Web Tokens' },
       { label: 'RSA Validator', path: 'developer/rsa-validator', desc: 'Verify RSA signatures' },
@@ -107,7 +108,7 @@ function footer(root) {
       </div>
       <div>
         <h4>Work &amp; tech</h4>
-        <ul>${a('developer', 'Overview')}${a('developer/interview-questions', 'Interview Questions')}${a('tech-docs/scopes-and-claims', 'Scopes & Claims')}${a('developer/jwt-decoder', 'JWT Decoder')}</ul>
+        <ul>${a('developer', 'Overview')}${a('developer/interview-questions', 'Interview Questions')}${a('developer/ai-maturity', 'AI Maturity')}${a('tech-docs/scopes-and-claims', 'Scopes & Claims')}${a('developer/jwt-decoder', 'JWT Decoder')}</ul>
       </div>
     </div>
     <div class="footer-bottom">

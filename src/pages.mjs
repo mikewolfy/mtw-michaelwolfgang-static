@@ -62,7 +62,6 @@ export function buildPages() {
       <p class="lede">Welcome to my little corner of the web. I’m a husband and dad, a marathon runner, a Tae Kwon Do black belt (right alongside my kids), an avid reader and a big believer in getting a little better every day. By day I’m a software architect at ${ext(CARMAX, 'CarMax')}, helping teams build secure, scalable solutions.</p>
       <div class="hero-actions">
         <a class="btn btn-light" href="${u('about')}">More about me</a>
-        <a class="btn btn-outline-light" href="${u('booklist')}">What I’m reading</a>
         <a class="btn btn-outline-light" href="${u('contact')}">Say hello</a>
       </div>
       <div class="hero-stats" aria-label="Highlights">
@@ -1224,7 +1223,7 @@ mwIDAQAB
   // ==========================================================================
   {
     const root = rootFor('booklist');
-    const { books, recommendationLists } = readJson('books.json');
+    const { books } = readJson('books.json');
     const cats = [...new Set(books.map((b) => b.category))];
     const catClass = (c) => `cat-${c.replace(/[^A-Za-z-]/g, '')}`;
     add({
@@ -1235,9 +1234,6 @@ mwIDAQAB
       body:
         pageHead({ eyebrow: 'Reading', title: 'Book list', lede: 'Books I’ve read or listened to, along with notes and summaries.' }) +
         section(`
-      <div class="card" style="margin-bottom:2rem"><h2 class="card-title">Book discovery lists</h2>
-        <ul class="link-list">${recommendationLists.map((r) => `<li>${ext(r.url, esc(r.label), 'ext')}</li>`).join('')}</ul></div>
-
       <div class="chip-row" role="group" aria-label="Filter by category" style="margin-bottom:.8rem">
         <button class="chip" type="button" data-cat="" aria-pressed="true">All (${books.length})</button>
         ${cats.map((c) => `<button class="chip ${catClass(c)}" type="button" data-cat="${esc(c)}" aria-pressed="false">${esc(c)} (${books.filter((b) => b.category === c).length})</button>`).join('\n        ')}

@@ -87,7 +87,7 @@ function header(root, current) {
     const isCurrent = entry.items.some((i) => i.path === current);
     return `<div class="nav-group">
         <button class="nav-btn${isCurrent ? ' is-current' : ''}" type="button" aria-haspopup="true" aria-expanded="false">${esc(entry.group)}</button>
-        <div class="menu"><div class="menu-title">${esc(entry.group)}</div>${entry.items.map(link).join('')}</div>
+        <div class="menu${entry.items.length > 8 ? ' menu-wide' : ''}"><div class="menu-title">${esc(entry.group)}</div>${entry.items.map(link).join('')}</div>
       </div>`;
   }).join('\n      ');
 

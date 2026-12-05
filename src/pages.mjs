@@ -43,9 +43,9 @@ export function buildPages() {
   {
     const root = './';
     const u = (p) => hrefFor(root, p);
-    const feature = ({ img, alt, title, body, photo = false }) => `
+    const feature = ({ img, alt, title, body, photo = false, pos = '' }) => `
       <article class="feature">
-        <div class="feature-art${photo ? ' photo-art' : ''}"><img src="images/${img}" alt="${esc(alt)}" width="400" height="400" loading="lazy"></div>
+        <div class="feature-art${photo ? ' photo-art' : ''}"><img src="images/${img}" alt="${esc(alt)}" width="400" height="400" loading="lazy"${pos ? ` style="object-position:${pos}"` : ''}></div>
         <div><h2>${title}</h2>${body}</div>
       </article>`;
 
@@ -106,7 +106,8 @@ export function buildPages() {
   ${feature({
     img: 'runner-sunset.jpg',
     photo: true,
-    alt: 'Silhouette of a runner against a sunset sky',
+    alt: 'Silhouette of a runner on a beach against an orange sunset sky',
+    pos: '68% 50%',
     title: 'Runner',
     body: `<p>I’m an avid runner, and running has given me some of my favorite memories — including meeting my wife. I have:</p>
       <ul class="checklist">
@@ -123,7 +124,8 @@ export function buildPages() {
         <li>${ext(ATHLINKS, 'All my races on Athlinks ↗')}</li>
         <li><a href="${u('running-results')}">My race results &amp; PRs →</a></li>
         <li><a href="${u('pace-calculator')}">Pace calculator →</a></li>
-      </ul>`,
+      </ul>
+      <p class="small muted">Photo: “Lone Runner” by ${ext('https://commons.wikimedia.org/wiki/File:Lone_Runner_(8260256387).jpg', 'Damian Gadal')}, ${ext('https://creativecommons.org/licenses/by/2.0/', 'CC BY 2.0')}.</p>`,
   })}
   ${feature({
     img: 'taekwondo-belt.jpg',

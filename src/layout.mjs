@@ -2,7 +2,7 @@
 
 export const SITE = {
   name: 'Michael Wolfgang',
-  tagline: 'Husband & Dad • Runner • Black Belt • Reader • Investor • Software Architect',
+  tagline: 'Husband & Dad • Runner • Black Belt • Lifelong Learner • Investor • Software Architect',
   description:
     'The personal site of Michael Wolfgang — family, running, Tae Kwon Do, books, quotes, fun tools, and a corner for software.',
 };

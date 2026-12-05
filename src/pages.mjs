@@ -71,14 +71,14 @@ export function buildPages() {
       path: '',
       title: 'Home',
       description:
-        'The personal site of Michael Wolfgang — husband and dad, marathon runner, Tae Kwon Do black belt, reader, investor and software architect.',
+        'The personal site of Michael Wolfgang — husband and dad, marathon runner, Tae Kwon Do black belt, lifelong learner, investor and software architect.',
       body: `
 <section class="hero">
   <div class="wrap">
     <div>
-      <p class="eyebrow">Husband · Dad · Runner · Reader</p>
+      <p class="eyebrow">Husband · Dad · Runner · Learner</p>
       <h1>Hi, I’m Michael.</h1>
-      <p class="lede">Welcome to my little corner of the web. I’m a husband and dad, a marathon runner, a Tae Kwon Do black belt (right alongside my kids), an avid reader and a big believer in getting a little better every day. By day I’m a software architect at ${ext(CARMAX, 'CarMax')}, helping teams build secure, scalable solutions.</p>
+      <p class="lede">Welcome to my little corner of the web. I’m a husband and dad, a marathon runner, a Tae Kwon Do black belt (right alongside my kids), someone who reads or listens to books when I can, and a big believer in getting a little better every day. By day I’m a software architect at ${ext(CARMAX, 'CarMax')}, helping teams build secure, scalable solutions.</p>
       <div class="hero-actions">
         <a class="btn btn-light" href="${u('about')}">More about me</a>
         <a class="btn btn-outline-light" href="${u('contact')}">Say hello</a>
@@ -140,8 +140,8 @@ export function buildPages() {
     img: 'reading-library.jpg',
     photo: true,
     alt: 'Library bookshelves under arched windows',
-    title: 'Reader and lifelong learner',
-    body: `<p>I’m a big believer in constant improvement. Learning is a habit that pays exponential dividends over time. The older I get, the less free time I seem to have, so I’m always curating the books, podcasts and articles that make the most of it — from leadership and psychology to a good Jack Reacher or Thursday Murder Club story.</p>
+    title: 'Lifelong learner',
+    body: `<p>I’m a big believer in constant improvement. Learning is a habit that pays exponential dividends over time. The older I get, the less free time I seem to have, so I read or listen to books when I can, and I’m always curating the books, podcasts and articles that make the most of it — from leadership and psychology to a good Jack Reacher or Thursday Murder Club story.</p>
       <ul class="links">
         <li><a href="${u('booklist')}">My book list →</a></li>
         <li><a href="${u('quotes')}">Favorite quotes →</a></li>
@@ -198,16 +198,16 @@ export function buildPages() {
   add({
     path: 'about',
     title: 'About',
-    description: 'About Michael Wolfgang — husband and father, marathon runner, Tae Kwon Do black belt, reader and software architect.',
+    description: 'About Michael Wolfgang — husband and father, marathon runner, Tae Kwon Do black belt, lifelong learner and software architect.',
     body:
-      pageHead({ eyebrow: 'About', title: 'About me', lede: 'Husband, dad, runner, reader, and lifelong learner.' }) +
+      pageHead({ eyebrow: 'About', title: 'About me', lede: 'Husband, dad, runner, and lifelong learner.' }) +
       section(`
       <div class="stack" style="max-width:860px">
         <div class="card">
           <div>
             <h2 class="card-title">Hi, I’m Michael</h2>
             <p>I’m a husband and father, a Tae Kwon Do black belt and an avid runner. My best days are spent with my beautiful wife and wonderful kids, running outdoors, and enjoying a good movie or book.</p>
-            <p>I regularly listen to podcasts, read books, and try to stay curious about self improvement, personal finance and whatever I’m learning next.</p>
+            <p>I regularly listen to podcasts, read or listen to books when I can, and try to stay curious about self improvement, personal finance and whatever I’m learning next.</p>
           </div>
         </div>
         <div class="card">

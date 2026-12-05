@@ -66,6 +66,19 @@
           <button type="button" id="sd-sound" class="btn btn-ghost btn-sm">🔇 Sound off</button>
           <label class="sd-auto"><input type="checkbox" id="sd-auto"> Auto-fire</label>
         </div>
+        <form id="sd-entry" class="card sd-entry" hidden>
+          <p id="sd-entry-msg" class="sd-entry-msg"></p>
+          <div class="sd-entry-row">
+            <label class="sr-only" for="sd-name">Your name</label>
+            <input id="sd-name" type="text" maxlength="12" autocomplete="off" placeholder="Your name">
+            <button type="submit" class="btn btn-sm">Save score</button>
+            <button type="button" id="sd-skip" class="btn btn-ghost btn-sm">Skip</button>
+          </div>
+        </form>
+        <div class="card sd-lb"><h2 class="card-title">Leaderboard</h2>
+          <ol id="sd-board" class="sd-board"></ol>
+          <p class="sd-lb-note muted">Top 10 scores, saved in this browser only. <button type="button" id="sd-clear" class="linklike" hidden>Clear scores</button></p>
+        </div>
         <div class="card sd-help"><h2 class="card-title">How to play</h2>
           <ul class="checklist">
             <li><strong>Keyboard:</strong> left and right arrows (or A and D) to move, space bar to fire, P to pause, M for sound.</li>

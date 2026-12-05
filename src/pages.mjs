@@ -64,7 +64,7 @@ export function buildPages() {
       ['🚀', 'Space Defender', 'An arcade shooter you can play with the keyboard or on your phone.', 'games/space-defender'],
       ['🍳', 'Recipes', 'My favorite recipes, each with short, succinct instructions.', 'recipes'],
       ['🦉', 'Teach365', 'My learning site: Little Learner study guides and quizzes for Virginia SOL grades 3, 5 and 7, plus a free arcade of learning games.', 'https://teach365.org'],
-      ['🗺️', 'VA Family Trips', 'Family-friendly things to do around Richmond, across Virginia and in nearby states, with filters, itineraries and a seasonal calendar.', 'https://mikewolfy.github.io/vatrips/'],
+      ['🗺️', 'VA Family Trips', 'Family-friendly things to do around Richmond, across Virginia and in nearby states, with filters, itineraries and a seasonal calendar.', 'https://vatrips.michaelwolfgang.com/'],
     ];
 
     add({
@@ -101,7 +101,7 @@ export function buildPages() {
     alt: 'Two people walking on a beach at sunset',
     title: 'Family first',
     body: `<p>My best days are spent with my beautiful wife and wonderful kids — running outdoors, training together, and enjoying a good movie or book.</p>
-      <ul class="links"><li>${ext('https://mikewolfy.github.io/vatrips/', 'Our Richmond &amp; Virginia family trips guide ↗')}</li></ul>`,
+      <ul class="links"><li>${ext('https://vatrips.michaelwolfgang.com/', 'Our Richmond &amp; Virginia family trips guide ↗')}</li></ul>`,
   })}
   ${feature({
     img: 'runner-trail.jpg',

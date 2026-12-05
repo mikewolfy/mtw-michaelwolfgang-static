@@ -42,6 +42,14 @@
       closeAll(g);
       g.classList.toggle('open', open);
       btn.setAttribute('aria-expanded', String(open));
+      if (open) {
+        // Keep the menu on screen: flip it to open leftwards if it would run off the right edge.
+        var m = g.querySelector('.menu');
+        if (m) {
+          m.classList.remove('align-right');
+          if (m.getBoundingClientRect().right > window.innerWidth - 8) m.classList.add('align-right');
+        }
+      }
     });
   });
   document.addEventListener('click', function () { closeAll(); });

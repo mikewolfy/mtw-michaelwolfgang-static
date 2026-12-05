@@ -35,6 +35,7 @@ export const NAV = [
       { label: 'Spell Press', path: 'games/spellpress', desc: 'A quick spelling game' },
       { label: 'Space Defender', path: 'games/space-defender', desc: 'Arcade shooter, touch ready' },
       { label: 'Riddles & Puzzles', path: 'riddles', desc: 'Logic puzzles with answers' },
+      { label: 'VA Family Trips', href: 'https://mikewolfy.github.io/vatrips/', desc: 'Richmond & Virginia family outings ↗' },
       { label: 'Recipes', path: 'recipes', desc: 'Favorite recipes, short & simple' },
       { label: 'Kids Brain Teasers', path: 'kids-brain-teasers', desc: 'Riddles & puzzles for kids' },
     ],
@@ -75,7 +76,9 @@ export const hrefFor = (root, path) => (path ? `${root}${path}/` : root);
 // ---- Header ----------------------------------------------------------------
 function header(root, current) {
   const link = (item) =>
-    `<a href="${hrefFor(root, item.path)}"${item.path === current ? ' aria-current="page"' : ''}>${esc(item.label)}${
+    item.href
+      ? `<a href="${item.href}" target="_blank" rel="noopener noreferrer">${esc(item.label)}${item.desc ? `<small>${esc(item.desc)}</small>` : ''}</a>`
+      : `<a href="${hrefFor(root, item.path)}"${item.path === current ? ' aria-current="page"' : ''}>${esc(item.label)}${
       item.desc ? `<small>${esc(item.desc)}</small>` : ''
     }</a>`;
 
@@ -120,7 +123,7 @@ function footer(root) {
       </div>
       <div>
         <h4>Reading &amp; fun</h4>
-        <ul>${a('booklist', 'Book List')}${a('quotes', 'Quotes')}${a('running-results', 'Running Results')}${a('pace-calculator', 'Pace Calculator')}${a('games/spellpress', 'Spell Press')}${a('games/space-defender', 'Space Defender')}${a('riddles', 'Riddles & Puzzles')}${a('recipes', 'Recipes')}${a('kids-brain-teasers', 'Kids Brain Teasers')}${a('ocean-test', 'Big Five (OCEAN) Test')}${a('iq-test', 'IQ-Style Test')}</ul>
+        <ul>${a('booklist', 'Book List')}${a('quotes', 'Quotes')}${a('running-results', 'Running Results')}${a('pace-calculator', 'Pace Calculator')}${a('games/spellpress', 'Spell Press')}${a('games/space-defender', 'Space Defender')}${a('riddles', 'Riddles & Puzzles')}${a('recipes', 'Recipes')}<li><a href="https://mikewolfy.github.io/vatrips/" target="_blank" rel="noopener noreferrer">VA Family Trips ↗</a></li>${a('kids-brain-teasers', 'Kids Brain Teasers')}${a('ocean-test', 'Big Five (OCEAN) Test')}${a('iq-test', 'IQ-Style Test')}</ul>
       </div>
       <div>
         <h4>Money</h4>

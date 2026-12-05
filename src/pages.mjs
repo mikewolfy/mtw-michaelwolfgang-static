@@ -104,9 +104,9 @@ export function buildPages() {
       <ul class="links"><li>${ext('https://vatrips.michaelwolfgang.com/', 'Our Richmond &amp; Virginia family trips guide ↗')}</li></ul>`,
   })}
   ${feature({
-    img: 'runner-trail.jpg',
+    img: 'running-shoes.jpg',
     photo: true,
-    alt: 'A runner climbing a desert trail',
+    alt: 'A pair of trail running shoes on a wooden table by a lake',
     title: 'Runner',
     body: `<p>I’m an avid runner, and running has given me some of my favorite memories — including meeting my wife. I have:</p>
       <ul class="checklist">

@@ -222,7 +222,54 @@
     g.ebullets = g.ebullets.filter(function (b) { return !b.dead; });
   }
   function explodeShip() { burst(g.ship.x, H - 56, '#fb923c', 26); beep(120, 0.5, 'sawtooth', 0.07, 40); }
-  function gameOver() { state = 'over'; saveHi(); beep(200, 0.6, 'triangle', 0.06, 60); setPauseLabel(); }
+  function gameOver() { state = 'over'; saveHi(); beep(200, 0.6, 'triangle', 0.06, 60); setPauseLabel(); offerEntry(); }
+
+  // ----- leaderboard (top 10, kept in this browser) -----
+  var BOARD_KEY = 'game.space-defender.board', BOARD_MAX = 10;
+  var board = [];
+  try { var bv = window.Fin && Fin.store.get(BOARD_KEY); if (bv && Array.isArray(bv.list)) board = bv.list.filter(function (r) { return r && typeof r.s === 'number'; }).slice(0, BOARD_MAX); } catch (e) { board = []; }
+  if (board.length && board[0].s > hi) hi = board[0].s;
+  var lastName = '';
+  try { var nv = window.Fin && Fin.store.get('game.space-defender.name'); lastName = (nv && nv.n) || ''; } catch (e) { lastName = ''; }
+  var boardEl = document.getElementById('sd-board'), entryForm = document.getElementById('sd-entry'),
+      nameInput = document.getElementById('sd-name'), clearBtn = document.getElementById('sd-clear'), pending = null;
+  function saveBoard() { try { if (window.Fin) Fin.store.set(BOARD_KEY, { list: board }); } catch (e) { /* ignore */ } }
+  function qualifies(score) { return score > 0 && (board.length < BOARD_MAX || score > board[board.length - 1].s); }
+  function renderBoard(highlight) {
+    if (!boardEl) return;
+    while (boardEl.firstChild) boardEl.removeChild(boardEl.firstChild);
+    if (!board.length) { var li0 = document.createElement('li'); li0.className = 'sd-empty'; li0.textContent = 'No scores yet. Be the first!'; boardEl.appendChild(li0); }
+    board.forEach(function (r, i) {
+      var li = document.createElement('li'); if (r === highlight) li.className = 'sd-new';
+      var nm = document.createElement('span'); nm.className = 'sd-name'; nm.textContent = r.n || 'Anonymous';
+      var sc = document.createElement('span'); sc.className = 'sd-score'; sc.textContent = String(r.s).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      var meta = document.createElement('span'); meta.className = 'sd-meta'; meta.textContent = 'Level ' + (r.l || 1) + (r.d ? ' \u00b7 ' + r.d : '');
+      li.appendChild(nm); li.appendChild(sc); li.appendChild(meta); boardEl.appendChild(li);
+    });
+    if (clearBtn) clearBtn.hidden = !board.length;
+  }
+  function offerEntry() {
+    if (!entryForm || !qualifies(g.score)) return;
+    pending = { s: g.score, l: g.level };
+    entryForm.hidden = false;
+    var rank = 1; board.forEach(function (r) { if (r.s >= g.score) rank++; });
+    var msg = document.getElementById('sd-entry-msg'); if (msg) msg.textContent = 'You scored ' + g.score + ' and made the leaderboard at #' + rank + '. Enter your name:';
+    nameInput.value = lastName; try { nameInput.focus({ preventScroll: false }); nameInput.select(); } catch (e) { /* ignore */ }
+  }
+  function closeEntry() { pending = null; if (entryForm) entryForm.hidden = true; }
+  if (entryForm) entryForm.addEventListener('submit', function (e) {
+    e.preventDefault(); if (!pending) return;
+    var name = (nameInput.value || '').replace(/\s+/g, ' ').trim().slice(0, 12) || 'Anonymous';
+    var d = new Date(), rec = { n: name, s: pending.s, l: pending.l, d: d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) };
+    board.push(rec); board.sort(function (a, b) { return b.s - a.s; }); board = board.slice(0, BOARD_MAX);
+    lastName = name === 'Anonymous' ? lastName : name;
+    try { if (window.Fin) Fin.store.set('game.space-defender.name', { n: lastName }); } catch (x) { /* ignore */ }
+    saveBoard(); closeEntry(); renderBoard(rec);
+    var skip = document.getElementById('sd-pause'); if (skip) skip.focus();
+  });
+  var skipBtn = document.getElementById('sd-skip'); if (skipBtn) skipBtn.addEventListener('click', function () { closeEntry(); });
+  if (clearBtn) clearBtn.addEventListener('click', function () { if (window.confirm('Clear all saved scores on this device?')) { board = []; saveBoard(); renderBoard(); } });
+  renderBoard();
 
   // ---- drawing ---------------------------------------------------------------------------
   function text(str, x, y, size, color, align) { ctx.font = 'bold ' + size + 'px ui-monospace, Menlo, Consolas, monospace'; ctx.fillStyle = color || '#e5e7eb'; ctx.textAlign = align || 'left'; ctx.fillText(str, x, y); }
@@ -284,7 +331,7 @@
   // ---- controls --------------------------------------------------------------------------
   var pauseBtn = document.getElementById('sd-pause'), soundBtn = document.getElementById('sd-sound'), autoBox = document.getElementById('sd-auto');
   function setPauseLabel() { if (pauseBtn) pauseBtn.textContent = state === 'paused' ? '▶ Resume' : state === 'playing' ? '⏸ Pause' : state === 'over' ? '↻ Play again' : '▶ Start'; }
-  function start() { newGame(); state = 'playing'; setPauseLabel(); beep(660, 0.12, 'square', 0.05, 990); }
+  function start() { closeEntry(); newGame(); state = 'playing'; setPauseLabel(); beep(660, 0.12, 'square', 0.05, 990); }
   function togglePause() {
     if (state === 'playing') { state = 'paused'; saveHi(); } else if (state === 'paused') state = 'playing'; else start();
     setPauseLabel();
@@ -293,6 +340,7 @@
 
   var KEYMAP = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', Space: 'fire' };
   window.addEventListener('keydown', function (e) {
+    if (e.target && e.target.id === 'sd-name') return;
     if (/INPUT|SELECT|TEXTAREA/.test((e.target && e.target.tagName) || '') && e.code !== 'Space') return;
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     var k = KEYMAP[e.code];

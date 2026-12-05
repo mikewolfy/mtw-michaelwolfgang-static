@@ -61,6 +61,7 @@ export function buildPages() {
       ['🧬', 'Big Five (OCEAN) test', 'A 30-statement personality profile across openness, conscientiousness, extraversion, agreeableness and neuroticism.', 'ocean-test'],
       ['🧠', 'IQ-style reasoning test', '20 questions on patterns, logic and spatial reasoning, with explanations.', 'iq-test'],
       ['💰', 'Money & financial health', 'A plain-English guide plus financial health, retirement readiness and financial awareness assessments.', 'money'],
+      ['🚀', 'Space Defender', 'An arcade shooter you can play with the keyboard or on your phone.', 'games/space-defender'],
       ['🍳', 'Recipes', 'My favorite recipes, each with short, succinct instructions.', 'recipes'],
       ['🦉', 'Teach365', 'My learning site: Little Learner study guides and quizzes for Virginia SOL grades 3, 5 and 7, plus a free arcade of learning games.', 'https://teach365.org'],
     ];
@@ -1235,6 +1236,39 @@ mwIDAQAB
         ${disclaimer}</div>`),
     });
   }
+
+  // ==========================================================================
+  // Space Defender (arcade shooter)
+  // ==========================================================================
+  add({
+    path: 'games/space-defender',
+    title: 'Space Defender',
+    description: 'A free browser arcade shooter in the spirit of the classics. Play with the arrow keys and space bar, or with touch controls on your phone.',
+    scripts: ['fin.js', 'space-defender.js'],
+    body:
+      pageHead({ eyebrow: 'Game', title: 'Space Defender', lede: 'Hold off the alien fleet. Shoot them all before they reach the ground, and hide behind the shields.' }) +
+      section(`<div class="sd-wrap">
+        <canvas id="sd-canvas" class="sd-canvas" width="480" height="640" role="img" aria-label="Space Defender game board"></canvas>
+        <div class="sd-controls" aria-label="On-screen controls">
+          <button type="button" class="sd-btn" data-sd="left" aria-label="Move left">◀</button>
+          <button type="button" class="sd-btn sd-fire" data-sd="fire" aria-label="Fire">FIRE</button>
+          <button type="button" class="sd-btn" data-sd="right" aria-label="Move right">▶</button>
+        </div>
+        <div class="sd-bar">
+          <button type="button" id="sd-pause" class="btn btn-ghost btn-sm">▶ Start</button>
+          <button type="button" id="sd-sound" class="btn btn-ghost btn-sm">🔇 Sound off</button>
+          <label class="sd-auto"><input type="checkbox" id="sd-auto"> Auto-fire</label>
+        </div>
+        <div class="card sd-help"><h2 class="card-title">How to play</h2>
+          <ul class="checklist">
+            <li><strong>Keyboard:</strong> left and right arrows (or A and D) to move, space bar to fire, P to pause, M for sound.</li>
+            <li><strong>Phone or tablet:</strong> use the on-screen buttons, or drag on the playfield to steer. Turn on auto-fire if holding the fire button is awkward.</li>
+            <li><strong>Scoring:</strong> the bottom aliens are worth 10 points, the middle 20 and the top 30. The red mystery ship is worth up to 300. You earn an extra life every 1,500 points.</li>
+            <li>The aliens speed up as their numbers drop, and each new wave starts faster. Don’t let them reach the ground.</li>
+          </ul></div>
+      </div>
+      <noscript><div class="notice error">This game needs JavaScript enabled.</div></noscript>`),
+  });
 
   // ==========================================================================
   // Tae Kwon Do basics + kids class helper cheat sheet

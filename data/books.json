@@ -141,7 +141,8 @@
    "format": "Audiobook",
    "category": "Business",
    "imageUrl": "images/books/anti-fragile.jpg",
-   "notes": "A book about how people and systems can benefit and grow from volatility and uncertainty."
+   "notes": "A book about how people and systems can benefit and grow from volatility and uncertainty.",
+   "rating": 5
   },
   {
    "title": "Jack Reacher - The Midnight Line",
@@ -232,7 +233,8 @@
    "category": "Leadership",
    "imageUrl": "images/books/extreme.ownership.jpg",
    "notes": "A leadership book based on owning outcomes, simplifying plans, decentralized command, and prioritizing execution.",
-   "summaryUrl": "https://readingraphics.com/book-summary-extreme-ownership/"
+   "summaryUrl": "https://readingraphics.com/book-summary-extreme-ownership/",
+   "rating": 9
   },
   {
    "title": "Call Sign Chaos - Learning to Lead",
@@ -271,7 +273,8 @@
    "category": "Self-Improvement",
    "imageUrl": "images/books/atomic.habits.jpg",
    "notes": "A book about compounding small habits into meaningful long-term outcomes.",
-   "summaryUrl": "https://www.samuelthomasdavies.com/book-summaries/self-help/atomic-habits/"
+   "summaryUrl": "https://www.samuelthomasdavies.com/book-summaries/self-help/atomic-habits/",
+   "rating": 10
   },
   {
    "title": "Accelerate",
@@ -311,7 +314,8 @@
    "category": "Leadership",
    "imageUrl": "images/books/infinite.game.jpg",
    "notes": "A long-term mindset for leadership focused on trust, loyalty, and mission over short-term wins.",
-   "summaryUrl": "http://www.15minutebusinessbooks.com/blog/2019/11/06/the-infinite-game-by-simon-sinek-here-are-my-five-lessons-and-takeaways/"
+   "summaryUrl": "http://www.15minutebusinessbooks.com/blog/2019/11/06/the-infinite-game-by-simon-sinek-here-are-my-five-lessons-and-takeaways/",
+   "rating": 9
   },
   {
    "title": "Never Split the Difference",
@@ -321,7 +325,8 @@
    "category": "Leadership",
    "imageUrl": "images/books/never.split.the.difference.jpg",
    "notes": "Negotiation principles from a former FBI hostage negotiator with practical examples for work and life.",
-   "summaryUrl": "https://www.samuelthomasdavies.com/book-summaries/business/never-split-the-difference/"
+   "summaryUrl": "https://www.samuelthomasdavies.com/book-summaries/business/never-split-the-difference/",
+   "rating": 9
   },
   {
    "title": "Why We Sleep",
@@ -331,7 +336,8 @@
    "category": "Health",
    "imageUrl": "images/books/why.we.sleep.jpg",
    "notes": "A deep dive into sleep science and the physical and cognitive cost of sleep deprivation.",
-   "summaryUrl": "https://www.grahammann.net/book-notes/why-we-sleep-matthew-walker#:~:text=It%20is%20a%20summary%20of,as%20sleep%20affects%20us%20all."
+   "summaryUrl": "https://www.grahammann.net/book-notes/why-we-sleep-matthew-walker#:~:text=It%20is%20a%20summary%20of,as%20sleep%20affects%20us%20all.",
+   "rating": 9
   },
   {
    "title": "Thinking Fast and Slow",

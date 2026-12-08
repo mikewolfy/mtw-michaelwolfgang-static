@@ -49,6 +49,16 @@
    "title": "Inception",
    "year": 2010,
    "image": "images/movies/inception.jpg"
+  },
+  {
+   "title": "Spaceballs",
+   "year": 1987,
+   "image": "images/movies/spaceballs.jpg"
+  },
+  {
+   "title": "Ghostbusters",
+   "year": 1984,
+   "image": "images/movies/ghostbusters.jpg"
   }
  ]
 }

@@ -768,3 +768,11 @@ table.ref-table tr.short td { background: var(--danger-soft); color: var(--dange
 .sd-entry-row input { flex: 1 1 9rem; min-width: 0; }
 .sd-lb-note { margin-bottom: 0; font-size: 0.85rem; }
 .sd-lb .linklike { background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; cursor: pointer; font: inherit; }
+
+/* Favorite movies */
+.movie-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1.4rem 1rem; }
+.movie { margin: 0; display: grid; gap: 0.55rem; align-content: start; }
+.movie-poster { aspect-ratio: 2 / 3; border-radius: var(--radius); overflow: hidden; background: var(--surface-2); box-shadow: var(--shadow-md); transition: transform 0.25s; }
+.movie:hover .movie-poster { transform: translateY(-3px); }
+.movie-poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.movie figcaption { display: grid; gap: 0.1rem; font-size: 0.92rem; line-height: 1.3; }

@@ -63,6 +63,7 @@ export function buildPages() {
       ['💰', 'Money & financial health', 'A plain-English guide plus financial health, retirement readiness and financial awareness assessments.', 'money'],
       ['🚀', 'Space Defender', 'An arcade shooter you can play with the keyboard or on your phone.', 'games/space-defender'],
       ['🍳', 'Recipes', 'My favorite recipes, each with short, succinct instructions.', 'recipes'],
+      ['🎬', 'Favorite movies', 'The movies I never get tired of, in no particular order.', 'movies'],
       ['🦉', 'Teach365', 'My learning site: Little Learner study guides and quizzes for Virginia SOL grades 3, 5 and 7, plus a free arcade of learning games.', 'https://teach365.org'],
       ['🗺️', 'VA Family Trips', 'Family-friendly things to do around Richmond, across Virginia and in nearby states, with filters, itineraries and a seasonal calendar.', 'https://vatrips.michaelwolfgang.com/'],
     ];
@@ -924,6 +925,30 @@ mwIDAQAB
           <li>Open the hint before the answer, and ask “why?” after each answer.</li>
           <li>Have them make up a riddle of their own and try it on a friend.</li>
         </ul></div></section></div>`),
+    });
+  }
+
+  // ==========================================================================
+  // Favorite movies (data/movies.json): an unranked poster wall
+  // ==========================================================================
+  {
+    const root = rootFor('movies');
+    const movies = readJson('movies.json').movies;
+    add({
+      path: 'movies',
+      title: 'Favorite Movies',
+      description: 'Michael Wolfgang’s favorite movies, in no particular order.',
+      body:
+        pageHead({
+          eyebrow: 'Watching',
+          title: 'Favorite movies',
+          lede: 'The movies I never get tired of, in no particular order.',
+        }) +
+        section(`<div class="movie-grid">${movies
+          .map(
+            (m) => `<figure class="movie"><div class="movie-poster"><img src="${root}${esc(m.image)}" alt="${esc(m.title)} poster" width="200" height="300" loading="lazy"></div><figcaption><strong>${esc(m.title)}</strong><span class="muted">${esc(String(m.year))}</span></figcaption></figure>`
+          )
+          .join('')}</div>`),
     });
   }
 

@@ -1,0 +1,64 @@
+{
+ "movies": [
+  {
+   "title": "Batman Begins",
+   "year": 2005,
+   "image": "images/movies/batman-begins.jpg"
+  },
+  {
+   "title": "The Dark Knight",
+   "year": 2008,
+   "image": "images/movies/the-dark-knight.jpg"
+  },
+  {
+   "title": "The Dark Knight Rises",
+   "year": 2012,
+   "image": "images/movies/the-dark-knight-rises.jpg"
+  },
+  {
+   "title": "The Lord of the Rings: The Fellowship of the Ring",
+   "year": 2001,
+   "image": "images/movies/lotr-fellowship.jpg"
+  },
+  {
+   "title": "The Lord of the Rings: The Two Towers",
+   "year": 2002,
+   "image": "images/movies/lotr-two-towers.jpg"
+  },
+  {
+   "title": "The Lord of the Rings: The Return of the King",
+   "year": 2003,
+   "image": "images/movies/lotr-return-of-the-king.jpg"
+  },
+  {
+   "title": "John Wick",
+   "year": 2014,
+   "image": "images/movies/john-wick.jpg"
+  },
+  {
+   "title": "Caddyshack",
+   "year": 1980,
+   "image": "images/movies/caddyshack.jpg"
+  },
+  {
+   "title": "The Big Lebowski",
+   "year": 1998,
+   "image": "images/movies/the-big-lebowski.jpg"
+  },
+  {
+   "title": "Inception",
+   "year": 2010,
+   "image": "images/movies/inception.jpg"
+  },
+  {
+   "title": "Spaceballs",
+   "year": 1987,
+   "image": "images/movies/spaceballs.jpg"
+  },
+  {
+   "title": "Ghostbusters",
+   "year": 1984,
+   "image": "images/movies/ghostbusters.jpg"
+  }
+ ]
+}

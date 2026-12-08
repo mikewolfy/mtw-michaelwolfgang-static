@@ -59,6 +59,21 @@
    "title": "Ghostbusters",
    "year": 1984,
    "image": "images/movies/ghostbusters.jpg"
+  },
+  {
+   "title": "Anchorman: The Legend of Ron Burgundy",
+   "year": 2004,
+   "image": "images/movies/anchorman.jpg"
+  },
+  {
+   "title": "Step Brothers",
+   "year": 2008,
+   "image": "images/movies/step-brothers.jpg"
+  },
+  {
+   "title": "The Princess Bride",
+   "year": 1987,
+   "image": "images/movies/the-princess-bride.jpg"
   }
  ]
 }

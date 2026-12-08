@@ -1,13 +1,22 @@
 {
  "books": [
   {
+   "title": "The Last One at the Wedding",
+   "author": "Jason Rekulak",
+   "date": "December 2026",
+   "category": "Fiction",
+   "rating": 7,
+   "imageUrl": "images/books/last-one-at-the-wedding.jpg",
+   "notes": "A domestic thriller about a father who is invited to his estranged daughter’s wedding at a secluded estate, only to find that she is marrying into a tech billionaire’s family with plenty to hide. Finished this one at the wedding."
+  },
+  {
    "title": "We Solve Murders",
    "author": "Richard Osman",
    "date": "November 2026",
    "category": "Fiction",
-   "rating": 7,
+   "status": "In Progress",
    "imageUrl": "images/books/we-solve-murders.jpg",
-   "notes": "A standalone mystery from Richard Osman, following a famous author and a bodyguard who get pulled into a murder case while on the run. I finished this one at the wedding."
+   "notes": "A standalone mystery from Richard Osman, following a famous author and a bodyguard who get pulled into a murder case while on the run."
   },
   {
    "title": "Jack Reacher - Blue Moon (#24)",

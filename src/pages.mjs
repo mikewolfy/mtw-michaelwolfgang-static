@@ -63,6 +63,7 @@ export function buildPages() {
       ['💰', 'Money & financial health', 'A plain-English guide plus financial health, retirement readiness and financial awareness assessments.', 'money'],
       ['🚀', 'Space Defender', 'An arcade shooter you can play with the keyboard or on your phone.', 'games/space-defender'],
       ['🍳', 'Recipes', 'My favorite recipes, each with short, succinct instructions.', 'recipes'],
+      ['💰', 'Money Life game', 'Live a whole life and make the big money decisions along the way.', 'money/life-game'],
       ['🎬', 'Favorite movies', 'The movies I never get tired of, in no particular order.', 'movies'],
       ['🦉', 'Teach365', 'My learning site: Little Learner study guides and quizzes for Virginia SOL grades 3, 5 and 7, plus a free arcade of learning games.', 'https://teach365.org'],
       ['🗺️', 'VA Family Trips', 'Family-friendly things to do around Richmond, across Virginia and in nearby states, with filters, itineraries and a seasonal calendar.', 'https://vatrips.michaelwolfgang.com/'],
@@ -164,6 +165,7 @@ export function buildPages() {
       <ul class="links">
         <li><a href="${u('money')}">Financial health guide &amp; assessments →</a></li>
         <li><a href="${u('money/retirement-readiness')}">Retirement readiness check →</a></li>
+        <li><a href="${u('money/life-game')}">Money Life game: practice the big decisions →</a></li>
       </ul>`,
   })}
   ${feature({
@@ -1239,16 +1241,16 @@ mwIDAQAB
         <p class="muted">On this page: ${sections.map(([id, t]) => `<a href="#${id}">${t}</a>`).join(' · ')}</p>
         ${sections.map(([id, t, inner]) => block(id, t, inner)).join('\n')}
         <div class="card"><h2 class="card-title">Check where you stand</h2>
-          <ul class="link-list"><li><a href="../financial-health/">Financial Health Check</a></li><li><a href="../retirement-readiness/">Retirement Readiness Check</a></li><li><a href="../financial-awareness/">Financial Awareness Quiz</a></li></ul></div>
+          <ul class="link-list"><li><a href="../financial-health/">Financial Health Check</a></li><li><a href="../retirement-readiness/">Retirement Readiness Check</a></li><li><a href="../life-game/">Practice with the Money Life game</a></li><li><a href="../financial-awareness/">Financial Awareness Quiz</a></li></ul></div>
         ${disclaimer}</div>`),
     });
 
     add({
       path: 'money',
       title: 'Money & Financial Health',
-      description: 'Financial health guide plus three short assessments: financial health, retirement readiness and financial awareness.',
+      description: 'Financial health guide, three short assessments, retirement and portfolio calculators, and the Money Life game for learning by playing.',
       body:
-        pageHead({ eyebrow: 'Money', title: 'Money & financial health', lede: 'Learn the basics, then check where you stand. A plain-English guide and three short assessments, each with a score and clear next steps.' }) +
+        pageHead({ eyebrow: 'Money', title: 'Money & financial health', lede: 'Learn the basics, check where you stand, run the numbers and practice by playing. A plain-English guide, three short assessments, retirement calculators and a life game.' }) +
         section(`<div class="stack">
         <div class="grid cols-2">
           <a class="card recipe-card" href="guide/"><span class="recipe-emoji" aria-hidden="true">📘</span><h3 class="card-title">Financial health guide</h3><p>Budgeting, emergency funds, debt, insurance, investing, retirement and a 30-day starter plan.</p><p class="muted">Read the guide →</p></a>
@@ -1261,8 +1263,39 @@ mwIDAQAB
           <a class="card recipe-card" href="retirement-income-calculator/"><span class="recipe-emoji" aria-hidden="true">🪑</span><h3 class="card-title">Retirement income calculator</h3><p>Already retired? Enter your accounts, income and spending to see how long your money lasts.</p><p class="muted">Open the calculator →</p></a>
           <a class="card recipe-card" href="portfolio-calculator/"><span class="recipe-emoji" aria-hidden="true">🥧</span><h3 class="card-title">Diversified portfolio calculator</h3><p>A moderate, diversified mix for your age, and which accounts should hold what.</p><p class="muted">Open the calculator →</p></a>
         </div></section>
+        <section><h2>Learn by playing</h2><div class="grid cols-2">
+          <a class="card recipe-card" href="life-game/"><span class="recipe-emoji" aria-hidden="true">🎲</span><h3 class="card-title">Money Life game</h3><p>Live a whole life from childhood to retirement and make the big money decisions along the way: college, credit, a home, a family, a layoff and retirement. Every choice teaches a lesson.</p><p class="muted">About 15 to 20 minutes · Play →</p></a>
+        </div></section>
         <section><h2>Five habits that move the needle</h2>${ul(['Spend less than you earn and know where the money goes', 'Automate savings so it happens first', 'Keep three to six months of expenses for emergencies', 'Pay off high-interest debt and protect your credit', 'Invest early and steadily in low-cost, diversified funds, starting with any employer match'])}</section>
         ${disclaimer}</div>`),
+    });
+  }
+
+  // ==========================================================================
+  // Money Life (financial literacy life-simulation game)
+  // ==========================================================================
+  {
+    const root = rootFor('money/life-game');
+    add({
+      path: 'money/life-game',
+      title: 'Money Life: The Financial Literacy Game',
+      description: 'A free life-simulation game that teaches money skills. Grow up, work, buy a home, raise a family and retire, making the big financial decisions along the way.',
+      scripts: ['fin.js', 'life-money-events.js', 'life-money.js'],
+      body:
+        pageHead({ eyebrow: 'Money · Game', title: 'Money Life', lede: 'Grow up, build a career, raise a family and retire, making the big financial decisions along the way. See how your choices play out over a lifetime.', crumbs: [{ label: 'Money', href: hrefFor(root, 'money') }, { label: 'Money Life game' }] }) +
+        section(`<div class="lm-wrap">
+          <div id="lm-root" class="lm" aria-live="polite"></div>
+          <noscript><div class="card"><p>This game needs JavaScript. Please enable it to play.</p></div></noscript>
+          <div class="card lm-about"><h2 class="card-title">How it works</h2>
+            <ul class="checklist">
+              <li>Each decision is rated as a <strong>smart</strong>, <strong>decent</strong> or <strong>costly</strong> move, and you learn why right away.</li>
+              <li>Every choice carries forward. Debt grows, savings compound, and emergencies hit harder if you are not prepared.</li>
+              <li>Your final grade blends retirement security, smart money choices, happiness and being debt-free.</li>
+              <li>It is a simplified model with figures in today’s dollars. Prices, rates, tax rules and returns vary in real life.</li>
+            </ul>
+            <p class="muted">Want to go deeper? Read the <a href="${hrefFor(root, 'money/guide')}">Financial Health Guide</a>, or try the <a href="${hrefFor(root, 'money/retirement-planner')}">Retirement Planner</a> and <a href="${hrefFor(root, 'money/financial-awareness')}">Financial Awareness Quiz</a>.</p>
+          </div>
+        </div>`),
     });
   }
 

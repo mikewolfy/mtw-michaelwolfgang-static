@@ -52,7 +52,7 @@ export const NAV = [
       { label: 'Retirement Planner', path: 'money/retirement-planner', desc: 'How much to save & invest' },
       { label: 'Retirement Income Calculator', path: 'money/retirement-income-calculator', desc: 'How long your money lasts' },
       { label: 'Portfolio Calculator', path: 'money/portfolio-calculator', desc: 'Moderate, diversified mix' },
-      { label: 'Money Life Game', path: 'games/life-money', desc: 'Live a life, make the money calls' },
+      { label: 'Money Life Game', path: 'money/life-game', desc: 'Live a life, make the money calls' },
     ],
   },
   {
@@ -129,7 +129,7 @@ function footer(root) {
       </div>
       <div>
         <h4>Money</h4>
-        <ul>${a('money', 'Overview')}${a('money/guide', 'Financial Health Guide')}${a('money/financial-health', 'Financial Health Check')}${a('money/retirement-readiness', 'Retirement Readiness')}${a('money/financial-awareness', 'Financial Awareness')}${a('money/retirement-planner', 'Retirement Planner')}${a('money/retirement-income-calculator', 'Retirement Income')}${a('money/portfolio-calculator', 'Portfolio Calculator')}${a('games/life-money', 'Money Life Game')}</ul>
+        <ul>${a('money', 'Overview')}${a('money/guide', 'Financial Health Guide')}${a('money/financial-health', 'Financial Health Check')}${a('money/retirement-readiness', 'Retirement Readiness')}${a('money/financial-awareness', 'Financial Awareness')}${a('money/retirement-planner', 'Retirement Planner')}${a('money/retirement-income-calculator', 'Retirement Income')}${a('money/portfolio-calculator', 'Portfolio Calculator')}${a('money/life-game', 'Money Life Game')}</ul>
       </div>
       <div>
         <h4>Work &amp; tech</h4>

@@ -26,7 +26,7 @@ export function buildPages() {
   const ENT_NOTE = '<strong>For entertainment only.</strong> This is an informal quiz on my personal website, offered for fun and self-reflection. It is not a validated, clinical or professional assessment, and it should not be used for hiring, medical, career or other real-world decisions.';
   const AIM_NOTE = '<strong>Educational only.</strong> This is an informal self-assessment on my personal website, meant to start conversations about AI adoption. It is not a validated or professional assessment and should not be used for actual organizational planning or decisions.';
   const noteFor = (path) => {
-    if (path === 'money' || path.startsWith('money/')) return FIN_NOTE;
+    if (path === 'money' || path.startsWith('money/') || path === 'games/life-money') return FIN_NOTE;
     if (['myers-briggs', 'love-languages', 'ocean-test', 'iq-test'].includes(path)) return ENT_NOTE;
     if (path === 'developer/ai-maturity' || path.startsWith('developer/ai-maturity/')) return AIM_NOTE;
     return null;
@@ -63,6 +63,7 @@ export function buildPages() {
       ['💰', 'Money & financial health', 'A plain-English guide plus financial health, retirement readiness and financial awareness assessments.', 'money'],
       ['🚀', 'Space Defender', 'An arcade shooter you can play with the keyboard or on your phone.', 'games/space-defender'],
       ['🍳', 'Recipes', 'My favorite recipes, each with short, succinct instructions.', 'recipes'],
+      ['💰', 'Money Life game', 'Live a whole life and make the big money decisions along the way.', 'games/life-money'],
       ['🎬', 'Favorite movies', 'The movies I never get tired of, in no particular order.', 'movies'],
       ['🦉', 'Teach365', 'My learning site: Little Learner study guides and quizzes for Virginia SOL grades 3, 5 and 7, plus a free arcade of learning games.', 'https://teach365.org'],
       ['🗺️', 'VA Family Trips', 'Family-friendly things to do around Richmond, across Virginia and in nearby states, with filters, itineraries and a seasonal calendar.', 'https://vatrips.michaelwolfgang.com/'],
@@ -1263,6 +1264,34 @@ mwIDAQAB
         </div></section>
         <section><h2>Five habits that move the needle</h2>${ul(['Spend less than you earn and know where the money goes', 'Automate savings so it happens first', 'Keep three to six months of expenses for emergencies', 'Pay off high-interest debt and protect your credit', 'Invest early and steadily in low-cost, diversified funds, starting with any employer match'])}</section>
         ${disclaimer}</div>`),
+    });
+  }
+
+  // ==========================================================================
+  // Money Life (financial literacy life-simulation game)
+  // ==========================================================================
+  {
+    const root = rootFor('games/life-money');
+    add({
+      path: 'games/life-money',
+      title: 'Money Life: The Financial Literacy Game',
+      description: 'A free life-simulation game that teaches money skills. Grow up, work, buy a home, raise a family and retire, making the big financial decisions along the way.',
+      scripts: ['fin.js', 'life-money-events.js', 'life-money.js'],
+      body:
+        pageHead({ eyebrow: 'Game', title: 'Money Life', lede: 'Grow up, build a career, raise a family and retire, making the big financial decisions along the way. See how your choices play out over a lifetime.' }) +
+        section(`<div class="lm-wrap">
+          <div id="lm-root" class="lm" aria-live="polite"></div>
+          <noscript><div class="card"><p>This game needs JavaScript. Please enable it to play.</p></div></noscript>
+          <div class="card lm-about"><h2 class="card-title">How it works</h2>
+            <ul class="checklist">
+              <li>Each decision is rated as a <strong>smart</strong>, <strong>decent</strong> or <strong>costly</strong> move, and you learn why right away.</li>
+              <li>Every choice carries forward. Debt grows, savings compound, and emergencies hit harder if you are not prepared.</li>
+              <li>Your final grade blends retirement security, smart money choices, happiness and being debt-free.</li>
+              <li>It is a simplified model with figures in today’s dollars. Prices, rates, tax rules and returns vary in real life.</li>
+            </ul>
+            <p class="muted">Want to go deeper? Read the <a href="${hrefFor(root, 'money/guide')}">Financial Health Guide</a>, or try the <a href="${hrefFor(root, 'money/retirement-planner')}">Retirement Planner</a> and <a href="${hrefFor(root, 'money/financial-awareness')}">Financial Awareness Quiz</a>.</p>
+          </div>
+        </div>`),
     });
   }
 

@@ -64,6 +64,11 @@
    "title": "The Princess Bride",
    "year": 1987,
    "image": "images/movies/the-princess-bride.jpg"
+  },
+  {
+   "title": "Big Trouble in Little China",
+   "year": 1986,
+   "image": "images/movies/big-trouble-in-little-china.jpg"
   }
  ]
 }

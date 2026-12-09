@@ -20,6 +20,7 @@ export const NAV = [
       { label: 'Book List', path: 'booklist', desc: 'Books with notes & ratings' },
       { label: 'Quotes', path: 'quotes', desc: 'Searchable quote collection' },
       { label: 'Podcasts', path: 'developer/podcasts', desc: 'What I listen to' },
+      { label: 'News Briefing', path: 'news', desc: 'Headlines by topic' },
     ],
   },
   {
@@ -125,7 +126,7 @@ function footer(root) {
       </div>
       <div>
         <h4>Reading &amp; fun</h4>
-        <ul>${a('booklist', 'Book List')}${a('quotes', 'Quotes')}${a('running-results', 'Running Results')}${a('pace-calculator', 'Pace Calculator')}${a('games/spellpress', 'Spell Press')}${a('games/space-defender', 'Space Defender')}${a('riddles', 'Riddles & Puzzles')}${a('recipes', 'Recipes')}${a('movies', 'Favorite Movies')}<li><a href="https://vatrips.michaelwolfgang.com/" target="_blank" rel="noopener noreferrer">VA Family Trips ↗</a></li>${a('kids-brain-teasers', 'Kids Brain Teasers')}${a('ocean-test', 'Big Five (OCEAN) Test')}${a('iq-test', 'IQ-Style Test')}</ul>
+        <ul>${a('booklist', 'Book List')}${a('quotes', 'Quotes')}${a('news', 'News Briefing')}${a('running-results', 'Running Results')}${a('pace-calculator', 'Pace Calculator')}${a('games/spellpress', 'Spell Press')}${a('games/space-defender', 'Space Defender')}${a('riddles', 'Riddles & Puzzles')}${a('recipes', 'Recipes')}${a('movies', 'Favorite Movies')}<li><a href="https://vatrips.michaelwolfgang.com/" target="_blank" rel="noopener noreferrer">VA Family Trips ↗</a></li>${a('kids-brain-teasers', 'Kids Brain Teasers')}${a('ocean-test', 'Big Five (OCEAN) Test')}${a('iq-test', 'IQ-Style Test')}</ul>
       </div>
       <div>
         <h4>Money</h4>

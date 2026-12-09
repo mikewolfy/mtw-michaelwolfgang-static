@@ -6,6 +6,7 @@ import { mkdirSync, writeFileSync, rmSync, cpSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildPages } from './src/pages.mjs';
+import { loadNews } from './src/news.mjs';
 import { renderDocument, pageHead } from './src/layout.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
@@ -23,7 +24,10 @@ cpSync(join(root, 'src', 'static'), out, { recursive: true }); // favicon.svg, g
 writeFileSync(join(out, '.nojekyll'), '');
 
 // 2. Pages
-const pages = buildPages();
+// News is fetched at build time (the site is rebuilt on a schedule to keep it current).
+const news = await loadNews(root);
+console.log(`News: ${news.report.ok} feeds fetched, ${news.report.cached} from cache, ${news.report.failed} unavailable`);
+const pages = buildPages({ news });
 for (const page of pages) {
   const dir = join(out, page.path);
   mkdirSync(dir, { recursive: true });

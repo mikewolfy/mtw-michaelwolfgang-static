@@ -19,7 +19,7 @@ const CARMAX = 'https://www.carmax.com';
 const ext = (href, label, cls = '') => `<a href="${href}" target="_blank" rel="noopener noreferrer"${cls ? ` class="${cls}"` : ''}>${label}</a>`;
 const section = (inner, cls = '') => `<div class="wrap section ${cls}">${inner}</div>`;
 
-export function buildPages() {
+export function buildPages({ news = null } = {}) {
   const pages = [];
   // Standard disclaimers appended to the bottom of assessments, calculators and financial pages.
   const FIN_NOTE = '<strong>Educational only.</strong> These tools and this content are on my personal website for general education. They are not financial, tax, legal or investment advice and must not be used for actual financial or retirement planning. Results are simplified estimates based on assumptions that may not fit your situation, and rules, limits and rates change. For real decisions, talk to a qualified, licensed professional.';
@@ -65,6 +65,7 @@ export function buildPages() {
       ['🍳', 'Recipes', 'My favorite recipes, each with short, succinct instructions.', 'recipes'],
       ['💰', 'Money Life game', 'Live a whole life and make the big money decisions along the way.', 'money/life-game'],
       ['🎬', 'Favorite movies', 'The movies I never get tired of, in no particular order.', 'movies'],
+      ['📰', 'News briefing', 'Fresh headlines on tech, money, the world and health, with links to the free articles.', 'news'],
       ['🦉', 'Teach365', 'My learning site: Little Learner study guides and quizzes for Virginia SOL grades 3, 5 and 7, plus a free arcade of learning games.', 'https://teach365.org'],
       ['🗺️', 'VA Family Trips', 'Family-friendly things to do around Richmond, across Virginia and in nearby states, with filters, itineraries and a seasonal calendar.', 'https://vatrips.michaelwolfgang.com/'],
     ];
@@ -1268,6 +1269,49 @@ mwIDAQAB
         </div></section>
         <section><h2>Five habits that move the needle</h2>${ul(['Spend less than you earn and know where the money goes', 'Automate savings so it happens first', 'Keep three to six months of expenses for emergencies', 'Pay off high-interest debt and protect your credit', 'Invest early and steadily in low-cost, diversified funds, starting with any employer match'])}</section>
         ${disclaimer}</div>`),
+    });
+  }
+
+  // ==========================================================================
+  // News briefing: headlines from free RSS feeds, collected at build time (src/news.mjs)
+  // ==========================================================================
+  {
+    const cats = news ? news.categories : [];
+    const total = cats.reduce((n, c) => n + c.items.length, 0);
+    const item = (i) => `<li class="news-item" data-text="${esc((i.title + ' ' + i.source + ' ' + i.summary).toLowerCase())}">
+        <a class="news-title" href="${esc(i.link)}" target="_blank" rel="noopener noreferrer">${esc(i.title)}</a>
+        <div class="news-meta"><span class="chip">${esc(i.source)}</span>${i.date ? `<time datetime="${esc(i.date)}">${esc(i.date.slice(0, 10))}</time>` : ''}</div>
+        ${i.summary ? `<p class="news-sum">${esc(i.summary)}</p>` : ''}</li>`;
+    const catBlock = (c) => {
+      const first = c.items.slice(0, 10), more = c.items.slice(10);
+      return `<section class="news-cat" id="${c.id}" data-cat="${c.id}">
+        <h2><span aria-hidden="true">${c.emoji}</span> ${esc(c.title)} <span class="muted news-count">${c.items.length}</span></h2>
+        ${c.items.length ? `<ul class="news-list">${first.map(item).join('')}</ul>${more.length ? `<details class="news-more"><summary>Show ${more.length} more</summary><ul class="news-list">${more.map(item).join('')}</ul></details>` : ''}` : '<p class="muted">No headlines are available right now. Check back soon.</p>'}
+      </section>`;
+    };
+    const sources = cats.flatMap((c) => c.feeds);
+    add({
+      path: 'news',
+      title: 'News Briefing',
+      description: 'Current headlines on tech and AI, business and personal finance, world news and health, collected from free news sources with links to the full articles.',
+      scripts: ['news.js'],
+      body:
+        pageHead({ eyebrow: 'Stay current', title: 'News briefing', lede: 'Fresh headlines from free news sources, grouped by topic. Every link opens the publisher’s own article.' }) +
+        section(`<div class="news-wrap">
+          <div class="news-tools">
+            <label class="sr-only" for="news-q">Filter headlines</label>
+            <input id="news-q" type="search" placeholder="Filter headlines (for example AI, retirement, running)" autocomplete="off">
+            <nav class="news-jump" aria-label="Jump to a topic">${cats.map((c) => `<a class="chip" href="#${c.id}">${c.emoji} ${esc(c.title)}</a>`).join('')}</nav>
+            <p class="muted news-updated" id="news-updated" data-generated="${esc(news ? news.generated : '')}">${news ? `Updated ${esc(news.generated.slice(0, 16).replace('T', ' '))} UTC. The page refreshes itself about every three hours.` : ''}</p>
+            <p class="notice" id="news-stale" hidden>These headlines may be out of date. The next automatic refresh should fix that.</p>
+          </div>
+          ${total ? cats.map(catBlock).join('') : '<div class="card"><p>The news feeds could not be reached on the last refresh. Please check back soon.</p></div>'}
+          <p class="muted" id="news-none" hidden>No headlines match your filter.</p>
+          <div class="card news-sources"><h2 class="card-title">Where the headlines come from</h2>
+            <p>Free public feeds, collected automatically. Headlines, summaries and articles belong to their publishers; I do not control or endorse their content, and some sites may ask for sign-in or cookies.</p>
+            <p class="news-source-list">${sources.map((f) => ext(f.home, esc(f.name) + ' ↗')).join(' · ')}</p>
+          </div>
+        </div>`),
     });
   }
 

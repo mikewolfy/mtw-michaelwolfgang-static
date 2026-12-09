@@ -162,7 +162,7 @@ export async function loadNews(root) {
         seen.add(key); seen.add(i.link);
         return true;
       });
-      return { id: cat.id, title: cat.title, emoji: cat.emoji, blurb: cat.blurb, feeds: cat.feeds.map(({ name, home }) => ({ name, home })), items: merged.slice(0, PER_CATEGORY) };
+      return { id: cat.id, title: cat.title, emoji: cat.emoji, blurb: cat.blurb, feeds: cat.feeds.map(({ name, home, url, noSummary }) => ({ name, home, url, noSummary: !!noSummary })), items: merged.slice(0, PER_CATEGORY) };
     })
   );
 

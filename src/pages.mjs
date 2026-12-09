@@ -1302,13 +1302,14 @@ mwIDAQAB
             <label class="sr-only" for="news-q">Filter headlines</label>
             <input id="news-q" type="search" placeholder="Filter headlines (for example AI, retirement, running)" autocomplete="off">
             <nav class="news-jump" aria-label="Jump to a topic">${cats.map((c) => `<a class="chip" href="#${c.id}">${c.emoji} ${esc(c.title)}</a>`).join('')}</nav>
-            <p class="muted news-updated" id="news-updated" data-generated="${esc(news ? news.generated : '')}">${news ? `Updated ${esc(news.generated.slice(0, 16).replace('T', ' '))} UTC. The page refreshes itself about every three hours.` : ''}</p>
-            <p class="notice" id="news-stale" hidden>These headlines may be out of date. The next automatic refresh should fix that.</p>
+            <p class="muted news-updated" id="news-updated" data-generated="${esc(news ? news.generated : '')}">${news ? `Showing headlines saved ${esc(news.generated.slice(0, 16).replace('T', ' '))} UTC.` : ''}</p>
+            <p class="muted news-status" id="news-status" role="status" aria-live="polite"></p>
           </div>
+          <script type="application/json" id="news-config">${jsonForScript({ proxy: 'https://api.rss2json.com/v1/api.json?rss_url=', cacheMinutes: 5, perFeed: 6, perCategory: 24, maxAgeDays: 10, categories: cats.map((c) => ({ id: c.id, title: c.title, emoji: c.emoji, feeds: c.feeds, items: c.items })) })}</script>
           ${total ? cats.map(catBlock).join('') : '<div class="card"><p>The news feeds could not be reached on the last refresh. Please check back soon.</p></div>'}
           <p class="muted" id="news-none" hidden>No headlines match your filter.</p>
           <div class="card news-sources"><h2 class="card-title">Where the headlines come from</h2>
-            <p>Free public feeds, collected automatically. Headlines, summaries and articles belong to their publishers; I do not control or endorse their content, and some sites may ask for sign-in or cookies.</p>
+            <p>Free public feeds. Each time this page loads, a small script checks them for the latest headlines (browsers cannot read most news feeds directly, so the requests go through the free rss2json.com service). If that service is unavailable, you see the headlines saved when the site was last built. Headlines, summaries and articles belong to their publishers; I do not control or endorse their content, and some sites may ask for sign-in or cookies.</p>
             <p class="news-source-list">${sources.map((f) => ext(f.home, esc(f.name) + ' ↗')).join(' · ')}</p>
           </div>
         </div>`),

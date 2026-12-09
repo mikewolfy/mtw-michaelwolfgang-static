@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    # Rebuild every 3 hours so the News briefing's saved fallback headlines stay fresh.
+    - cron: '23 */3 * * *'
 
 permissions:
   contents: read

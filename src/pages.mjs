@@ -177,7 +177,7 @@ export function buildPages({ news = null } = {}) {
     body: `<p>Professionally, I’m an experienced software architect at ${ext(CARMAX, 'CarMax')}. I partner with teams across a Fortune 200 technology organization to design scalable solutions that keep our customers secure while delivering exceptional experiences. Part of the fun is that there’s always room to keep improving and learning (like life).</p>
       <ul class="links">
         <li><a href="${u('developer')}">Work &amp; tech corner →</a></li>
-        <li>${ext('https://mikewolfy.github.io/mtw-ai/', 'MTW AI: guides &amp; tools ↗')}</li>
+        <li>${ext('https://ai.michaelwolfgang.com/', 'MTW AI: guides &amp; tools ↗')}</li>
         <li>${ext(LINKEDIN, 'LinkedIn ↗')}</li>
       </ul>`,
   })}
@@ -288,7 +288,7 @@ export function buildPages({ news = null } = {}) {
           ${card('🎧', 'Podcasts', 'The podcasts I listen to during my commute and on runs.', 'developer/podcasts')}
           ${card('📈', 'AI Maturity Assessments', 'Score your own or your software team’s AI maturity, see your level, and get tips, tools and next steps.', 'developer/ai-maturity')}
           ${card('🔗', 'Resources', 'Helpful learning resources for Azure, .NET and software engineering.', 'developer/resources')}
-          <a class="card card-link" href="https://mikewolfy.github.io/mtw-ai/" target="_blank" rel="noopener noreferrer"><div class="card-icon" aria-hidden="true">🤖</div><h3>MTW AI</h3><p>My companion site: guides, a prompt library and free tools for using AI at home and at work.</p><span class="more">Visit ↗</span></a>
+          <a class="card card-link" href="https://ai.michaelwolfgang.com/" target="_blank" rel="noopener noreferrer"><div class="card-icon" aria-hidden="true">🤖</div><h3>MTW AI</h3><p>My companion site: guides, a prompt library and free tools for using AI at home and at work.</p><span class="more">Visit ↗</span></a>
         </div>
         <h2>Tools</h2>
         <div class="grid cols-3" style="margin:1rem 0 2.5rem">

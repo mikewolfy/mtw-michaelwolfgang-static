@@ -774,6 +774,66 @@ mwIDAQAB
         hint: 'Your first pick had a 1 in 3 chance of being right. Does the host opening a door change that?',
         answer: '<strong>Yes, switch.</strong> Your first pick is right 1/3 of the time and wrong 2/3 of the time. When it is wrong, the host is forced to reveal the only other goat, so the door left is the car. Switching therefore wins whenever your first pick was wrong, which is <strong>2/3</strong> of the time.',
       },
+      {
+        id: 'cheryl', level: 'Hard', title: 'Cheryl’s birthday',
+        prompt: 'Albert and Bernard just met Cheryl. She gives them a list of ten possible dates for her birthday: <strong>May 15, May 16, May 19, June 17, June 18, July 14, July 16, August 14, August 15, August 17</strong>. She whispers the <em>month</em> to Albert and the <em>day</em> to Bernard. Albert says: “I don’t know when Cheryl’s birthday is, but I know that Bernard doesn’t know either.” Bernard says: “At first I didn’t know when Cheryl’s birthday is, but now I do.” Albert says: “Then I also know when her birthday is.” When is Cheryl’s birthday?',
+        hint: 'Start with Albert’s first sentence. Which days appear on only one date? If Albert is sure Bernard does not know, which months can Albert not be holding?',
+        answer: '<strong>July 16.</strong><br>1. The days 18 and 19 each appear only once (June 18 and May 19). If Bernard had one of those, he would know the date. Albert is <em>sure</em> Bernard does not know, so Albert’s month cannot be May or June. That leaves July and August.<br>2. Remaining dates: July 14, July 16, August 14, August 15, August 17. Bernard now knows, so his day must be unique among these. The 14th appears twice, so it is 15, 16 or 17.<br>3. That leaves August 15, July 16 and August 17. Albert now knows too, so his month has just one option left: July, which means <strong>July 16</strong>.',
+      },
+      {
+        id: 'hats', level: 'Hard', title: 'Ten prisoners and the hats',
+        prompt: 'Ten prisoners stand in a line, all facing the same way, so each can see the hats of everyone <em>in front</em> of them but not their own or those behind. Each wears a hat that is randomly black or white. Starting from the back, each prisoner must call out the color of their own hat, and everyone can hear the calls. A wrong guess is bad news, a right one means freedom. They can agree on a plan beforehand. What plan saves the most prisoners?',
+        hint: 'The person at the back can see nine hats. They cannot be sure of their own, but what they say can carry information for everybody else. Think about odd and even.',
+        answer: 'The plan saves at least <strong>9 of 10</strong>, and the person at the back has a 50% chance too.<br>1. The prisoner at the back counts the black hats she sees. She says “black” if that number is <strong>even</strong> and “white” if it is <strong>odd</strong>. This is her only information, so she may be wrong.<br>2. Everyone now knows the parity (odd or even) of black hats in front of her.<br>3. The next prisoner counts the black hats he sees. If the parity matches what she announced, his own hat must be white. If it does not match, his hat must be black. He calls it out and is always right.<br>4. Each later prisoner does the same, but also counts the black hats called out behind them that were correct. They compare parity again, and each one is always right.',
+      },
+      {
+        id: 'pirates', level: 'Mind-bender', title: 'Five pirates and 100 coins',
+        prompt: 'Five pirates, ranked from A (most senior) to E, must split <strong>100 gold coins</strong>. The most senior pirate proposes a split, and all pirates vote, including the proposer. If at least <strong>half</strong> vote yes, the split happens. Otherwise the proposer is thrown overboard and the next most senior pirate proposes. Every pirate is perfectly logical, wants to survive, then wants as much gold as possible, and prefers throwing someone overboard when it makes no difference to their gold. What does A propose?',
+        hint: 'Work backwards. Imagine only D and E are left, then add C, then B.',
+        answer: '<strong>A keeps 98, B gets 0, C gets 1, D gets 0, E gets 1.</strong><br>With only D and E left, D keeps all 100: his own vote is half, which is enough.<br>With C, D and E, C needs two votes. E gets 0 if C fails, so C offers E 1 coin: C 99, D 0, E 1.<br>With B, C, D and E, B needs two votes. D gets 0 if B fails, so B offers D 1 coin: B 99, C 0, D 1, E 0.<br>With all five, A needs three votes. C and E would get 0 if A fails, so A offers each of them 1 coin: <strong>A 98, B 0, C 1, D 0, E 1</strong>. C, E and A vote yes.',
+      },
+      {
+        id: 'doors', level: 'Medium', title: 'One hundred doors',
+        prompt: 'A hallway has <strong>100 closed doors</strong>, numbered 1 to 100. A hundred people walk down it one at a time. The first person opens every door. The second person changes the state of every <strong>2nd</strong> door (opening it if it is closed, closing it if it is open). The third changes every <strong>3rd</strong> door, and so on, until the 100th person changes only door 100. Which doors are open at the end?',
+        hint: 'A door is changed once for every number that divides evenly into its number. When is that count odd?',
+        answer: '<strong>Doors 1, 4, 9, 16, 25, 36, 49, 64, 81 and 100: the perfect squares.</strong> Door n is changed once for each of its divisors. Divisors usually come in pairs (for 12: 1 and 12, 2 and 6, 3 and 4), so most doors are changed an even number of times and end closed. A perfect square has one divisor paired with itself (for 36, the 6), so it has an odd number of divisors and ends open. That makes ten open doors.',
+      },
+      {
+        id: 'bee', level: 'Medium', title: 'The bee and the trains',
+        prompt: 'Two trains are <strong>60 miles</strong> apart on the same track, heading toward each other, each at <strong>30 mph</strong>. A bee starts at one train and flies at <strong>60 mph</strong> to the other, then turns around and flies back, and keeps going back and forth until the trains meet. How far does the bee fly in total?',
+        hint: 'You do not need to add up the back-and-forth trips. How long until the trains meet?',
+        answer: '<strong>60 miles.</strong> The trains close at 30 + 30 = 60 mph over a 60 mile gap, so they meet in exactly 1 hour. The bee flies the whole time at 60 mph, so it covers 60 miles. Adding up the shrinking trips works too, but only if you sum an infinite series.',
+      },
+      {
+        id: 'knaves', level: 'Medium', title: 'Knights and knaves',
+        prompt: 'On an island, <strong>knights always tell the truth</strong> and <strong>knaves always lie</strong>. You meet three islanders. <strong>A</strong> says: “B is a knave.” <strong>B</strong> says: “A and C are the same type.” <strong>C</strong> says: “A is a knave.” Who is a knight and who is a knave?',
+        hint: 'Try assuming A is a knight and follow the consequences. If that works, check whether the other possibility also could.',
+        answer: '<strong>A is a knight. B and C are knaves.</strong><br>Suppose A is a knight. Then A’s statement is true, so B is a knave. B lies, so A and C are <em>not</em> the same type, which makes C a knave. C says “A is a knave,” which is false, so C really is lying. Everything fits.<br>Now suppose A is a knave. Then B is a knight (A’s statement is false). B’s statement says A and C are the same type, so C is a knave. But C says “A is a knave,” which would be true, and a knave cannot say something true. That is a contradiction, so A must be the knight.',
+      },
+      {
+        id: 'houses', level: 'Medium', title: 'Three houses in a row',
+        prompt: 'Three houses stand in a row, left to right. They are <strong>red, green and blue</strong>, and Ana, Bo and Cy each live in a different one. Each person keeps a different pet: a <strong>cat, a dog and a bird</strong>. Clues: (1) Ana lives directly to the left of the green house. (2) The dog lives in the red house. (3) Bo lives in the middle house. (4) The cat lives somewhere to the left of the blue house. Who owns the bird, and which color is each person’s house?',
+        hint: 'Clues 1 and 3 together place two of the three people. Then use the green house.',
+        answer: '<strong>Cy owns the bird.</strong> Ana lives in the red house with the dog, Bo lives in the green house with the cat, and Cy lives in the blue house with the bird.<br>Ana is left of the green house and Bo is in the middle, so Ana is in house 1, Bo in house 2 (the green house) and Cy in house 3. The cat must be left of the blue house, so the blue house is house 3, which leaves red for house 1. The dog lives in the red house (house 1), the cat is in house 2, and the bird is in house 3.',
+      },
+      {
+        id: 'lily', level: 'Easy', title: 'The lily pond',
+        prompt: 'Lily pads on a pond double in area every day. They would cover the whole pond in <strong>48 days</strong>. On which day is the pond half covered?',
+        hint: 'Work backwards from the last day.',
+        answer: '<strong>Day 47.</strong> If the pads double each day, they cover half the pond one day before they cover all of it.',
+      },
+      {
+        id: 'handshakes', level: 'Easy', title: 'Ten handshakes',
+        prompt: 'At a meeting, <strong>10 people</strong> each shake hands exactly once with every other person. How many handshakes happen?',
+        hint: 'Each person shakes 9 hands, but be careful about counting each handshake twice.',
+        answer: '<strong>45.</strong> Each of the 10 people shakes 9 hands, giving 10 × 9 = 90, but every handshake involves two people, so it was counted twice. 90 ÷ 2 = 45. The same idea gives n × (n − 1) ÷ 2 for any group.',
+      },
+      {
+        id: 'monk', level: 'Mind-bender', title: 'The monk on the mountain',
+        prompt: 'A monk leaves the bottom of a mountain at <strong>6 a.m.</strong> and walks up a single winding path to the top, arriving at <strong>6 p.m.</strong>, with irregular stops and different speeds along the way. He sleeps at the top. The next morning at <strong>6 a.m.</strong> he walks back down the same path and reaches the bottom at <strong>6 p.m.</strong>, again at varying speeds. Must there be a spot on the path where he is at exactly the same time of day on both days?',
+        hint: 'Imagine two monks making the two trips on the same day instead of two different days.',
+        answer: '<strong>Yes, always.</strong> Picture two monks: one walking up and one walking down on the <em>same</em> day, starting at 6 a.m. One begins at the bottom, the other at the top, and they are on the same path, so they must pass each other somewhere. At that moment they are at the same spot at the same time of day. Since the two trips on separate days would trace exactly the same positions at the same times of day, the one monk has a spot he passes at the same time on both days.',
+      },
     ];
     const quick = [
       ['You are racing and you pass the person in second place. What place are you in?', 'Second place. You took the second-place runner’s spot.'],

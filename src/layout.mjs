@@ -35,6 +35,7 @@ export const NAV = [
       { label: 'IQ-Style Reasoning Test', path: 'iq-test', desc: '20 logic & pattern questions' },
       { label: 'Spell Press', path: 'games/spellpress', desc: 'A quick spelling game' },
       { label: 'Space Defender', path: 'games/space-defender', desc: 'Arcade shooter, touch ready' },
+      { label: 'Lot Boss', href: 'https://mikewolfy.github.io/car-store-game/', desc: 'Used car tycoon game ↗' },
       { label: 'Riddles & Puzzles', path: 'riddles', desc: 'Logic puzzles with answers' },
       { label: 'VA Family Trips', href: 'https://vatrips.michaelwolfgang.com/', desc: 'Richmond & Virginia family outings ↗' },
       { label: 'Recipes', path: 'recipes', desc: 'Favorite recipes, short & simple' },

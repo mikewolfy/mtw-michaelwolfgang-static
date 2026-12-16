@@ -56,6 +56,7 @@ export function buildPages({ news = null } = {}) {
       ['⏳', 'Life timers', 'A little perspective: countdowns to year-end, retirement and beyond.', 'life-timers'],
       ['🧠', 'Personality tests', 'Myers-Briggs and the 5 Love Languages — free and private.', 'myers-briggs'],
       ['🔤', 'Spell Press', 'Six letters, four words, beat the clock. A quick game I built.', 'games/spellpress'],
+      ['🚗', 'Lot Boss', 'Start, grow and run a used car business: buy at auction, haggle with customers and build an empire.', 'https://mikewolfy.github.io/car-store-game/'],
       ['🧩', 'Riddles & puzzles', 'The four-people bridge puzzle and other favorite logic puzzles, with hints and answers.', 'riddles'],
       ['🎈', 'Brain teasers for kids', 'Kid-friendly riddles and thinking puzzles with hints and answers.', 'kids-brain-teasers'],
       ['🧬', 'Big Five (OCEAN) test', 'A 30-statement personality profile across openness, conscientiousness, extraversion, agreeableness and neuroticism.', 'ocean-test'],

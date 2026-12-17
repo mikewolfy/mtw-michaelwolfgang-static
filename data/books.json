@@ -1,6 +1,15 @@
 {
  "books": [
   {
+   "title": "Hidden Pictures",
+   "author": "Jason Rekulak",
+   "date": "December 2026",
+   "category": "Fiction",
+   "rating": 9,
+   "imageUrl": "images/books/hidden-pictures.jpg",
+   "notes": "A suspenseful thriller about a young woman hired as a babysitter whose charge starts drawing eerie pictures that seem to reveal a hidden crime. Finished this one in December 2026."
+  },
+  {
    "title": "The Last One at the Wedding",
    "author": "Jason Rekulak",
    "date": "December 2026",

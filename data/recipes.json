@@ -117,5 +117,36 @@
   ],
   "notes": [],
   "source": "From my handwritten recipe cards"
+ },
+ {
+  "slug": "morgans-skillet-steak",
+  "title": "Morgan’s Skillet Sirloin Steak",
+  "emoji": "🥩",
+  "summary": "Sirloin seared in a skillet, then basted with garlic butter and sliced into strips.",
+  "time": "About 20 min + 10 min resting",
+  "servings": "1 steak per person",
+  "ingredients": [
+   "Sirloin steaks",
+   "Salt",
+   "A little black pepper",
+   "Oil",
+   "Butter (a good clump)",
+   "Garlic"
+  ],
+  "steps": [
+   "Season the steaks with salt and a little pepper.",
+   "Put some oil on the steaks.",
+   "Heat a skillet, then add the steaks.",
+   "Let them sit 2 to 3 minutes, then flip.",
+   "Add a clump of butter and some garlic to the pan and spread it around.",
+   "When the butter melts into liquid at the bottom, tilt the pan and spoon it over the steaks again and again.",
+   "Check the temperature and take the steaks off at 135° to 145°F.",
+   "Rest for 10 minutes.",
+   "Cut into strips and arrange on a big plate in two groups: more cooked and less cooked."
+  ],
+  "notes": [
+   "Pulling at 135°F gives a pinker center and 145°F is more done, which is why the two groups on the plate work well."
+  ],
+  "source": "Morgan’s recipe"
  }
 ]
